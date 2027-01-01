@@ -457,7 +457,7 @@
     <div id="modal-builtin-note" class="hint" style="color:var(--brand);display:none;"></div>
     <div class="m-step">
       <div><strong id="ms0-title">方式一（最简单）：让对话里的 Mira 自动帮你配置</strong></div>
-      <div class="hint" id="ms0-desc">点一下复制口令，粘贴进任意 Mira 对话发送（自定义图片直接把原图拖进对话）即可！</div>
+      <div class="hint" id="ms0-desc">点一下复制口令，粘贴进任意 Mira 对话发送，即可应用你在本插件中选好的背景与配色！</div>
       <button class="btn primary sm" id="btn-copy-prompt">复制给 Mira 的配置口令</button>
     </div>
     <details class="adv" style="padding:8px 11px;">
@@ -529,7 +529,7 @@
       tip:'💡 <strong>支持一键自定义背景图片</strong>：拖入你的图自动配色并生成 1 行安装命令，或直接点左侧 12 张壁纸卡片。',
       copyJson:"复制 JSON", mTitle:"应用自定义壁纸到 Mira",
       mBuiltin:"提示：这是内置壁纸，其实不用导出——直接打开「设置 → 外观与语言」就能选！若你微调了透明度/模糊，继续下面 2 步即可保存新副本。",
-      ms0:"方式一（最简单）：让对话里的 Mira 自动帮你配置", ms0Desc:"点一下复制口令，粘贴进任意 Mira 对话发送（自定义图片直接把原图拖进对话）即可！", copyPrompt:"复制给 Mira 的配置口令", copiedPrompt:"已复制！粘贴进任意 Mira 对话发送即可自动配置", ms1:"不想走对话时，可手动下载文件再用一行命令归位：", dlJson:"下载 .json 配置", dlImg:"下载背景图片",
+      ms0:"方式一（最简单）：让对话里的 Mira 自动帮你配置", ms0Desc:"点一下复制口令，粘贴进任意 Mira 对话发送，即可应用你在本插件中选好的背景与配色！", copyPrompt:"复制给 Mira 的配置口令", copiedPrompt:"已复制！粘贴进任意 Mira 对话发送即可自动配置", ms1:"不想走对话时，可手动下载文件再用一行命令归位：", dlJson:"下载 .json 配置", dlImg:"下载背景图片",
       ms2:"方式二：手动下载 / 终端命令（可选）", copyCmd:"复制这一行命令",
       ms3:"配置完成后回到 Mira「设置 → 外观与语言」即可看到并立即切换！",
       copiedJson:"已复制主题 JSON", copiedCmd:"已复制安装命令！", autoOk:"已从图片自动提取配色！", fixedOk:"对比度已修复至 ≥ 4.5:1", downloaded:"已下载 "
@@ -548,7 +548,7 @@
       tip:'💡 <strong>One-click custom backgrounds</strong>: drop any photo for auto colors and a 1-line install command, or pick from 12 built-in cards.',
       copyJson:"Copy JSON", mTitle:"Apply custom wallpaper to Mira",
       mBuiltin:"Tip: this is a built-in wallpaper — pick it directly in Settings → Appearance! Follow the 2 steps below only if you tweaked it.",
-      ms0:"Option 1 (easiest): Let Mira set it up in chat", ms0Desc:"Copy this prompt, paste it into any Mira chat (attach your custom image if used), and send!", copyPrompt:"Copy prompt for Mira", copiedPrompt:"Copied! Paste into any Mira chat to apply automatically", ms1:"Prefer manual setup? Download the files, then run this command:", dlJson:"Download .json", dlImg:"Download image",
+      ms0:"Option 1 (easiest): Let Mira set it up in chat", ms0Desc:"Copy this prompt and paste it into any Mira chat to apply the background & colors you picked here!", copyPrompt:"Copy prompt for Mira", copiedPrompt:"Copied! Paste into any Mira chat to apply automatically", ms1:"Prefer manual setup? Download the files, then run this command:", dlJson:"Download .json", dlImg:"Download image",
       ms2:"Option 2: Manual download / terminal command", copyCmd:"Copy command",
       ms3:"Open Mira Settings → Appearance to select your new theme immediately!",
       copiedJson:"JSON copied", copiedCmd:"Install command copied!", autoOk:"Palette extracted from image!", fixedOk:"Contrast fixed to ≥ 4.5:1", downloaded:"Downloaded "
@@ -648,9 +648,9 @@
     const id = safeId(st.id), fn = safeFn(st.fn);
     const json = JSON.stringify(buildJson(), null, 2);
     if (lang === "zh") {
-      return `请帮我在 Mira 中安装下面这套自定义壁纸主题：\n1. 把 JSON 写入 ~/.mirasim/themes/${id}.json\n2. 如果我发了图片（或 ~/Downloads/${fn} 存在），请把它放进 ~/.mirasim/themes/assets/${fn}\n3. 完成后检查 ~/.mirasim/themes/_status.json 确认无报错并告诉我结果。\n\n\`\`\`json\n${json}\n\`\`\``;
+      return `请帮我在 Mira 中安装下面这套自定义壁纸主题：\n1. 把 JSON 写入 ~/.mirasim/themes/${id}.json\n2. 如 ~/Downloads/${fn} 存在，请一并移入 ~/.mirasim/themes/assets/${fn}\n3. 完成后检查 ~/.mirasim/themes/_status.json 确认无报错并告诉我结果。\n\n\`\`\`json\n${json}\n\`\`\``;
     }
-    return `Please install this custom Mira wallpaper theme for me:\n1. Save the JSON below to ~/.mirasim/themes/${id}.json\n2. If I attached an image (or ~/Downloads/${fn} exists), put it at ~/.mirasim/themes/assets/${fn}\n3. Check ~/.mirasim/themes/_status.json for errors and confirm when ready.\n\n\`\`\`json\n${json}\n\`\`\``;
+    return `Please install this custom Mira wallpaper theme for me:\n1. Save the JSON below to ~/.mirasim/themes/${id}.json\n2. If ~/Downloads/${fn} exists, move it to ~/.mirasim/themes/assets/${fn}\n3. Check ~/.mirasim/themes/_status.json for errors and confirm when ready.\n\n\`\`\`json\n${json}\n\`\`\``;
   }
 
   function installCmd() {
