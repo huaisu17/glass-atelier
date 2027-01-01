@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Glass Atelier</title>
+<title>Palette Atelier</title>
 <style>
   :root {
-    --bg: var(--background, #0d121d);
-    --fg: var(--foreground, #eef3fc);
-    --muted: var(--muted-foreground, #96a8c0);
-    --card: var(--card, #151c2b);
-    --line: var(--border, rgba(220, 236, 255, 0.14));
-    --brand: var(--primary, #4fd1c5);
-    --brand-fg: var(--primary-foreground, #061c1a);
+    --bg: var(--background, #13161d);
+    --fg: var(--foreground, #f4f9ff);
+    --muted: var(--muted-foreground, #96a4bd);
+    --card: var(--card, #1b1e26);
+    --line: var(--border, rgba(214, 224, 245, 0.13));
+    --brand: var(--primary, #4d6bfe);
+    --brand-fg: var(--primary-foreground, #f4f8ff);
     --font: var(--font-sans, "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif);
     --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
     --radius: 12px;
@@ -33,9 +33,9 @@
   .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .logo-dot {
     width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
-    background: linear-gradient(135deg, #3fd4c7, #6ad2f5 55%, #8354ff);
-    box-shadow: 0 2px 12px rgba(79, 209, 197, 0.35);
-    display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #061b22;
+    background: linear-gradient(135deg, #4d6bfe, #8a6ae6 60%, #d4577c);
+    box-shadow: 0 2px 12px rgba(77, 107, 254, 0.36);
+    display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #f6f9ff;
   }
   .b-title { font-weight: 700; font-size: 14px; white-space: nowrap; }
   .b-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px; }
@@ -179,7 +179,7 @@
   .m-rail { display: flex; flex-direction: column; align-items: center; padding: 10px 0; gap: 6px; border-right: 1px solid rgba(255,255,255,0.08); }
   .m-space-ic {
     width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
-    background: linear-gradient(135deg,#3fd4c7,#6ad2f5 60%,#7d62ff); font-weight: 800; font-size: 11px; color: #071b24; margin-bottom: 4px;
+    background: linear-gradient(135deg,#4d6bfe,#8a6ae6 62%,#d4577c); font-weight: 800; font-size: 11px; color: #f6f9ff; margin-bottom: 4px;
   }
   .m-nav-btn { position: relative; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; border: none; background: transparent; color: inherit; opacity: 0.72; }
   .m-nav-btn.active { opacity: 1; }
@@ -212,7 +212,7 @@
   .m-status-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
   .m-st-pill { font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 600; }
   .m-welcome-view { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 18px; text-align: center; position: relative; }
-  .m-wel-logo { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg,#3fd4c7,#6ad2f5 55%,#8354ff); display: grid; place-items: center; font-weight: 800; font-size: 17px; color: #071b24; }
+  .m-wel-logo { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg,#4d6bfe,#8a6ae6 60%,#d4577c); display: grid; place-items: center; font-weight: 800; font-size: 17px; color: #f6f9ff; }
   .m-wel-starters { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
   .m-starter { font-size: 10.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); }
   .m-term { flex: 1; padding: 12px 14px; font-family: var(--mono); font-size: 11px; line-height: 1.65; display: flex; flex-direction: column; gap: 2px; overflow: auto; }
@@ -258,10 +258,10 @@
 <div class="shell">
   <header class="topbar">
     <div class="brand">
-      <div class="logo-dot">G</div>
+      <div class="logo-dot">P</div>
       <div>
-        <div class="b-title" id="t-title">琉光主题工坊</div>
-        <div class="b-sub" id="t-sub">内置动态壁纸 · 智能取色 · 对比度修复 · 零权限导出</div>
+        <div class="b-title" id="t-title">调色工坊</div>
+        <div class="b-sub" id="t-sub">DSH 灵感配方 · 智能取色 · 对比度修复 · 内置动态壁纸</div>
       </div>
     </div>
     <div class="top-actions">
@@ -288,9 +288,9 @@
         <section class="section">
           <div class="sec-title"><span id="t-bgmode">壁纸来源</span></div>
           <div class="wall-pills" id="wall-pills">
-            <button class="wall-pill active" data-wall="aurora" id="tw-aurora">极光动图</button>
+            <button class="wall-pill active" data-wall="liquid" id="tw-liquid">GPU 液态</button>
+            <button class="wall-pill" data-wall="aurora" id="tw-aurora">极光动图</button>
             <button class="wall-pill" data-wall="ripple" id="tw-ripple">晨雾动图</button>
-            <button class="wall-pill" data-wall="liquid" id="tw-liquid">GPU 液态</button>
           </div>
           <input type="file" id="in-file" accept="image/png,image/jpeg,image/webp,image/apng" style="display:none">
           <div class="drop" id="drop-zone">
@@ -307,8 +307,8 @@
         <section class="section">
           <div class="sec-title"><span id="t-identity">主题信息</span></div>
           <div class="two-col">
-            <div><label class="hint" id="t-lbl-id">文件名 ID</label><input type="text" id="in-id" value="aurora-drift-custom" maxlength="64"></div>
-            <div><label class="hint" id="t-lbl-name">显示名称</label><input type="text" id="in-label" value="Aurora Drift" maxlength="40"></div>
+            <div><label class="hint" id="t-lbl-id">文件名 ID</label><input type="text" id="in-id" value="cobalt-night" maxlength="64"></div>
+            <div><label class="hint" id="t-lbl-name">显示名称</label><input type="text" id="in-label" value="Cobalt Night" maxlength="40"></div>
           </div>
           <div class="row">
             <label id="t-lbl-family">主题明暗</label>
@@ -449,7 +449,7 @@
             <div class="m-composer-wrap" id="m-comp-wrap">
               <div class="m-composer beam" id="pv-input">
                 <span style="font-size:11.5px;opacity:.68;" id="pv-ph">输入消息，⌘K 搜索…</span>
-                <div class="m-comp-bar"><span style="opacity:.75;" id="m-comp-meta">Claude · Glass Atelier</span><span class="m-send-btn" id="pv-send">发送</span></div>
+                <div class="m-comp-bar"><span style="opacity:.75;" id="m-comp-meta">Claude · Palette Atelier</span><span class="m-send-btn" id="pv-send">发送</span></div>
               </div>
             </div>
           </div>
@@ -493,19 +493,19 @@
   const DEF_RIPPLE = document.getElementById("def-ripple").src;
 
   const PRESETS = [
-    { key:"aurora", nameZh:"极光星湖", nameEn:"Aurora Drift", family:"dark", bg:"#121826", chrome:"#0d1320", fg:"#eef3ff", accent:"#5be0f5", wall:"aurora", fn:"wall-aurora-live.webp", surf:0.60, run:"beam", scene:["#090f1d","#38f2dc","#6f4ce0"] },
-    { key:"ripple", nameZh:"晨雾山谷", nameEn:"Mist Ripple", family:"light", bg:"#f3f9f9", chrome:"#e6f2f2", fg:"#122427", accent:"#0c7f75", wall:"ripple", fn:"wall-ripple-live.webp", surf:0.68, run:"ring", scene:["#eaf5f5","#43cfc4","#8fdbe6"] },
-    { key:"dawn", nameZh:"暖纸陶墨", nameEn:"Dawn Clay", family:"light", bg:"#faf7f2", chrome:"#f0ebe1", fg:"#272420", accent:"#c4603e", wall:"liquid", fn:"dawn-clay.png", surf:0.80, run:"ring", scene:["#faf4eb","#e89872","#f4d4bc"] },
-    { key:"ember", nameZh:"炭灰余烬", nameEn:"Ember Ink", family:"dark", bg:"#1c1a19", chrome:"#151313", fg:"#f6f2ed", accent:"#e08563", wall:"liquid", fn:"ember-ink.png", surf:0.74, run:"beam", scene:["#151212","#eb8a60","#7a3a28"] },
-    { key:"sakura", nameZh:"樱落薄雾", nameEn:"Sakura Mist", family:"light", bg:"#fcf5f7", chrome:"#f5e8ed", fg:"#2c1d24", accent:"#c74b7c", wall:"liquid", fn:"sakura-mist.png", surf:0.76, run:"ring", scene:["#fcf2f6","#f59ec0","#d8c4ff"] },
-    { key:"neon", nameZh:"赛博霓虹", nameEn:"Cyber Neon", family:"dark", bg:"#0d0d1a", chrome:"#080812", fg:"#f2f2ff", accent:"#ff4d94", wall:"liquid", fn:"cyber-neon.png", surf:0.68, run:"beam", scene:["#07070f","#ff2d8a","#00d8f5"] },
-    { key:"tide", nameZh:"深海微光", nameEn:"Deep Tide", family:"dark", bg:"#0e1a20", chrome:"#091217", fg:"#e7f6f6", accent:"#46d4c6", wall:"aurora", fn:"wall-aurora-live.webp", surf:0.64, run:"beam", scene:["#061016","#36e6d5","#125a70"] },
-    { key:"gold", nameZh:"黑曜金砂", nameEn:"Obsidian Gold", family:"dark", bg:"#141311", chrome:"#0d0c0b", fg:"#f6f1e6", accent:"#e0b45c", wall:"liquid", fn:"obsidian-gold.png", surf:0.76, run:"ring", scene:["#0e0d0a","#d9ae52","#524022"] }
+    { key:"cobalt", nameZh:"深蓝曜石", nameEn:"Cobalt Night", family:"dark", bg:"#13161d", chrome:"#0e1117", fg:"#f4f9ff", accent:"#4d6bfe", wall:"liquid", fn:"cobalt-night.png", surf:0.78, run:"beam", scene:["#0e111a","#4d6bfe","#263675"] },
+    { key:"parchment", nameZh:"暖纸羊皮", nameEn:"Parchment", family:"light", bg:"#f7f1e3", chrome:"#ebe4d3", fg:"#181209", accent:"#b5673a", wall:"liquid", fn:"parchment.png", surf:0.82, run:"ring", scene:["#f7f1e3","#dfa278","#e8d6bc"] },
+    { key:"forest", nameZh:"松雾森系", nameEn:"Forest Night", family:"dark", bg:"#151a17", chrome:"#101412", fg:"#f7fffa", accent:"#3f8f6f", wall:"liquid", fn:"forest-night.png", surf:0.78, run:"ring", scene:["#111713","#4db088","#224638"] },
+    { key:"dusk", nameZh:"暮紫黄昏", nameEn:"Dusk Violet", family:"dark", bg:"#18161f", chrome:"#121018", fg:"#fcf9ff", accent:"#8a6ae6", wall:"liquid", fn:"dusk-violet.png", surf:0.76, run:"beam", scene:["#13101b","#8a6ae6","#433172"] },
+    { key:"rose", nameZh:"山茶蔷薇", nameEn:"Rose Velvet", family:"dark", bg:"#1d1618", chrome:"#161012", fg:"#fff9fc", accent:"#d4577c", wall:"liquid", fn:"rose-velvet.png", surf:0.76, run:"ring", scene:["#181113","#e06f90","#5c2838"] },
+    { key:"hacker", nameZh:"黑客终端", nameEn:"Hacker Green", family:"dark", bg:"#0c1410", chrome:"#080e0b", fg:"#e8fff0", accent:"#2bd668", wall:"liquid", fn:"hacker-green.png", surf:0.74, run:"beam", scene:["#07100b","#2bd668","#164d29"] },
+    { key:"aurora", nameZh:"极光星湖 · 动图", nameEn:"Aurora Drift · WebP", family:"dark", bg:"#121826", chrome:"#0d1320", fg:"#eef3ff", accent:"#5be0f5", wall:"aurora", fn:"wall-aurora-live.webp", surf:0.60, run:"beam", scene:["#090f1d","#38f2dc","#6f4ce0"] },
+    { key:"ripple", nameZh:"晨雾山谷 · 动图", nameEn:"Mist Ripple · WebP", family:"light", bg:"#f3f9f9", chrome:"#e6f2f2", fg:"#122427", accent:"#0c7f75", wall:"ripple", fn:"wall-ripple-live.webp", surf:0.68, run:"ring", scene:["#eaf5f5","#43cfc4","#8fdbe6"] }
   ];
 
   const I18N = {
     zh: {
-      title:"琉光主题工坊", sub:"内置动态壁纸 · 智能取色 · 对比度修复 · 零权限导出",
+      title:"调色工坊", sub:"DSH 灵感配方 · 智能取色 · 对比度修复 · 内置动态壁纸",
       save:"保存预设", copyCmd:"复制安装命令", download:"导出主题 JSON", copy:"复制 JSON",
       ctDesign:"配色与壁纸", ctImport:"导入体检", base:"精选配方（点即用）", bgmode:"壁纸来源",
       twAurora:"极光动图", twRipple:"晨雾动图", twLiquid:"GPU 液态",
@@ -521,9 +521,9 @@
       exportTitle:"生成的 Mira v6 主题 JSON", vChat:"对话界面", vWel:"新对话", vTerm:"终端配色", dDesk:"桌面", dPhone:"手机",
       expand:"展开", collapse:"收起", sideTitle:"会话", search:"搜索…", secAct:"进行中", secRec:"最近",
       s0:"主题自动取色", s1:"检查 WCAG 对比度", s2:"导出 v6 主题",
-      bMe:"帮我根据这张极光壁纸自动配一套清晰的主题。", bAi:"已自动提取主色并校准文本对比度，鼠标移到窗口里可预览边缘光。",
+      bMe:"帮我切一套克制耐看的深蓝曜石皮肤，文本对比度要高。", bAi:"已应用 DSH 灵感配方并校准对比度；你也可以随时切到内置动态壁纸或拖入自己的图。",
       welTitle:"今天想一起完成什么？", welSub:"选择工作区或直接输入，开始新会话",
-      sp1:"极光动态壁纸", sp2:"自动提取主题色", sp3:"一键导出 JSON", ph:"输入消息，⌘K 搜索…", send:"发送",
+      sp1:"DSH 灵感配色", sp2:"自动提取主题色", sp3:"内置动态壁纸", ph:"输入消息，⌘K 搜索…", send:"发送",
       copiedJson:"已复制主题 JSON", copiedCmd:"已复制一键安装命令（", exported:"已导出 ", savedOk:"已保存预设：",
       autoOk:"已从图片提取主色并自动调整明暗与对比度！", fixedOk:"已自动校准对比度至 WCAG AA ≥ 4.5:1",
       stepsImg:(id,fn,os)=>[
@@ -537,7 +537,7 @@
       ]
     },
     en: {
-      title:"Glass Atelier", sub:"Built-in live WebPs · Auto-Palette · WCAG fix · Zero permissions",
+      title:"Palette Atelier", sub:"DSH-inspired presets · Auto-Palette · WCAG fix · Live WebPs",
       save:"Save", copyCmd:"Copy install cmd", download:"Export JSON", copy:"Copy JSON",
       ctDesign:"Design", ctImport:"Import & Audit", base:"Curated presets", bgmode:"Wallpaper source",
       twAurora:"Aurora WebP", twRipple:"Mist WebP", twLiquid:"GPU liquid",
@@ -553,9 +553,9 @@
       exportTitle:"Generated Mira v6 theme JSON", vChat:"Chat", vWel:"Welcome", vTerm:"Terminal", dDesk:"Desktop", dPhone:"Phone",
       expand:"Expand", collapse:"Controls", sideTitle:"Sessions", search:"Search…", secAct:"Active", secRec:"Recent",
       s0:"Auto-palette theme", s1:"WCAG contrast check", s2:"Export v6 JSON",
-      bMe:"Build a crisp theme matched to this aurora wallpaper.", bAi:"Extracted palette and checked text contrast. Move cursor inside to preview edge glow.",
+      bMe:"Set up a crisp cobalt slate skin inspired by DSH themes.", bAi:"Applied preset and checked WCAG contrast. Switch to built-in live WebPs or drop your own photo anytime.",
       welTitle:"What are we building today?", welSub:"Pick a workspace or type below to start a session",
-      sp1:"Live aurora WebP", sp2:"Auto-palette", sp3:"Export JSON", ph:"Message, ⌘K to search…", send:"Send",
+      sp1:"DSH-inspired presets", sp2:"Auto-palette", sp3:"Built-in live WebPs", ph:"Message, ⌘K to search…", send:"Send",
       copiedJson:"Theme JSON copied", copiedCmd:"Install command copied (", exported:"Exported ", savedOk:"Saved: ",
       autoOk:"Extracted colors and matched light/dark family!", fixedOk:"Adjusted text colors to WCAG AA ≥ 4.5:1",
       stepsImg:(id,fn,os)=>[
@@ -577,13 +577,13 @@
   let savedPresets = [];
 
   const st = {
-    presetKey:"aurora", id:"aurora-drift-custom", label:"Aurora Drift", family:"dark",
-    bg:"#121826", chrome:"#0d1320", fg:"#eef3ff", accent:"#5be0f5",
-    fg4:"#aab6d9", fg5:"#9aa7cc", accentText:"#88e6f8", termBg:"#0e1421",
-    wall:"aurora", area:"window", size:"cover", filename:"wall-aurora-live.webp",
+    presetKey:"cobalt", id:"cobalt-night", label:"Cobalt Night", family:"dark",
+    bg:"#13161d", chrome:"#0e1117", fg:"#f4f9ff", accent:"#4d6bfe",
+    fg4:"#b6c2da", fg5:"#9aa8c4", accentText:"#8fa4ff", termBg:"#0e1117",
+    wall:"liquid", area:"window", size:"cover", filename:"cobalt-night.png",
     blur:0, bright:1, imgOp:0.96, mobileHide:true,
-    scene:["#090f1d","#38f2dc","#6f4ce0"], speed:0.38,
-    surfOp:0.60, corners:"round", run:"beam", pointer:true, select:true, message:true
+    scene:["#0e111a","#4d6bfe","#263675"], speed:0.34,
+    surfOp:0.78, corners:"round", run:"beam", pointer:true, select:true, message:true
   };
 
   const $ = (id) => document.getElementById(id);
@@ -714,7 +714,7 @@
     if (st.message) motion.message = "rise";
     motion.switch = "reveal";
     const out = {
-      label: (st.label || "Glass Atelier Theme").slice(0, 40),
+      label: (st.label || "Palette Atelier Theme").slice(0, 40),
       family: st.family,
       colors: { bg: st.bg, chrome: st.chrome, fg: st.fg, accent: st.accent },
       style: { corners: st.corners, depth: "standard", bubble: "round" },
