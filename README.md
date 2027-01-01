@@ -2,7 +2,7 @@
 
 English | [Chinese](README.zh-CN.md)
 
-**Custom background images for Mira** — pick from 8 built-in anime & scenic wallpapers (including 2 animated WebPs), or drop your own photo, auto-match readable colors, preview inside a real Mira layout, and apply in 2 steps. Zero permissions.
+**One-click custom background images for Mira** — drop any photo or animated WebP, auto-match readable colors, preview inside a real Mira layout, and apply. Also includes 8 built-in anime & scenic wallpapers (2 animated WebPs). Zero permissions.
 
 ![SoraWall preview](pro.mira/cover.png)
 
