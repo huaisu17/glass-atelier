@@ -516,8 +516,8 @@
 
   const I18N = {
     zh: {
-      title:"晴空壁纸", sub:"支持一键自定义背景图片 · 内置 12 张壁纸 · 零权限",
-      apply:"应用到 Mira", dropTitle:"＋ 拖入我的背景图片", dropSub:"自动配色 · 绝不上传 · 支持动图 WebP",
+      title:"晴空壁纸", sub:"支持一键自定义背景图片 · 内置 12 张壁纸 · 本地直写/不上传",
+      apply:"应用到 Mira", applying:"应用中…", applyOk:"已一键应用到 Mira！去「设置 → 外观与语言」切换", applyWarn:"已写入主题，但 _status.json 有提示：", applyFallback:"已切换为手动模式：", dropTitle:"＋ 拖入我的背景图片", dropSub:"自动配色 · 绝不上传 · 支持动图 WebP",
       gridLbl:"内置壁纸（外观页也可直接选）", surfop:"面板透明", blur:"背景模糊", adv:"高级设置",
       id:"文件名 ID", name:"显示名称", family:"深浅", dark:"深色", light:"浅色", accent:"强调色",
       bright:"背景亮度", run:"输入框光效", corners:"圆角", ptr:"鼠标边缘光", mobile:"手机端隐藏动图",
@@ -536,7 +536,7 @@
     },
     en: {
       title:"SoraWall", sub:"One-click custom background images · 12 built-in wallpapers",
-      apply:"Apply to Mira", dropTitle:"＋ Drop my background image", dropSub:"Auto colors · Local only · Supports animated WebP",
+      apply:"Apply to Mira", applying:"Applying…", applyOk:"Applied! Open Settings → Appearance to switch", applyWarn:"Written with _status.json note: ", applyFallback:"Switched to manual mode: ", dropTitle:"＋ Drop my background image", dropSub:"Auto colors · Local only · Supports animated WebP",
       gridLbl:"Built-in wallpapers (also in Appearance)", surfop:"Opacity", blur:"Blur", adv:"Advanced",
       id:"File ID", name:"Label", family:"Family", dark:"Dark", light:"Light", accent:"Accent",
       bright:"Brightness", run:"Run glow", corners:"Corners", ptr:"Pointer light", mobile:"Hide on phone",
@@ -798,13 +798,111 @@
   const dlJson = () => { const n = safeId(st.id)+".json"; const u = URL.createObjectURL(new Blob([JSON.stringify(buildJson(),null,2)+"\n"],{type:"application/json"})); dl(u,n); setTimeout(()=>URL.revokeObjectURL(u),400); toast(I18N[lang].downloaded+n); };
   const copy = (txt, msg) => navigator.clipboard.writeText(txt).catch(()=>{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }).finally(()=>toast(msg));
 
-  const openModal = () => {
+  const openModal = (fallbackMsg) => {
     const note = $("modal-builtin-note");
-    note.style.display = st.isCustom ? "none" : "block";
-    note.textContent = I18N[lang].mBuiltin;
+    if (fallbackMsg) {
+      note.style.display = "block";
+      note.textContent = fallbackMsg;
+    } else {
+      note.style.display = st.isCustom ? "none" : "block";
+      note.textContent = I18N[lang].mBuiltin;
+    }
     $("cmd-box").textContent = installCmd();
     $("apply-modal").classList.add("show");
   };
+
+  const hasService = () => !!(window.space && space.service && typeof space.service.call === "function");
+
+  function prepareCustomPayload(id, dataUrl, origFn) {
+    const ext = safeExt(origFn);
+    const m = /^data:([^;,]+);base64,(.+)$/i.exec(dataUrl || "");
+    const rawB64 = m ? m[2] : "";
+    const approxBytes = Math.floor(rawB64.length * 0.75);
+    if (ext === ".apng" || approxBytes <= 3.8 * 1024 * 1024) {
+      return Promise.resolve({ imageBase64: rawB64, imageExt: ext });
+    }
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 1920;
+        const scale = Math.min(1, maxSide / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+        const w = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
+        const h = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        const outUrl = c.toDataURL("image/webp", 0.88);
+        const isWebp = /^data:image\/webp/i.test(outUrl);
+        const finalUrl = isWebp ? outUrl : c.toDataURL("image/jpeg", 0.88);
+        const finalExt = isWebp ? ".webp" : ".jpg";
+        const idx = finalUrl.indexOf(",");
+        resolve({ imageBase64: finalUrl.slice(idx + 1), imageExt: finalExt });
+      };
+      img.onerror = () => resolve({ imageBase64: rawB64, imageExt: ext });
+      img.src = dataUrl;
+    });
+  }
+
+  function parseServiceResult(res) {
+    if (res && typeof res === "object") {
+      if (typeof res.text === "string") {
+        try { return JSON.parse(res.text); } catch (_) { return res; }
+      }
+      if (Array.isArray(res.content) && res.content[0] && typeof res.content[0].text === "string") {
+        try { return JSON.parse(res.content[0].text); } catch (_) { return res; }
+      }
+      return res;
+    }
+    if (typeof res === "string") {
+      try { return JSON.parse(res); } catch (_) { return { text: res }; }
+    }
+    return res;
+  }
+
+  async function handleApplyClick() {
+    if (!hasService()) {
+      openModal();
+      return;
+    }
+    const b1 = $("btn-apply"), b2 = $("btn-apply-top");
+    const t = I18N[lang];
+    b1.disabled = true; b2.disabled = true;
+    b1.textContent = t.applying; b2.textContent = t.applying;
+    try {
+      const id = safeId(st.id);
+      const themeObj = buildJson();
+      let payload;
+      if (!st.isCustom) {
+        const fn = safeFn(st.fn);
+        themeObj.images[0].source = "assets/" + fn;
+        payload = { id, themeJson: themeObj, builtinAsset: fn };
+      } else {
+        const imgData = await prepareCustomPayload(id, customDataUrl, st.fn);
+        themeObj.images[0].source = "assets/" + id + imgData.imageExt;
+        payload = { id, themeJson: themeObj, imageBase64: imgData.imageBase64, imageExt: imgData.imageExt };
+      }
+      const rawRes = await space.service.call("theme-writer", "apply_theme", payload);
+      const res = parseServiceResult(rawRes);
+      if (res && res.isError) {
+        throw new Error((res.content && res.content[0] && res.content[0].text) || "write failed");
+      }
+      await new Promise((r) => setTimeout(r, 450));
+      let statusMsg = t.applyOk;
+      try {
+        const sRaw = await space.service.call("theme-writer", "get_status", { id });
+        const sObj = parseServiceResult(sRaw);
+        if (sObj && Array.isArray(sObj.errorsForId) && sObj.errorsForId.length > 0) {
+          statusMsg = t.applyWarn + (sObj.errorsForId[0].message || "check _status.json");
+        }
+      } catch (_) {}
+      toast(statusMsg);
+    } catch (err) {
+      openModal(t.applyFallback + (err && err.message ? err.message : String(err)));
+    } finally {
+      b1.disabled = false; b2.disabled = false;
+      b1.textContent = t.apply; b2.textContent = t.apply;
+    }
+  }
 
   function handleFile(file) {
     if (!file) return;
@@ -845,7 +943,7 @@
   document.querySelectorAll("#seg-dev button").forEach(b => b.onclick = () => { pvDev = b.dataset.dev; document.querySelectorAll("#seg-dev button").forEach(x=>x.classList.toggle("active",x===b)); renderAll(); });
   $("btn-expand").onclick = () => { expanded=!expanded; $("main-grid").classList.toggle("expanded",expanded); $("btn-expand").textContent = expanded?I18N[lang].collapse:I18N[lang].expand; };
   $("btn-lang").onclick = () => { lang = lang==="zh"?"en":"zh"; applyLang(); };
-  $("btn-apply").onclick = openModal; $("btn-apply-top").onclick = openModal;
+  $("btn-apply").onclick = handleApplyClick; $("btn-apply-top").onclick = handleApplyClick;
   $("btn-close-modal").onclick = () => $("apply-modal").classList.remove("show");
   $("apply-modal").onclick = e => { if (e.target === $("apply-modal")) $("apply-modal").classList.remove("show"); };
   $("btn-dl-json").onclick = dlJson;
