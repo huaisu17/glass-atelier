@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme Preview</title>
+<style>
+  :root {
+    --bg: var(--background, #101622);
+    --fg: var(--foreground, #eef3fc);
+    --muted: var(--muted-foreground, #96a8c0);
+    --card: var(--card, #161e2e);
+    --line: var(--border, rgba(220,236,255,0.14));
+    --brand: var(--primary, #4fd1c5);
+    --brand-fg: var(--primary-foreground, #061c1a);
+    --font: var(--font-sans, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif);
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 12.5px; display: flex; flex-direction: column; gap: 10px; }
+  .hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .title { font-weight: 700; font-size: 13.5px; }
+  .hint { color: var(--muted); font-size: 11.5px; margin: 0; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: var(--card); display: flex; flex-direction: column; gap: 8px; }
+  .pv { border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; border: 1px solid rgba(255,255,255,0.14); }
+  .bub { padding: 7px 10px; border-radius: 10px; font-size: 11.5px; max-width: 85%; }
+  .bub.me { align-self: flex-end; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { font-family: var(--mono); font-size: 10.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+  .chip.ok { color: #6be2a5; border-color: rgba(107,226,165,0.4); }
+  .chip.warn { color: #f6c873; border-color: rgba(246,200,115,0.45); }
+  .btn { border: 1px solid var(--line); background: var(--brand); color: var(--brand-fg); font-family: inherit; font-weight: 600; font-size: 12px; padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+  .empty { text-align: center; padding: 24px 12px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="title" id="t-title">琉光主题预览 · Glass Atelier</div>
+    <span class="hint" id="t-badge"></span>
+  </div>
+  <div id="content" class="empty">正在读取消息中的主题 JSON…</div>
+<script>
+(function () {
+  const isZh = (navigator.language || "zh").toLowerCase().startsWith("zh");
+  const $ = (id) => document.getElementById(id);
+  const relLum = (hex) => { const h = String(hex || "").replace("#","").padEnd(6,"0"); const c = [0,2,4].map(i => { const v = (parseInt(h.slice(i,i+2),16)||0)/255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); }); return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]; };
+  const ratio = (a, b) => { const l1 = relLum(a), l2 = relLum(b); return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); };
+
+  function extractJson(text) {
+    if (!text) return null;
+    const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    const raw = fence ? fence[1].trim() : text.trim();
+    const start = raw.indexOf("{");
+    const end = raw.lastIndexOf("}");
+    if (start < 0 || end <= start) return null;
+    try { return JSON.parse(raw.slice(start, end + 1)); } catch (_) { return null; }
+  }
+
+  function renderTheme(obj) {
+    const bg = obj.colors?.bg || "#141824";
+    const fg = obj.colors?.fg || "#eef3ff";
+    const accent = obj.colors?.accent || "#4fd1c5";
+    const fam = obj.family || "dark";
+    const fg4 = obj.tokens?.["--th-fg-4"] || fg;
+    const accTxt = obj.tokens?.["--accent-text"] || accent;
+    const pairs = [
+      ["fg/bg", fg, bg, 4.5],
+      ["fg4/bg", fg4, bg, 4.5],
+      ["accent/bg", accTxt, bg, 4.5]
+    ];
+    $("t-badge").textContent = `${fam} · ${obj.label || "Theme"}`;
+    const box = $("content");
+    box.className = "card";
+    box.innerHTML =
+      `<div class="pv" style="background:${bg};color:${fg};">` +
+      `<div class="bub me" style="background:${accent}33;">${isZh ? "这条消息里的主题配色预览" : "Preview from message JSON"}</div>` +
+      `<div class="bub" style="background:rgba(255,255,255,0.08);">${isZh ? "主色与文字清晰度一目了然。" : "Accent and legibility checked."}</div>` +
+      `</div>` +
+      `<div class="chips">${pairs.map(([l,f,b,m]) => { const r = ratio(f,b); const ok = r>=m; return `<span class="chip ${ok?"ok":"warn"}">${l} ${r.toFixed(2)}:1 ${ok?"✓":"!"}</span>`; }).join("")}</div>` +
+      `<button class="btn" id="btn-copy">${isZh ? "复制主题 JSON" : "Copy theme JSON"}</button>`;
+    $("btn-copy").onclick = () => {
+      const txt = JSON.stringify(obj, null, 2);
+      navigator.clipboard.writeText(txt).catch(() => {});
+      if (window.space && space.ui && space.ui.toast) space.ui.toast(isZh ? "已复制主题 JSON" : "Theme JSON copied");
+    };
+  }
+
+  async function init() {
+    let text = "";
+    try {
+      if (window.space && typeof space.me === "function") await space.me();
+      if (window.space && typeof space.context === "function") {
+        const ctx = await space.context();
+        text = ctx?.message?.text || "";
+      }
+    } catch (_) {}
+    const parsed = extractJson(text);
+    if (parsed && (parsed.colors || parsed.tokens)) {
+      renderTheme(parsed);
+    } else {
+      $("content").className = "empty";
+      $("content").textContent = isZh
+        ? "未在这条消息中检测到 Mira 主题 JSON。你可以打开左侧「琉光主题工坊」直接制作或导入主题！"
+        : "No Mira theme JSON found in this message. Open Glass Atelier to craft or import themes!";
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "name": "glass-atelier",
+  "version": "1.0.0",
+  "description": "Standalone Mira theme & wallpaper studio: ships with two 12 fps animated WebP wallpapers (Aurora Drift & Mist Ripple), Auto-Palette color extraction from any photo, WCAG contrast auto-fix, procedural 1600x900 PNG generator, realistic Mira workbench preview (desktop + phone), one-line install commands, and a message.menu preview slot. Zero permissions.",
+  "author": {
+    "name": "huaisu17"
+  },
+  "homepage": "https://github.com/huaisu17/glass-atelier",
+  "repository": "https://github.com/huaisu17/glass-atelier",
+  "license": "MIT",
+  "keywords": [
+    "mira-plugin",
+    "wallpaper",
+    "theme-studio",
+    "palette",
+    "wcag",
+    "design"
+  ],
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "engines": ">=0.0.928",
+      "displayName": "Glass Atelier",
+      "displayNameZh": "琉光主题工坊",
+      "descriptionZh": "独立可视化壁纸与主题工坊：内置两款 12fps 动态 WebP 默认壁纸（极光星湖 / 晨雾山谷），拖入任意图片自动智能取色并匹配浅/深色、导入现有主题 JSON 体检并一键修复 WCAG 对比度、生成 1600×900 流体 PNG、拟真 Mira 四栏桌面/手机双端预览、一键复制安装命令，并支持群消息右键预览主题 JSON。零权限、纯本地、绝不上传图片。",
+      "category": "design",
+      "icon": "pro.mira/icon.png",
+      "cover": "pro.mira/cover.png",
+      "permissions": [],
+      "contributes": {
+        "apps": [
+          {
+            "id": "atelier",
+            "title": "Glass Atelier",
+            "titleZh": "琉光主题工坊",
+            "ui": "pro.mira/ui/atelier.html",
+            "surfaces": [
+              "desktop",
+              "web",
+              "phone"
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "id": "preview-msg",
+            "slot": "message.menu",
+            "title": "Preview theme JSON",
+            "titleZh": "预览主题 JSON",
+            "run": {
+              "ui": "pro.mira/ui/popover.html"
+            },
+            "popover": {
+              "width": 440,
+              "maxHeight": 540
+            }
+          }
+        ]
+      }
+    }
+  }
+}
