@@ -271,6 +271,10 @@
 <img id="def-anime-starry" src="../assets/wall-anime-starry.webp" alt="" hidden>
 <img id="def-anime-sunset" src="../assets/wall-anime-sunset.webp" alt="" hidden>
 <img id="def-anime-sakura" src="../assets/wall-anime-sakura.webp" alt="" hidden>
+<img id="def-anime-neon" src="../assets/wall-anime-neon.webp" alt="" hidden>
+<img id="def-anime-shrine" src="../assets/wall-anime-shrine.webp" alt="" hidden>
+<img id="def-anime-cloud" src="../assets/wall-anime-cloud.webp" alt="" hidden>
+<img id="def-anime-winter" src="../assets/wall-anime-winter.webp" alt="" hidden>
 <img id="def-aurora" src="../assets/wall-aurora-live.webp" alt="" hidden>
 <img id="def-ripple" src="../assets/wall-ripple-live.webp" alt="" hidden>
 <img id="def-fuji" src="../assets/wall-fuji.webp" alt="" hidden>
@@ -283,7 +287,7 @@
       <div class="logo-dot">S</div>
       <div>
         <div class="b-title" id="t-title">晴空壁纸</div>
-        <div class="b-sub" id="t-sub">支持一键自定义背景图片 · 自动配色 · 零权限</div>
+        <div class="b-sub" id="t-sub">支持一键自定义背景图片 · 内置 12 张壁纸 · 零权限</div>
       </div>
     </div>
     <div class="top-actions">
@@ -302,7 +306,7 @@
 
       <div class="sec-lbl">
         <span id="t-grid-lbl">内置壁纸（外观页也可直接选）</span>
-        <span id="t-count" style="font-family:var(--mono);">8</span>
+        <span id="t-count" style="font-family:var(--mono);">12</span>
       </div>
       <div class="wall-grid" id="wall-grid"></div>
 
@@ -478,6 +482,10 @@
     "anime-starry": document.getElementById("def-anime-starry").src,
     "anime-sunset": document.getElementById("def-anime-sunset").src,
     "anime-sakura": document.getElementById("def-anime-sakura").src,
+    "anime-neon": document.getElementById("def-anime-neon").src,
+    "anime-shrine": document.getElementById("def-anime-shrine").src,
+    "anime-cloud": document.getElementById("def-anime-cloud").src,
+    "anime-winter": document.getElementById("def-anime-winter").src,
     "aurora": document.getElementById("def-aurora").src,
     "ripple": document.getElementById("def-ripple").src,
     "fuji": document.getElementById("def-fuji").src,
@@ -487,18 +495,22 @@
 
   const PRESETS = [
     { key:"anime-starry", nameZh:"星夜少女", nameEn:"Starry Aurora", badge:"", family:"dark", bg:"#0f162e", chrome:"#0a1022", fg:"#f0f6ff", accent:"#60d8ff", sec:"#8a6eff", fn:"wall-anime-starry.webp", surf:0.58, run:"beam" },
-    { key:"anime-sunset", nameZh:"海霞少女", nameEn:"Sunset Pier", badge:"", family:"light", bg:"#f8eff2", chrome:"#efe2e7", fg:"#2d1b26", accent:"#c4527a", sec:"#8e7be0", fn:"wall-anime-sunset.webp", surf:0.64, run:"ring" },
-    { key:"anime-sakura", nameZh:"樱窗少女", nameEn:"Sakura Window", badge:"", family:"light", bg:"#f2f8fc", chrome:"#e4f0f7", fg:"#1c2c3c", accent:"#c9547e", sec:"#5aa8e8", fn:"wall-anime-sakura.webp", surf:0.66, run:"ring" },
+    { key:"anime-sunset", nameZh:"海霞少女", nameEn:"Sunset Pier", badge:"", family:"light", bg:"#f8eff2", chrome:"#efe2e7", fg:"#2d1b26", accent:"#ad3d66", sec:"#8e7be0", fn:"wall-anime-sunset.webp", surf:0.64, run:"ring" },
+    { key:"anime-sakura", nameZh:"樱窗少女", nameEn:"Sakura Window", badge:"", family:"light", bg:"#f2f8fc", chrome:"#e4f0f7", fg:"#1c2c3c", accent:"#b03d69", sec:"#5aa8e8", fn:"wall-anime-sakura.webp", surf:0.66, run:"ring" },
+    { key:"anime-neon", nameZh:"雨夜霓虹", nameEn:"Rainy Neon", badge:"", family:"dark", bg:"#111220", chrome:"#0b0c16", fg:"#f2f0ff", accent:"#a87bff", sec:"#ff64b0", fn:"wall-anime-neon.webp", surf:0.60, run:"beam" },
+    { key:"anime-shrine", nameZh:"月夜神社", nameEn:"Moonlit Shrine", badge:"", family:"dark", bg:"#141528", chrome:"#0e0f1e", fg:"#f4f2ff", accent:"#f0a860", sec:"#d85862", fn:"wall-anime-shrine.webp", surf:0.60, run:"ring" },
+    { key:"anime-cloud", nameZh:"云海列车", nameEn:"Sky Train", badge:"", family:"light", bg:"#f0f7fc", chrome:"#e2eff8", fg:"#162838", accent:"#1f6fb8", sec:"#60a8e8", fn:"wall-anime-cloud.webp", surf:0.66, run:"ring" },
+    { key:"anime-winter", nameZh:"初雪灯街", nameEn:"Winter Glow", badge:"", family:"light", bg:"#f3f5fa", chrome:"#e6eaf4", fg:"#1d2436", accent:"#9e5430", sec:"#7c96d8", fn:"wall-anime-winter.webp", surf:0.66, run:"ring" },
     { key:"aurora", nameZh:"极光星湖", nameEn:"Aurora Drift", badge:"GIF", family:"dark", bg:"#121826", chrome:"#0d1320", fg:"#eef3ff", accent:"#5be0f5", sec:"#9275f5", fn:"wall-aurora-live.webp", surf:0.60, run:"beam" },
     { key:"ripple", nameZh:"晨雾山谷", nameEn:"Mist Ripple", badge:"GIF", family:"light", bg:"#f3f9f9", chrome:"#e6f2f2", fg:"#122427", accent:"#0c7f75", sec:"#4ea8c8", fn:"wall-ripple-live.webp", surf:0.66, run:"ring" },
     { key:"fuji", nameZh:"富士暮色", nameEn:"Fuji Twilight", badge:"", family:"dark", bg:"#15131f", chrome:"#0e0d16", fg:"#f6f3ff", accent:"#a68cff", sec:"#e8a878", fn:"wall-fuji.webp", surf:0.62, run:"ring" },
-    { key:"ocean", nameZh:"晚霞海面", nameEn:"Pastel Ocean", badge:"", family:"light", bg:"#f7f0f5", chrome:"#ede2ea", fg:"#271a2b", accent:"#b8548c", sec:"#7d8fe0", fn:"wall-ocean.webp", surf:0.68, run:"ring" },
-    { key:"sakura", nameZh:"晴空樱花", nameEn:"Sakura Sky", badge:"", family:"light", bg:"#fbf4f6", chrome:"#f2e6ea", fg:"#2c1922", accent:"#c74b7c", sec:"#58a8e6", fn:"wall-sakura.webp", surf:0.70, run:"ring" }
+    { key:"ocean", nameZh:"晚霞海面", nameEn:"Pastel Ocean", badge:"", family:"light", bg:"#f7f0f5", chrome:"#ede2ea", fg:"#271a2b", accent:"#a13c77", sec:"#7d8fe0", fn:"wall-ocean.webp", surf:0.68, run:"ring" },
+    { key:"sakura", nameZh:"晴空樱花", nameEn:"Sakura Sky", badge:"", family:"light", bg:"#fbf4f6", chrome:"#f2e6ea", fg:"#2c1922", accent:"#ae3869", sec:"#58a8e6", fn:"wall-sakura.webp", surf:0.70, run:"ring" }
   ];
 
   const I18N = {
     zh: {
-      title:"晴空壁纸", sub:"支持一键自定义背景图片 · 自动配色 · 零权限",
+      title:"晴空壁纸", sub:"支持一键自定义背景图片 · 内置 12 张壁纸 · 零权限",
       apply:"应用到 Mira", dropTitle:"＋ 拖入我的背景图片", dropSub:"自动配色 · 绝不上传 · 支持动图 WebP",
       gridLbl:"内置壁纸（外观页也可直接选）", surfop:"面板透明", blur:"背景模糊", adv:"高级设置",
       id:"文件名 ID", name:"显示名称", family:"深浅", dark:"深色", light:"浅色", accent:"强调色",
@@ -508,7 +520,7 @@
       sideTitle:"会话", search:"搜索…", ph:"输入消息，⌘K 搜索…", send:"发送",
       bMe:"帮我看看这张壁纸配在 Mira 里清不清晰。", bAi:"已自动配好文字颜色与面板透明度，移动鼠标就能看边缘光。",
       welTitle:"今天想一起完成什么？", welSub:"内置 8 套壁纸已直接在「设置 → 外观与语言」里",
-      tip:'💡 <strong>内置 8 套壁纸已直接加进「设置 → 外观与语言」</strong>，不用导文件就能用；这里用来换你自己的图。',
+      tip:'💡 <strong>支持一键自定义背景图片</strong>：拖入你的图自动配色并生成 1 行安装命令，或直接点左侧 12 张壁纸卡片。',
       copyJson:"复制 JSON", mTitle:"应用自定义壁纸到 Mira",
       mBuiltin:"提示：这是内置壁纸，其实不用导出——直接打开「设置 → 外观与语言」就能选！若你微调了透明度/模糊，继续下面 2 步即可保存新副本。",
       ms1:"第 1 步：下载主题文件（自定义图需放到 assets/）", dlJson:"下载 .json 配置", dlImg:"下载背景图片",
@@ -517,7 +529,7 @@
       copiedJson:"已复制主题 JSON", copiedCmd:"已复制安装命令！", autoOk:"已从图片自动提取配色！", fixedOk:"对比度已修复至 ≥ 4.5:1", downloaded:"已下载 "
     },
     en: {
-      title:"SoraWall", sub:"One-click custom background images for Mira · Auto colors · 0 perms",
+      title:"SoraWall", sub:"One-click custom background images · 12 built-in wallpapers",
       apply:"Apply to Mira", dropTitle:"＋ Drop my background image", dropSub:"Auto colors · Local only · Supports animated WebP",
       gridLbl:"Built-in wallpapers (also in Appearance)", surfop:"Opacity", blur:"Blur", adv:"Advanced",
       id:"File ID", name:"Label", family:"Family", dark:"Dark", light:"Light", accent:"Accent",
@@ -527,7 +539,7 @@
       sideTitle:"Sessions", search:"Search…", ph:"Message, ⌘K to search…", send:"Send",
       bMe:"Check if text stays readable on this wallpaper.", bAi:"Matched colors and opacity automatically. Move your cursor to preview edge glow.",
       welTitle:"What are we building today?", welSub:"All 8 built-in wallpapers are ready in Settings → Appearance",
-      tip:'💡 <strong>All 8 built-in wallpapers are already in Settings → Appearance.</strong> Use this studio for your own photos.',
+      tip:'💡 <strong>One-click custom backgrounds</strong>: drop any photo for auto colors and a 1-line install command, or pick from 12 built-in cards.',
       copyJson:"Copy JSON", mTitle:"Apply custom wallpaper to Mira",
       mBuiltin:"Tip: this is a built-in wallpaper — pick it directly in Settings → Appearance! Follow the 2 steps below only if you tweaked it.",
       ms1:"Step 1: Download theme JSON (and image if custom)", dlJson:"Download .json", dlImg:"Download image",

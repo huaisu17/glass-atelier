@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "label": "SoraWall · 月夜神社少女",
+  "family": "dark",
+  "colors": {
+    "bg": "#141528",
+    "chrome": "#0e0f1e",
+    "fg": "#f4f2ff",
+    "accent": "#f0a860"
+  },
+  "style": {
+    "corners": "round",
+    "depth": "standard",
+    "bubble": "round"
+  },
+  "tokens": {
+    "--th-surface": "#141528",
+    "--surface-0": "#141528",
+    "--surface-1": "#0e0f1e",
+    "--surface-2": "#202133",
+    "--surface-3": "#2c2c3e",
+    "--surface-elev": "#272839",
+    "--th-window": "transparent",
+    "--th-rail": "#0b0c19",
+    "--th-sidebar": "rgba(14, 15, 30, 0.56)",
+    "--th-header": "rgba(20, 21, 40, 0.64)",
+    "--th-modal-bg": "#272839",
+    "--th-fg": "#f4f2ff",
+    "--th-fg-2": "#dedcea",
+    "--th-fg-3": "#cccad8",
+    "--th-fg-4": "#b5b4c3",
+    "--th-fg-5": "#a3a2b2",
+    "--th-fg-faint": "#9695a5",
+    "--th-fg-6": "#69697a",
+    "--th-on-ink": "#141528",
+    "--accent": "#f0a860",
+    "--accent-text": "#f0a860",
+    "--accent-fg": "#0b141a",
+    "--accent-dim": "rgba(240, 168, 96, 0.48)",
+    "--brand-glow-a": "rgba(240, 168, 96, 0.86)",
+    "--brand-glow-b": "rgba(216, 88, 98, 0.68)",
+    "--brand-glow-idle": "rgba(240, 168, 96, 0)",
+    "--th-primary": "#f0a860",
+    "--th-primary-fg": "#0b141a",
+    "--th-primary-h": "#f2b170",
+    "--th-control-bg": "#1c1d2c",
+    "--th-control-bg-h": "#2b2c39",
+    "--th-bubble": "#222335",
+    "--th-bubble-own": "#403233",
+    "--th-count": "#f0a860",
+    "--th-count-fg": "#0b141a",
+    "--th-focus": "#f0a860",
+    "--th-action": "#f0a860",
+    "--th-action-fg": "#0b141a",
+    "--th-menu-on": "#493835",
+    "--th-selected-bg": "#403233",
+    "--th-nav-bg": "#0b0c17",
+    "--th-nav-hover": "#23242e",
+    "--th-nav-on": "#4b382b",
+    "--th-nav-on-fg": "#f0a860",
+    "--th-row-hover": "#272839",
+    "--th-row-on": "#493835",
+    "--th-row-on-fg": "#f0a860",
+    "--term-bg": "#0f101e",
+    "--term-fg": "#f4f2ff",
+    "--term-cursor": "#f0a860",
+    "--term-cursor-accent": "#0b141a",
+    "--term-selection": "rgba(240, 168, 96, 0.3)"
+  },
+  "motion": {
+    "run": "ring",
+    "pointer": "light",
+    "select": "liquid",
+    "message": "rise",
+    "switch": "reveal"
+  },
+  "surfaceOpacity": 0.6,
+  "images": [
+    {
+      "area": "window",
+      "source": "assets/wall-anime-shrine.webp",
+      "size": "cover",
+      "position": [
+        50,
+        50
+      ],
+      "opacity": 0.96
+    }
+  ]
+}

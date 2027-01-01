@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "label": "SoraWall · 雨夜霓虹少女",
+  "family": "dark",
+  "colors": {
+    "bg": "#111220",
+    "chrome": "#0b0c16",
+    "fg": "#f2f0ff",
+    "accent": "#a87bff"
+  },
+  "style": {
+    "corners": "round",
+    "depth": "standard",
+    "bubble": "round"
+  },
+  "tokens": {
+    "--th-surface": "#111220",
+    "--surface-0": "#111220",
+    "--surface-1": "#0b0c16",
+    "--surface-2": "#1d1e2b",
+    "--surface-3": "#292a36",
+    "--surface-elev": "#242532",
+    "--th-window": "transparent",
+    "--th-rail": "#090a12",
+    "--th-sidebar": "rgba(11, 12, 22, 0.56)",
+    "--th-header": "rgba(17, 18, 32, 0.64)",
+    "--th-modal-bg": "#242532",
+    "--th-fg": "#f2f0ff",
+    "--th-fg-2": "#dcdae9",
+    "--th-fg-3": "#cac8d7",
+    "--th-fg-4": "#b3b2c1",
+    "--th-fg-5": "#a1a0af",
+    "--th-fg-faint": "#9493a1",
+    "--th-fg-6": "#666675",
+    "--th-on-ink": "#111220",
+    "--accent": "#a87bff",
+    "--accent-text": "#a87bff",
+    "--accent-fg": "#0b141a",
+    "--accent-dim": "rgba(168, 123, 255, 0.48)",
+    "--brand-glow-a": "rgba(168, 123, 255, 0.86)",
+    "--brand-glow-b": "rgba(255, 100, 176, 0.68)",
+    "--brand-glow-idle": "rgba(168, 123, 255, 0)",
+    "--th-primary": "#a87bff",
+    "--th-primary-fg": "#0b141a",
+    "--th-primary-h": "#b188ff",
+    "--th-control-bg": "#1a1b24",
+    "--th-control-bg-h": "#282932",
+    "--th-bubble": "#1f202d",
+    "--th-bubble-own": "#2f274d",
+    "--th-count": "#a87bff",
+    "--th-count-fg": "#0b141a",
+    "--th-focus": "#a87bff",
+    "--th-action": "#a87bff",
+    "--th-action-fg": "#0b141a",
+    "--th-menu-on": "#352b56",
+    "--th-selected-bg": "#2f274d",
+    "--th-nav-bg": "#090911",
+    "--th-nav-hover": "#222229",
+    "--th-nav-on": "#362954",
+    "--th-nav-on-fg": "#b38dff",
+    "--th-row-hover": "#242532",
+    "--th-row-on": "#352b56",
+    "--th-row-on-fg": "#b38dff",
+    "--term-bg": "#0d0d18",
+    "--term-fg": "#f2f0ff",
+    "--term-cursor": "#a87bff",
+    "--term-cursor-accent": "#0b141a",
+    "--term-selection": "rgba(168, 123, 255, 0.3)"
+  },
+  "motion": {
+    "run": "beam",
+    "pointer": "light",
+    "select": "liquid",
+    "message": "rise",
+    "switch": "reveal"
+  },
+  "surfaceOpacity": 0.6,
+  "images": [
+    {
+      "area": "window",
+      "source": "assets/wall-anime-neon.webp",
+      "size": "cover",
+      "position": [
+        50,
+        50
+      ],
+      "opacity": 0.96
+    }
+  ]
+}

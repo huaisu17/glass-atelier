@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "label": "SoraWall · 云海列车少女",
+  "family": "light",
+  "colors": {
+    "bg": "#f0f7fc",
+    "chrome": "#e2eff8",
+    "fg": "#162838",
+    "accent": "#1f6fb8"
+  },
+  "style": {
+    "corners": "round",
+    "depth": "standard",
+    "bubble": "round"
+  },
+  "tokens": {
+    "--th-surface": "#f0f7fc",
+    "--surface-0": "#f0f7fc",
+    "--surface-1": "#e2eff8",
+    "--surface-2": "#f5fafd",
+    "--surface-3": "#e2e8ed",
+    "--surface-elev": "#f8fbfe",
+    "--th-window": "transparent",
+    "--th-rail": "#ddeaf3",
+    "--th-sidebar": "rgba(226, 239, 248, 0.64)",
+    "--th-header": "rgba(240, 247, 252, 0.68)",
+    "--th-modal-bg": "#f8fbfe",
+    "--th-fg": "#162838",
+    "--th-fg-2": "#2c3d4c",
+    "--th-fg-3": "#3d4d5b",
+    "--th-fg-4": "#53626f",
+    "--th-fg-5": "#64737f",
+    "--th-fg-faint": "#64707b",
+    "--th-fg-6": "#9da8b2",
+    "--th-on-ink": "#f0f7fc",
+    "--accent": "#1f6fb8",
+    "--accent-text": "#1f6fb8",
+    "--accent-fg": "#f8fbff",
+    "--accent-dim": "rgba(31, 111, 184, 0.48)",
+    "--brand-glow-a": "rgba(31, 111, 184, 0.72)",
+    "--brand-glow-b": "rgba(96, 168, 232, 0.54)",
+    "--brand-glow-idle": "rgba(31, 111, 184, 0)",
+    "--th-primary": "#1f6fb8",
+    "--th-primary-fg": "#f8fbff",
+    "--th-primary-h": "#1c64a6",
+    "--th-control-bg": "#f0f7fc",
+    "--th-control-bg-h": "#d4e1e9",
+    "--th-bubble": "#f6fafd",
+    "--th-bubble-own": "#d3e4f2",
+    "--th-count": "#1f6fb8",
+    "--th-count-fg": "#f8fbff",
+    "--th-focus": "#1f6fb8",
+    "--th-action": "#1f6fb8",
+    "--th-action-fg": "#f8fbff",
+    "--th-menu-on": "#bed6ec",
+    "--th-selected-bg": "#d3e4f2",
+    "--th-nav-bg": "#ddeaf2",
+    "--th-nav-hover": "#d0dce3",
+    "--th-nav-on": "#a8c8e2",
+    "--th-nav-on-fg": "#194f81",
+    "--th-row-hover": "#e4ebef",
+    "--th-row-on": "#bed6ec",
+    "--th-row-on-fg": "#1b5891",
+    "--term-bg": "#ebf2f7",
+    "--term-fg": "#162838",
+    "--term-cursor": "#1f6fb8",
+    "--term-cursor-accent": "#f8fbff",
+    "--term-selection": "rgba(31, 111, 184, 0.3)"
+  },
+  "motion": {
+    "run": "ring",
+    "pointer": "light",
+    "select": "liquid",
+    "message": "rise",
+    "switch": "reveal"
+  },
+  "surfaceOpacity": 0.66,
+  "images": [
+    {
+      "area": "window",
+      "source": "assets/wall-anime-cloud.webp",
+      "size": "cover",
+      "position": [
+        50,
+        50
+      ],
+      "opacity": 0.96
+    }
+  ]
+}

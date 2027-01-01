@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "label": "SoraWall · 初雪灯街少女",
+  "family": "light",
+  "colors": {
+    "bg": "#f3f5fa",
+    "chrome": "#e6eaf4",
+    "fg": "#1d2436",
+    "accent": "#9e5430"
+  },
+  "style": {
+    "corners": "round",
+    "depth": "standard",
+    "bubble": "round"
+  },
+  "tokens": {
+    "--th-surface": "#f3f5fa",
+    "--surface-0": "#f3f5fa",
+    "--surface-1": "#e6eaf4",
+    "--surface-2": "#f7f8fc",
+    "--surface-3": "#e4e6eb",
+    "--surface-elev": "#fafafd",
+    "--th-window": "transparent",
+    "--th-rail": "#e1e6ef",
+    "--th-sidebar": "rgba(230, 234, 244, 0.64)",
+    "--th-header": "rgba(243, 245, 250, 0.68)",
+    "--th-modal-bg": "#fafafd",
+    "--th-fg": "#1d2436",
+    "--th-fg-2": "#32394a",
+    "--th-fg-3": "#444a59",
+    "--th-fg-4": "#595f6d",
+    "--th-fg-5": "#6a6f7d",
+    "--th-fg-faint": "#686e79",
+    "--th-fg-6": "#a2a6b0",
+    "--th-on-ink": "#f3f5fa",
+    "--accent": "#9e5430",
+    "--accent-text": "#9e5430",
+    "--accent-fg": "#f8fbff",
+    "--accent-dim": "rgba(158, 84, 48, 0.48)",
+    "--brand-glow-a": "rgba(158, 84, 48, 0.72)",
+    "--brand-glow-b": "rgba(124, 150, 216, 0.54)",
+    "--brand-glow-idle": "rgba(158, 84, 48, 0)",
+    "--th-primary": "#9e5430",
+    "--th-primary-fg": "#f8fbff",
+    "--th-primary-h": "#8e4c2b",
+    "--th-control-bg": "#f2f4fa",
+    "--th-control-bg-h": "#d8dce5",
+    "--th-bubble": "#f8f9fc",
+    "--th-bubble-own": "#e7dede",
+    "--th-count": "#9e5430",
+    "--th-count-fg": "#f8fbff",
+    "--th-focus": "#9e5430",
+    "--th-action": "#9e5430",
+    "--th-action-fg": "#f8fbff",
+    "--th-menu-on": "#dfceca",
+    "--th-selected-bg": "#e7dede",
+    "--th-nav-bg": "#e0e6ef",
+    "--th-nav-hover": "#d3d8e1",
+    "--th-nav-on": "#cebdba",
+    "--th-nav-on-fg": "#6a3e2a",
+    "--th-row-hover": "#e7e9ee",
+    "--th-row-on": "#dfceca",
+    "--th-row-on-fg": "#79442c",
+    "--term-bg": "#edf1f5",
+    "--term-fg": "#1d2436",
+    "--term-cursor": "#9e5430",
+    "--term-cursor-accent": "#f8fbff",
+    "--term-selection": "rgba(158, 84, 48, 0.3)"
+  },
+  "motion": {
+    "run": "ring",
+    "pointer": "light",
+    "select": "liquid",
+    "message": "rise",
+    "switch": "reveal"
+  },
+  "surfaceOpacity": 0.66,
+  "images": [
+    {
+      "area": "window",
+      "source": "assets/wall-anime-winter.webp",
+      "size": "cover",
+      "position": [
+        50,
+        50
+      ],
+      "opacity": 0.96
+    }
+  ]
+}
