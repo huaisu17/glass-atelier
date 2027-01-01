@@ -529,7 +529,7 @@
       tip:'💡 <strong>支持一键自定义背景图片</strong>：拖入你的图自动配色并生成 1 行安装命令，或直接点左侧 12 张壁纸卡片。',
       copyJson:"复制 JSON", mTitle:"应用自定义壁纸到 Mira",
       mBuiltin:"提示：这是内置壁纸，其实不用导出——直接打开「设置 → 外观与语言」就能选！若你微调了透明度/模糊，继续下面 2 步即可保存新副本。",
-      ms0:"方式一（最简单）：让对话里的 Mira 自动帮你配置", ms0Desc:"点一下复制口令，粘贴进任意 Mira 对话发送，即可应用你在本插件中选好的背景与配色！", copyPrompt:"复制给 Mira 的配置口令", copiedPrompt:"已复制！粘贴进任意 Mira 对话发送即可自动配置", ms1:"不想走对话时，可手动下载文件再用一行命令归位：", dlJson:"下载 .json 配置", dlImg:"下载背景图片",
+      ms0:"方式一（最简单）：让对话里的 Mira 自动帮你配置", ms0Desc:"点一下复制口令，粘贴进任意 Mira 对话发送，即可应用你在本插件中选好的背景与配色！", copyPrompt:"复制给 Mira 的配置口令", copiedPrompt:"已复制口令！粘贴到任意 Mira 对话即可自动找图并应用", ms1:"不想走对话时，可手动下载文件再用一行命令归位：", dlJson:"下载 .json 配置", dlImg:"下载背景图片",
       ms2:"方式二：手动下载 / 终端命令（可选）", copyCmd:"复制这一行命令",
       ms3:"配置完成后回到 Mira「设置 → 外观与语言」即可看到并立即切换！",
       copiedJson:"已复制主题 JSON", copiedCmd:"已复制安装命令！", autoOk:"已从图片自动提取配色！", fixedOk:"对比度已修复至 ≥ 4.5:1", downloaded:"已下载 "
@@ -568,7 +568,7 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const toast = (m) => { try { if (window.space && space.ui && space.ui.toast) space.ui.toast(m); } catch (_) {} const e = $("toast"); e.textContent = m; e.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => e.classList.remove("show"), 2200); };
-  const safeId = (r) => { let s = (r || "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "my-wallpaper"; return (/^[a-z0-9]/.test(s) ? s : "t-" + s).slice(0, 64); };
+  const safeId = (r) => { const raw = (r || "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, ""); if (!raw) return "sorawall-custom"; const s = /^[a-z]/.test(raw) && raw.length >= 3 ? raw : "sorawall-" + raw; return s.slice(0, 64); };
   const safeFn = (r) => (r || "wallpaper.webp").replace(/[\\/]+/g, "").replace(/\.\./g, "").trim() || "wallpaper.webp";
   const hexRgba = (h, a) => { const x = h.replace("#","").padEnd(6,"0"); return `rgba(${parseInt(x.slice(0,2),16)||0},${parseInt(x.slice(2,4),16)||0},${parseInt(x.slice(4,6),16)||0},${a})`; };
   const rgbHex = (r, g, b) => "#" + [r,g,b].map(v => Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");
@@ -648,9 +648,15 @@
     const id = safeId(st.id), fn = safeFn(st.fn);
     const json = JSON.stringify(buildJson(), null, 2);
     if (lang === "zh") {
-      return `请帮我在 Mira 中安装下面这套自定义壁纸主题：\n1. 把 JSON 写入 ~/.mirasim/themes/${id}.json\n2. 如 ~/Downloads/${fn} 存在，请一并移入 ~/.mirasim/themes/assets/${fn}\n3. 完成后检查 ~/.mirasim/themes/_status.json 确认无报错并告诉我结果。\n\n\`\`\`json\n${json}\n\`\`\``;
+      const findStep = st.isCustom
+        ? `2. 在本机 ~/Downloads、~/Pictures、~/Desktop、~/Documents（含子目录）中查找 "${fn}"，找到后复制到 ~/.mirasim/themes/assets/${fn}（不要修改或删掉原文件）。`
+        : `2. 从 ~/.mirasim/plugins/cache/mira/huaisu17.glass-atelier/*/pro.mira/assets/${fn}（取最新版本）或 ~/Downloads/${fn} 复制到 ~/.mirasim/themes/assets/${fn}。`;
+      return `请帮我在 Mira 中安装下面这套自定义壁纸主题：\n1. 把 JSON 写入 ~/.mirasim/themes/${id}.json\n${findStep}\n3. 完成后检查 ~/.mirasim/themes/_status.json 确认该主题无报错并告诉我结果。\n\n\`\`\`json\n${json}\n\`\`\``;
     }
-    return `Please install this custom Mira wallpaper theme for me:\n1. Save the JSON below to ~/.mirasim/themes/${id}.json\n2. If ~/Downloads/${fn} exists, move it to ~/.mirasim/themes/assets/${fn}\n3. Check ~/.mirasim/themes/_status.json for errors and confirm when ready.\n\n\`\`\`json\n${json}\n\`\`\``;
+    const findStepEn = st.isCustom
+      ? `2. Locate "${fn}" under ~/Downloads, ~/Pictures, ~/Desktop, or ~/Documents (including subfolders) and copy it to ~/.mirasim/themes/assets/${fn} (keep the original file).`
+      : `2. Copy ${fn} from ~/.mirasim/plugins/cache/mira/huaisu17.glass-atelier/*/pro.mira/assets/${fn} (latest version) or ~/Downloads/${fn} to ~/.mirasim/themes/assets/${fn}.`;
+    return `Please install this custom Mira wallpaper theme for me:\n1. Save the JSON below to ~/.mirasim/themes/${id}.json\n${findStepEn}\n3. Check ~/.mirasim/themes/_status.json to confirm no errors for "${id}".\n\n\`\`\`json\n${json}\n\`\`\``;
   }
 
   function installCmd() {
