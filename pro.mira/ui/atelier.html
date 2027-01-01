@@ -414,7 +414,7 @@
             <div class="m-welcome-view" id="view-welcome" style="display:none;">
               <div class="m-wel-logo">S</div>
               <div style="font-size:15px;font-weight:700;" id="m-wel-title">今天想一起完成什么？</div>
-              <div style="font-size:11.5px;opacity:.75;" id="m-wel-sub">在设置 › 外观与语言即可直接切换这 8 套壁纸</div>
+              <div style="font-size:11.5px;opacity:.75;" id="m-wel-sub">在设置 › 外观与语言即可直接切换这 12 套壁纸</div>
             </div>
 
             <div class="m-term" id="view-term" style="display:none;">
@@ -525,11 +525,11 @@
       chat:"对话", welcome:"新对话", term:"终端", desk:"桌面", phone:"手机", expand:"展开", collapse:"收起",
       sideTitle:"会话", search:"搜索…", ph:"输入消息，⌘K 搜索…", send:"发送",
       bMe:"帮我看看这张壁纸配在 Mira 里清不清晰。", bAi:"已自动配好文字颜色与面板透明度，移动鼠标就能看边缘光。",
-      welTitle:"今天想一起完成什么？", welSub:"内置 8 套壁纸已直接在「设置 → 外观与语言」里",
+      welTitle:"今天想一起完成什么？", welSub:"内置 12 套壁纸已直接在「设置 → 外观与语言」里",
       tip:'💡 <strong>支持一键自定义背景图片</strong>：拖入你的图自动配色并生成 1 行安装命令，或直接点左侧 12 张壁纸卡片。',
       copyJson:"复制 JSON", mTitle:"应用自定义壁纸到 Mira",
       mBuiltin:"提示：这是内置壁纸，其实不用导出——直接打开「设置 → 外观与语言」就能选！若你微调了透明度/模糊，继续下面 2 步即可保存新副本。",
-      ms0:"方式一（最简单）：让对话里的 Mira 自动帮你配置", ms0Desc:"点一下复制口令，粘贴进任意 Mira 对话发送，即可应用你在本插件中选好的背景与配色！", copyPrompt:"复制给 Mira 的配置口令", copiedPrompt:"已复制口令！粘贴到任意 Mira 对话即可自动找图并应用", ms1:"不想走对话时，可手动下载文件再用一行命令归位：", dlJson:"下载 .json 配置", dlImg:"下载背景图片",
+      ms0:"方式一（最简单）：让对话里的 Mira 自动帮你配置", ms0Desc:"点一下复制口令，粘贴进任意 Mira 对话发送；会自动使用纯 ASCII 文件名写入主题，避免中文/括号导致黑屏。", copyPrompt:"复制给 Mira 的配置口令", copiedPrompt:"已复制口令！粘贴到任意 Mira 对话发送即可配置", ms1:"不想走对话时，可手动下载文件再用一行命令归位：", dlJson:"下载 .json 配置", dlImg:"下载背景图片",
       ms2:"方式二：手动下载 / 终端命令（可选）", copyCmd:"复制这一行命令",
       ms3:"配置完成后回到 Mira「设置 → 外观与语言」即可看到并立即切换！",
       copiedJson:"已复制主题 JSON", copiedCmd:"已复制安装命令！", autoOk:"已从图片自动提取配色！", fixedOk:"对比度已修复至 ≥ 4.5:1", downloaded:"已下载 "
@@ -544,11 +544,11 @@
       chat:"Chat", welcome:"New chat", term:"Terminal", desk:"Desktop", phone:"Phone", expand:"Expand", collapse:"Controls",
       sideTitle:"Sessions", search:"Search…", ph:"Message, ⌘K to search…", send:"Send",
       bMe:"Check if text stays readable on this wallpaper.", bAi:"Matched colors and opacity automatically. Move your cursor to preview edge glow.",
-      welTitle:"What are we building today?", welSub:"All 8 built-in wallpapers are ready in Settings → Appearance",
+      welTitle:"What are we building today?", welSub:"All 12 built-in wallpapers are ready in Settings → Appearance",
       tip:'💡 <strong>One-click custom backgrounds</strong>: drop any photo for auto colors and a 1-line install command, or pick from 12 built-in cards.',
       copyJson:"Copy JSON", mTitle:"Apply custom wallpaper to Mira",
       mBuiltin:"Tip: this is a built-in wallpaper — pick it directly in Settings → Appearance! Follow the 2 steps below only if you tweaked it.",
-      ms0:"Option 1 (easiest): Let Mira set it up in chat", ms0Desc:"Copy this prompt and paste it into any Mira chat to apply the background & colors you picked here!", copyPrompt:"Copy prompt for Mira", copiedPrompt:"Copied! Paste into any Mira chat to apply automatically", ms1:"Prefer manual setup? Download the files, then run this command:", dlJson:"Download .json", dlImg:"Download image",
+      ms0:"Option 1 (easiest): Let Mira set it up in chat", ms0Desc:"Copy this prompt and paste it into any Mira chat. Uses an ASCII-safe asset filename to avoid blank backgrounds.", copyPrompt:"Copy prompt for Mira", copiedPrompt:"Copied! Paste into any Mira chat to apply", ms1:"Prefer manual setup? Download the files, then run this command:", dlJson:"Download .json", dlImg:"Download image",
       ms2:"Option 2: Manual download / terminal command", copyCmd:"Copy command",
       ms3:"Open Mira Settings → Appearance to select your new theme immediately!",
       copiedJson:"JSON copied", copiedCmd:"Install command copied!", autoOk:"Palette extracted from image!", fixedOk:"Contrast fixed to ≥ 4.5:1", downloaded:"Downloaded "
@@ -570,6 +570,8 @@
   const toast = (m) => { try { if (window.space && space.ui && space.ui.toast) space.ui.toast(m); } catch (_) {} const e = $("toast"); e.textContent = m; e.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => e.classList.remove("show"), 2200); };
   const safeId = (r) => { const raw = (r || "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, ""); if (!raw) return "sorawall-custom"; const s = /^[a-z]/.test(raw) && raw.length >= 3 ? raw : "sorawall-" + raw; return s.slice(0, 64); };
   const safeFn = (r) => (r || "wallpaper.webp").replace(/[\\/]+/g, "").replace(/\.\./g, "").trim() || "wallpaper.webp";
+  const safeExt = (r) => { const m = safeFn(r).toLowerCase().match(/\.(png|jpe?g|webp|apng)$/); return m ? (m[1] === "jpeg" ? ".jpg" : "." + m[1]) : ".webp"; };
+  const targetFn = () => st.isCustom ? (safeId(st.id) + safeExt(st.fn)) : safeFn(st.fn);
   const hexRgba = (h, a) => { const x = h.replace("#","").padEnd(6,"0"); return `rgba(${parseInt(x.slice(0,2),16)||0},${parseInt(x.slice(2,4),16)||0},${parseInt(x.slice(4,6),16)||0},${a})`; };
   const rgbHex = (r, g, b) => "#" + [r,g,b].map(v => Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");
   const relLum = (hex) => { const h = hex.replace("#","").padEnd(6,"0"); const c = [0,2,4].map(i => { const v = (parseInt(h.slice(i,i+2),16)||0)/255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }); return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]; };
@@ -619,7 +621,7 @@
     const dk = st.family === "dark", tow = dk ? "#f6fbff" : "#0e1620", afg = bestFg(st.accent);
     const navBg = mix(st.chrome, dk?"#000000":"#cdd8de", 0.22);
     const navOn = mix(navBg, st.accent, 0.28), rowOn = mix(st.bg, st.accent, 0.24);
-    const imgObj = { area:"window", source:"assets/"+safeFn(st.fn), size:"cover", position:[50,50], opacity:0.96, brightness:Number(st.bright.toFixed(2)) };
+    const imgObj = { area:"window", source:"assets/"+targetFn(), size:"cover", position:[50,50], opacity:0.96, brightness:Number(st.bright.toFixed(2)) };
     if (st.blur > 0) imgObj.blur = st.blur;
     if (st.mobileHide) imgObj.mobile = { hidden:true };
     return {
@@ -645,26 +647,30 @@
   }
 
   function chatPrompt() {
-    const id = safeId(st.id), fn = safeFn(st.fn);
+    const id = safeId(st.id), origFn = safeFn(st.fn), tfn = targetFn();
     const json = JSON.stringify(buildJson(), null, 2);
     if (lang === "zh") {
       const imgLine = st.isCustom
-        ? `2. 把背景图 "${fn}" 放到 ~/.mirasim/themes/assets/${fn}（优先看 ~/Downloads，找不到再搜常见目录或问我路径）。`
-        : `2. 从已装插件缓存 ~/.mirasim/plugins/cache/mira/huaisu17.glass-atelier/*/pro.mira/assets/${fn} 或 ~/Downloads/${fn} 复制到 ~/.mirasim/themes/assets/${fn}。`;
-      return `请帮我应用这套 Mira 背景主题：\n1. 把 JSON 写入 ~/.mirasim/themes/${id}.json\n${imgLine}\n3. 检查 _status.json 确认无报错后告诉我。\n\n\`\`\`json\n${json}\n\`\`\``;
+        ? (origFn !== tfn
+          ? `2. 找到背景图 "${origFn}" 并复制/转换为纯 ASCII 文件名 ~/.mirasim/themes/assets/${tfn}（若超过 5 MB 建议转成 ≤1920px WebP；找不到文件请先问我路径）。`
+          : `2. 找到背景图 "${origFn}" 并复制到 ~/.mirasim/themes/assets/${tfn}（找不到文件请先问我路径）。`)
+        : `2. 从已装插件缓存 ~/.mirasim/plugins/cache/mira/huaisu17.glass-atelier/*/pro.mira/assets/${tfn} 复制到 ~/.mirasim/themes/assets/${tfn}（找不到请先问我）。`;
+      return `请帮我应用这套 Mira 背景主题：\n1. 把 JSON 写入 ~/.mirasim/themes/${id}.json\n${imgLine}\n3. 检查 ~/.mirasim/themes/_status.json 确认 "${id}" 无报错后告诉我结果。\n\n\`\`\`json\n${json}\n\`\`\``;
     }
     const imgLineEn = st.isCustom
-      ? `2. Put "${fn}" into ~/.mirasim/themes/assets/${fn} (check ~/Downloads first; otherwise search or ask me for its path).`
-      : `2. Copy ${fn} from ~/.mirasim/plugins/cache/mira/huaisu17.glass-atelier/*/pro.mira/assets/${fn} or ~/Downloads/${fn} to ~/.mirasim/themes/assets/${fn}.`;
-    return `Please apply this Mira background theme:\n1. Save the JSON to ~/.mirasim/themes/${id}.json\n${imgLineEn}\n3. Check _status.json for errors and confirm.\n\n\`\`\`json\n${json}\n\`\`\``;
+      ? (origFn !== tfn
+        ? `2. Locate "${origFn}" and copy/convert it to the ASCII filename ~/.mirasim/themes/assets/${tfn} (convert to <=1920px WebP if >5 MB; ask me for its path if not found).`
+        : `2. Locate "${origFn}" and copy it to ~/.mirasim/themes/assets/${tfn} (ask me for its path if not found).`)
+      : `2. Copy ${tfn} from ~/.mirasim/plugins/cache/mira/huaisu17.glass-atelier/*/pro.mira/assets/${tfn} to ~/.mirasim/themes/assets/${tfn} (ask me if not found).`;
+    return `Please apply this Mira background theme:\n1. Save the JSON to ~/.mirasim/themes/${id}.json\n${imgLineEn}\n3. Check ~/.mirasim/themes/_status.json and confirm "${id}" has zero errors.\n\n\`\`\`json\n${json}\n\`\`\``;
   }
 
   function installCmd() {
-    const id = safeId(st.id), fn = safeFn(st.fn);
+    const id = safeId(st.id), tfn = targetFn();
     if (osMode === "win") {
-      return `$t="$HOME\\.mirasim\\themes"; New-Item -ItemType Directory -Force "$t\\assets" | Out-Null; Move-Item -Force "$HOME\\Downloads\\${id}.json" "$t\\${id}.json"; Move-Item -Force "$HOME\\Downloads\\${fn}" "$t\\assets\\${fn}"`;
+      return `$t="$HOME\\.mirasim\\themes"; New-Item -ItemType Directory -Force "$t\\assets" | Out-Null; Move-Item -Force "$HOME\\Downloads\\${id}.json" "$t\\${id}.json"; Move-Item -Force "$HOME\\Downloads\\${tfn}" "$t\\assets\\${tfn}"`;
     }
-    return `mkdir -p ~/.mirasim/themes/assets && mv ~/Downloads/${id}.json ~/.mirasim/themes/ && mv ~/Downloads/${fn} ~/.mirasim/themes/assets/`;
+    return `mkdir -p ~/.mirasim/themes/assets && mv ~/Downloads/${id}.json ~/.mirasim/themes/ && mv ~/Downloads/${tfn} ~/.mirasim/themes/assets/`;
   }
 
   function renderGrid() {
@@ -772,7 +778,7 @@
     $("pv-code").innerHTML = `<span style="color:${st.accentText}">"surfaceOpacity"</span>: ${st.surf.toFixed(2)}, <span style="color:${st.accentText}">"blur"</span>: ${st.blur}`;
 
     $("view-term").style.background = hexRgba(st.termBg, Math.max(0.68, st.surf));
-    $("m-term-lines").innerHTML = `<div><span style="color:#56c98a">➜</span> <span style="color:${st.accentText}">~/.mirasim/themes</span> ls</div><div style="opacity:.82">${esc(safeId(st.id))}.json  assets/${esc(safeFn(st.fn))}</div>`;
+    $("m-term-lines").innerHTML = `<div><span style="color:#56c98a">➜</span> <span style="color:${st.accentText}">~/.mirasim/themes</span> ls</div><div style="opacity:.82">${esc(safeId(st.id))}.json  assets/${esc(targetFn())}</div>`;
     const ansi = dk ? ["#0b0e17","#f5899b","#80dba5","#f0c878","#80bfff","#c4a3ff","#6ad2f5","#dce3f7","#818fb5","#ffb2bf","#a6ecc0","#ffdd96","#a9d4ff","#dcc6ff","#9ae3fc","#f5f7ff"]
                     : ["#122427","#b5363f","#1f754d","#91620e","#1b6399","#7c3f99","#0e747a","#d9e7e7","#526c72","#d44b55","#289160","#b07b16","#257ab8","#9850b8","#129199","#f5fbfb"];
     $("m-ansi-bar").innerHTML = ansi.map(c=>`<div class="m-ansi-sw" style="background:${c}"></div>`).join("");
@@ -843,13 +849,10 @@
   $("btn-close-modal").onclick = () => $("apply-modal").classList.remove("show");
   $("apply-modal").onclick = e => { if (e.target === $("apply-modal")) $("apply-modal").classList.remove("show"); };
   $("btn-dl-json").onclick = dlJson;
-  $("btn-dl-img").onclick = () => { dl(wallSrc(), safeFn(st.fn)); toast(I18N[lang].downloaded+safeFn(st.fn)); };
-  $("btn-dl-wall").onclick = () => { dl(wallSrc(), safeFn(st.fn)); toast(I18N[lang].downloaded+safeFn(st.fn)); };
+  $("btn-dl-img").onclick = () => { const n = targetFn(); dl(wallSrc(), n); toast(I18N[lang].downloaded+n); };
+  $("btn-dl-wall").onclick = () => { const n = targetFn(); dl(wallSrc(), n); toast(I18N[lang].downloaded+n); };
   $("btn-os").onclick = () => { osMode = osMode==="win"?"unix":"win"; $("cmd-box").textContent = installCmd(); toast(osMode==="win"?"Windows PowerShell":"macOS / Linux"); };
-  $("btn-copy-prompt").onclick = () => {
-    if (st.isCustom && customDataUrl) { try { dl(customDataUrl, safeFn(st.fn)); } catch (_) {} }
-    copy(chatPrompt(), I18N[lang].copiedPrompt);
-  };
+  $("btn-copy-prompt").onclick = () => copy(chatPrompt(), I18N[lang].copiedPrompt);
   $("btn-copy-cmd").onclick = () => copy(installCmd(), I18N[lang].copiedCmd);
   $("btn-copy-json").onclick = () => copy(JSON.stringify(buildJson(), null, 2), I18N[lang].copiedJson);
   $("btn-fix-wcag").onclick = () => { const tow = st.family==="dark"?"#f6fbff":"#0e1620"; st.fg=ensure(st.fg,st.bg,7,tow); st.fg4=ensure(st.fg4,st.bg,4.6,tow); st.accentText=ensure(st.accent,st.bg,4.6,tow); renderAll(); toast(I18N[lang].fixedOk); };
