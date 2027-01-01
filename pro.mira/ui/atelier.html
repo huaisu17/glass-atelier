@@ -648,15 +648,15 @@
     const id = safeId(st.id), fn = safeFn(st.fn);
     const json = JSON.stringify(buildJson(), null, 2);
     if (lang === "zh") {
-      const findStep = st.isCustom
-        ? `2. 在本机 ~/Downloads、~/Pictures、~/Desktop、~/Documents（含子目录）中查找 "${fn}"，找到后复制到 ~/.mirasim/themes/assets/${fn}（不要修改或删掉原文件）。`
-        : `2. 从 ~/.mirasim/plugins/cache/mira/huaisu17.glass-atelier/*/pro.mira/assets/${fn}（取最新版本）或 ~/Downloads/${fn} 复制到 ~/.mirasim/themes/assets/${fn}。`;
-      return `请帮我在 Mira 中安装下面这套自定义壁纸主题：\n1. 把 JSON 写入 ~/.mirasim/themes/${id}.json\n${findStep}\n3. 完成后检查 ~/.mirasim/themes/_status.json 确认该主题无报错并告诉我结果。\n\n\`\`\`json\n${json}\n\`\`\``;
+      const imgLine = st.isCustom
+        ? `2. 把背景图 "${fn}" 放到 ~/.mirasim/themes/assets/${fn}（优先看 ~/Downloads，找不到再搜常见目录或问我路径）。`
+        : `2. 从已装插件缓存 ~/.mirasim/plugins/cache/mira/huaisu17.glass-atelier/*/pro.mira/assets/${fn} 或 ~/Downloads/${fn} 复制到 ~/.mirasim/themes/assets/${fn}。`;
+      return `请帮我应用这套 Mira 背景主题：\n1. 把 JSON 写入 ~/.mirasim/themes/${id}.json\n${imgLine}\n3. 检查 _status.json 确认无报错后告诉我。\n\n\`\`\`json\n${json}\n\`\`\``;
     }
-    const findStepEn = st.isCustom
-      ? `2. Locate "${fn}" under ~/Downloads, ~/Pictures, ~/Desktop, or ~/Documents (including subfolders) and copy it to ~/.mirasim/themes/assets/${fn} (keep the original file).`
-      : `2. Copy ${fn} from ~/.mirasim/plugins/cache/mira/huaisu17.glass-atelier/*/pro.mira/assets/${fn} (latest version) or ~/Downloads/${fn} to ~/.mirasim/themes/assets/${fn}.`;
-    return `Please install this custom Mira wallpaper theme for me:\n1. Save the JSON below to ~/.mirasim/themes/${id}.json\n${findStepEn}\n3. Check ~/.mirasim/themes/_status.json to confirm no errors for "${id}".\n\n\`\`\`json\n${json}\n\`\`\``;
+    const imgLineEn = st.isCustom
+      ? `2. Put "${fn}" into ~/.mirasim/themes/assets/${fn} (check ~/Downloads first; otherwise search or ask me for its path).`
+      : `2. Copy ${fn} from ~/.mirasim/plugins/cache/mira/huaisu17.glass-atelier/*/pro.mira/assets/${fn} or ~/Downloads/${fn} to ~/.mirasim/themes/assets/${fn}.`;
+    return `Please apply this Mira background theme:\n1. Save the JSON to ~/.mirasim/themes/${id}.json\n${imgLineEn}\n3. Check _status.json for errors and confirm.\n\n\`\`\`json\n${json}\n\`\`\``;
   }
 
   function installCmd() {
@@ -846,7 +846,10 @@
   $("btn-dl-img").onclick = () => { dl(wallSrc(), safeFn(st.fn)); toast(I18N[lang].downloaded+safeFn(st.fn)); };
   $("btn-dl-wall").onclick = () => { dl(wallSrc(), safeFn(st.fn)); toast(I18N[lang].downloaded+safeFn(st.fn)); };
   $("btn-os").onclick = () => { osMode = osMode==="win"?"unix":"win"; $("cmd-box").textContent = installCmd(); toast(osMode==="win"?"Windows PowerShell":"macOS / Linux"); };
-  $("btn-copy-prompt").onclick = () => copy(chatPrompt(), I18N[lang].copiedPrompt);
+  $("btn-copy-prompt").onclick = () => {
+    if (st.isCustom && customDataUrl) { try { dl(customDataUrl, safeFn(st.fn)); } catch (_) {} }
+    copy(chatPrompt(), I18N[lang].copiedPrompt);
+  };
   $("btn-copy-cmd").onclick = () => copy(installCmd(), I18N[lang].copiedCmd);
   $("btn-copy-json").onclick = () => copy(JSON.stringify(buildJson(), null, 2), I18N[lang].copiedJson);
   $("btn-fix-wcag").onclick = () => { const tow = st.family==="dark"?"#f6fbff":"#0e1620"; st.fg=ensure(st.fg,st.bg,7,tow); st.fg4=ensure(st.fg4,st.bg,4.6,tow); st.accentText=ensure(st.accent,st.bg,4.6,tow); renderAll(); toast(I18N[lang].fixedOk); };
