@@ -1,7 +1,7 @@
 {
   "name": "glass-atelier",
-  "version": "1.4.0",
-  "description": "8 wallpaper themes ready directly in Settings -> Appearance (3 original anime girls + 3 scenic photos + 2 animated 12 fps WebPs), plus a minimal SoraWall studio to drop any custom image with auto colors and 2-step install. Zero permissions.",
+  "version": "1.4.1",
+  "description": "Custom background images for Mira with 8 built-in wallpapers (3 original anime scenic girls + 3 Unsplash landscapes + 2 animated 12 fps WebP loops). Drop any photo, auto-match colors, preview live, and export theme JSON. Zero permissions.",
   "author": {
     "name": "huaisu17"
   },
@@ -22,7 +22,7 @@
       "engines": ">=0.0.928",
       "displayName": "SoraWall",
       "displayNameZh": "晴空壁纸 · 自定义背景",
-      "descriptionZh": "8 套壁纸主题直接可在「设置 → 外观与语言」一键切换（3 张原创二次元少女 + 3 张实拍风景 + 2 张 12fps 动态 WebP）；同时附带极简「晴空壁纸」工坊，拖入自己的图自动配色、预览并一键生成安装命令。零权限、不上传图片。",
+      "descriptionZh": "给 Mira 自定义背景图片：内置 8 张壁纸（3 张原创二次元少女风景 + 3 张实拍风景 + 2 张 12fps 动态极光/晨雾 WebP）。拖入任意图片实时预览、自动取色、一键导出主题。零权限、不上传图片。",
       "category": "design",
       "icon": "pro.mira/icon.png",
       "cover": "pro.mira/cover.png",
