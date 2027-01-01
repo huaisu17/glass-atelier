@@ -1,7 +1,7 @@
 {
   "name": "glass-atelier",
-  "version": "1.1.0",
-  "description": "DSH-inspired Mira theme & wallpaper studio: Cobalt Night, Parchment, Forest, Dusk, Rose and Hacker Green presets plus two built-in 12 fps animated WebP wallpapers (Aurora Drift & Mist Ripple), Auto-Palette extraction from any photo, WCAG contrast auto-fix, procedural PNG generator, desktop/phone workbench preview, and a message.menu preview slot. Zero permissions.",
+  "version": "1.2.0",
+  "description": "Custom background images for Mira: drop any photo or animated WebP, preview it live inside a Mira layout, auto-match colors and contrast, and export a ready-to-use theme JSON. Includes 5 scenic wallpapers (Fuji, Pastel Ocean, Sakura, Aurora, Mist) and 6 DSH-inspired presets. Zero permissions.",
   "author": {
     "name": "huaisu17"
   },
@@ -22,7 +22,7 @@
       "engines": ">=0.0.928",
       "displayName": "Palette Atelier",
       "displayNameZh": "调色工坊",
-      "descriptionZh": "灵感来自 DSH 皮肤体系的独立主题与壁纸工坊：内置深蓝曜石、暖纸羊皮、松雾森系、暮紫黄昏、山茶蔷薇、黑客终端 6 套配色，并完整保留极光星湖 / 晨雾山谷两款 12fps 动态 WebP 壁纸；支持任意壁纸自动取色、导入主题 JSON 体检并一键修复 WCAG 对比度、生成 1600×900 PNG 壁纸、拟真桌面/手机双端预览、一键复制安装命令与群消息右键预览。零权限、纯本地。",
+      "descriptionZh": "给 Mira 自定义背景图片：拖入任意图片或动态 WebP，在拟真 Mira 界面里实时预览、自动取色并校准对比度，一键导出主题配置。内置 5 张实拍壁纸（富士暮色 / 晚霞海面 / 晴空樱花 / 极光星湖 / 晨雾山谷）和 6 套 DSH 灵感配色。零权限、不上传图片。",
       "category": "design",
       "icon": "pro.mira/icon.png",
       "cover": "pro.mira/cover.png",

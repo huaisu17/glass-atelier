@@ -2,36 +2,36 @@
 
 English | [Chinese](README.zh-CN.md)
 
-A standalone, zero-permission **theme & wallpaper studio** app for Mira inspired by refined **DSH editorial skin palettes** (`Cobalt Night`, `Parchment`, `Forest Night`, `Dusk Violet`, `Rose Velvet`, and `Hacker Green`). Inside the preset picker, both built-in **12 fps animated WebP wallpapers** (`Aurora Drift` and `Mist Ripple`) remain preserved and ready to use or download.
+**Set any custom background image for Mira** — preview it live inside a real Mira layout, auto-match colors and contrast, then export a ready-to-use theme file. Zero permissions, local only.
 
-![Preview of Palette Atelier](pro.mira/cover.png)
+![Palette Atelier preview](pro.mira/cover.png)
 
-## Features
+## 3 steps
 
-- **DSH-inspired editorial presets**: launches into **Cobalt Night** (`#4d6bfe` on warm slate `#13161d`), with one-click switching across **Parchment**, **Forest Night**, **Dusk Violet**, **Rose Velvet**, **Hacker Green**, plus the two preserved animated WebP themes (**Aurora Drift** & **Mist Ripple**).
-- **Two preserved 12 fps animated WebP wallpapers**: switch to `wall-aurora-live.webp` or `wall-ripple-live.webp` anytime, and download either file straight from the studio into `~/.mirasim/themes/assets/`.
-- **Auto-Palette from any photo**: drop any local PNG, JPEG, WebP, or animated WebP to detect light/dark family, extract a balanced accent, and generate a readable Mira v6 theme (purely client-side via Canvas — never uploaded).
-- **Procedural 1600×900 PNG generator**: create and download crisp ambient wallpapers in one click.
-- **Import & audit existing theme JSON**: paste any Mira theme JSON to preview live, catch unknown `motion` keys, and **auto-fix failing WCAG AA (>= 4.5:1) contrast pairs** with one click.
-- **Realistic Mira workbench preview**: switch between Conversation, Welcome, and Terminal (16-color ANSI palette), toggle **Desktop / Phone** framing (`360px`-ready), expand full-width, and hover to preview `pointer: light` glow plus animated `beam` / `ring` composer borders.
-- **Zero-friction install**: copy JSON, download `<id>.json`, or copy a one-line **PowerShell / bash** command that writes directly into `~/.mirasim/themes/<id>.json`.
-- **`message.menu` preview slot** (Mira `>= 0.0.928`): click a channel/group message containing a theme JSON block to preview its palette and contrast right inside a popover.
+1. Open **Palette Atelier** in Mira and **drop your own background image** (PNG / JPEG / WebP / animated WebP) — or pick one of the 5 built-in wallpapers below.
+2. Adjust opacity, blur, brightness, or click **Auto-fix contrast** so text stays readable.
+3. Click **Copy install cmd** (or **Export JSON**) and save it to `~/.mirasim/themes/`, putting your image in `~/.mirasim/themes/assets/`. Mira reloads it instantly.
 
-## Install & Use
+## Built-in wallpapers
 
-1. Open Mira **Settings -> Plugins**, search for **Palette Atelier**, and install or update to **1.1.0** (zero permissions requested).
-2. Open **Palette Atelier** from the Plugins page or right sidebar on desktop, web, or phone (`Android` / mobile web).
-3. Pick a DSH-inspired preset, switch to a built-in live WebP wallpaper, drop your own photo, or open the **Import & Audit** tab.
-4. Click **Copy install cmd** or **Export JSON** to install the generated theme into `~/.mirasim/themes/`.
+| Wallpaper | Type |
+|---|---|
+| **Fuji Twilight** | Static photo (`1280x720` WebP) |
+| **Pastel Ocean** | Static photo (`1280x720` WebP) |
+| **Sakura Sky** | Static photo (`1280x720` WebP) |
+| **Aurora Drift** | Animated loop (`960x540`, 12 fps WebP) |
+| **Mist Ripple** | Animated loop (`960x540`, 12 fps WebP) |
 
-## Privacy, permissions & photo credits
+Also includes 6 DSH-inspired color presets, a `1600x900` gradient PNG generator, desktop/phone preview, theme JSON import/audit, and a `message.menu` preview popover (`>= 0.0.928`).
 
-- **Zero permissions** (`permissions: []`): no network access, no local services, no disk write, and zero token overhead. Local presets are stored via `space.storage`.
-- Built-in animated wallpaper base photos come from Unsplash under the [Unsplash License](https://unsplash.com/license):
-  - Misty mountain valley (`wall-ripple-live.webp` / `still-ripple-live.webp`): **Bailey Zindel** (`photo-1506744038136-46273834b3fb`).
-  - Starry aurora lake (`wall-aurora-live.webp` / `still-aurora-live.webp`): `images.unsplash.com/photo-1513786704796-b35842f0dca6`.
-- Application code, UI, presets, cover, icon, and animations are released under the [MIT License](LICENSE).
+## Privacy & credits
 
-## License
+- **Zero permissions** (`permissions: []`): images stay in your browser sandbox and are never uploaded.
+- Built-in photos are from Unsplash ([Unsplash License](https://unsplash.com/license)):
+  - Misty mountain valley: Bailey Zindel (`photo-1506744038136-46273834b3fb`)
+  - Aurora lake: `photo-1513786704796-b35842f0dca6`
+  - Fuji twilight: `photo-1763944319725-b8cb19265781`
+  - Pastel dusk ocean: `photo-1756894348949-0d1aa11aa34e`
+  - Cherry blossoms: `photo-1774078454849-d87ca4c29773`
 
-[MIT](LICENSE)
+[MIT License](LICENSE)
