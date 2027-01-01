@@ -6,13 +6,13 @@
 <title>SoraWall</title>
 <style>
   :root {
-    --bg: var(--background, #13161d);
-    --fg: var(--foreground, #f4f9ff);
-    --muted: var(--muted-foreground, #96a4bd);
-    --card: var(--card, #1b1e26);
-    --line: var(--border, rgba(214, 224, 245, 0.13));
-    --brand: var(--primary, #4d6bfe);
-    --brand-fg: var(--primary-foreground, #f4f8ff);
+    --bg: var(--background, #0d1220);
+    --fg: var(--foreground, #f2f6ff);
+    --muted: var(--muted-foreground, #96a6c4);
+    --card: var(--card, #141b2e);
+    --line: var(--border, rgba(220, 236, 255, 0.14));
+    --brand: var(--primary, #60d8ff);
+    --brand-fg: var(--primary-foreground, #081826);
     --font: var(--font-sans, "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif);
     --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
     --radius: 12px;
@@ -26,81 +26,107 @@
   .shell { display: grid; grid-template-rows: auto 1fr; height: 100%; min-height: 100vh; }
   .topbar {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 10px 14px; border-bottom: 1px solid var(--line);
+    padding: 10px 16px; border-bottom: 1px solid var(--line);
     background: color-mix(in srgb, var(--card) 86%, transparent);
-    backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 30; flex-wrap: wrap;
+    backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 30;
   }
   .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .logo-dot {
     width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
-    background: linear-gradient(135deg, #4d6bfe, #8a6ae6 60%, #d4577c);
-    box-shadow: 0 2px 12px rgba(77, 107, 254, 0.36);
-    display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #f6f9ff;
+    background: linear-gradient(135deg, #60d8ff, #8a6eff 55%, #f08ab2);
+    display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #081826;
   }
   .b-title { font-weight: 700; font-size: 14px; white-space: nowrap; }
-  .b-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px; }
-  .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .b-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-actions { display: flex; align-items: center; gap: 8px; }
   .btn {
     border: 1px solid var(--line); background: var(--card); color: var(--fg);
     font-family: inherit; font-size: 12px; font-weight: 600;
-    padding: 6px 10px; border-radius: 8px; cursor: pointer;
+    padding: 6px 12px; border-radius: 9px; cursor: pointer;
     transition: border-color .15s, background .15s, transform .08s; white-space: nowrap;
   }
   .btn:hover { border-color: color-mix(in srgb, var(--brand) 65%, var(--line)); }
   .btn:active { transform: translateY(1px); }
   .btn.primary { background: var(--brand); color: var(--brand-fg); border-color: transparent; }
   .btn.primary:hover { filter: brightness(1.06); }
-  .btn.sm { padding: 4px 8px; font-size: 11.5px; }
-  .main { display: grid; grid-template-columns: 344px 1fr; min-height: 0; overflow: hidden; }
+  .btn.sm { padding: 4px 9px; font-size: 11.5px; }
+  .btn.lg { width: 100%; padding: 10px 14px; font-size: 13px; border-radius: 10px; }
+
+  .main { display: grid; grid-template-columns: 318px 1fr; min-height: 0; overflow: hidden; }
   .main.expanded { grid-template-columns: 1fr; }
   .main.expanded .controls { display: none; }
-  @media (max-width: 900px) {
+  @media (max-width: 880px) {
     .main { grid-template-columns: 1fr; overflow-y: auto; }
     .controls { border-right: none; border-bottom: 1px solid var(--line); overflow: visible; order: 2; }
     .stage { order: 1; overflow: visible; }
     .b-sub { display: none; }
-    .btn { min-height: 36px; }
   }
+
   .controls {
-    border-right: 1px solid var(--line); overflow-y: auto; padding: 12px;
-    display: flex; flex-direction: column; gap: 10px;
+    border-right: 1px solid var(--line); overflow-y: auto; padding: 14px;
+    display: flex; flex-direction: column; gap: 14px;
   }
-  .stage { overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-  .section {
+  .stage {
+    overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
+  }
+
+  /* Drop button */
+  .drop {
+    border: 1.5px dashed color-mix(in srgb, var(--brand) 60%, var(--line));
+    border-radius: 12px; padding: 13px 12px; text-align: center; cursor: pointer;
+    background: color-mix(in srgb, var(--brand) 8%, transparent);
+    transition: border-color .15s, background .15s;
+  }
+  .drop:hover, .drop.drag { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 16%, transparent); }
+  .drop strong { font-size: 13px; display: block; }
+  .drop small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+  /* Visual Thumbnail Wallpaper Grid */
+  .sec-lbl {
+    font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.03em;
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: -6px;
+  }
+  .wall-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .w-card {
+    position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden;
+    border: 2px solid transparent; padding: 0; cursor: pointer; background: #101624;
+    transition: transform .12s, border-color .15s;
+  }
+  .w-card:hover { transform: translateY(-1px); }
+  .w-card.active { border-color: var(--brand); box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 28%, transparent); }
+  .w-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .w-card-cap {
+    position: absolute; inset: auto 0 0 0; padding: 14px 7px 5px;
+    background: linear-gradient(transparent, rgba(6, 10, 20, 0.82));
+    color: #fff; font-size: 11px; font-weight: 600; text-align: left;
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  }
+  .w-tag {
+    font-size: 9px; font-weight: 700; padding: 1px 4px; border-radius: 4px;
+    background: rgba(96, 216, 255, 0.25); color: #bdf2ff; backdrop-filter: blur(4px);
+  }
+
+  /* 2 Essential Sliders */
+  .card-box {
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+    padding: 11px 12px; display: flex; flex-direction: column; gap: 10px;
   }
-  .sec-title {
-    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
-    color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  }
-  .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .preset-btn {
-    border: 1px solid var(--line); background: transparent; color: var(--fg);
-    border-radius: 9px; padding: 6px 8px; cursor: pointer;
-    display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-family: inherit; text-align: left;
-    min-height: 34px;
-  }
-  .preset-btn.active { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 14%, transparent); }
-  .swatch { width: 17px; height: 17px; border-radius: 5px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.28); }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .row label { font-size: 12px; color: var(--fg); white-space: nowrap; }
   .val { font-family: var(--mono); font-size: 11px; color: var(--muted); min-width: 38px; text-align: right; }
+  input[type="range"] { flex: 1; accent-color: var(--brand); }
   input[type="text"], textarea, select {
     background: color-mix(in srgb, var(--bg) 72%, var(--card));
     color: var(--fg); border: 1px solid var(--line); border-radius: 7px;
     padding: 6px 8px; font-family: inherit; font-size: 12px; outline: none; width: 100%;
   }
-  textarea { font-family: var(--mono); font-size: 11px; resize: vertical; min-height: 80px; }
-  input[type="text"]:focus, textarea:focus, select:focus { border-color: var(--brand); }
-  input[type="range"] { flex: 1; accent-color: var(--brand); }
-  input[type="color"] {
-    width: 30px; height: 22px; padding: 1px; border-radius: 6px;
-    border: 1px solid var(--line); background: transparent; cursor: pointer;
-  }
+  textarea { font-family: var(--mono); font-size: 11px; min-height: 76px; resize: vertical; }
+  input[type="color"] { width: 30px; height: 22px; padding: 1px; border-radius: 6px; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hint { font-size: 11px; color: var(--muted); margin: 0; }
   .seg {
     display: inline-flex; background: color-mix(in srgb, var(--bg) 72%, var(--card));
-    border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; flex-wrap: wrap;
+    border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px;
   }
   .seg button {
     border: none; background: transparent; color: var(--muted);
@@ -108,53 +134,30 @@
     padding: 4px 8px; border-radius: 6px; cursor: pointer; white-space: nowrap;
   }
   .seg button.active { background: var(--brand); color: var(--brand-fg); }
-  .drop {
-    border: 1.5px dashed color-mix(in srgb, var(--brand) 52%, var(--line));
-    border-radius: 10px; padding: 11px; text-align: center; cursor: pointer;
-    background: color-mix(in srgb, var(--brand) 6%, transparent);
-    transition: border-color .15s, background .15s;
-  }
-  .drop.drag { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 16%, transparent); }
-  .drop small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
-  .wall-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .wall-pill {
-    border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 60%, var(--card));
-    color: var(--fg); border-radius: 8px; padding: 5px 6px; font-size: 11px; font-weight: 600;
-    cursor: pointer; text-align: center; font-family: inherit;
-  }
-  .wall-pill.active { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 15%, transparent); }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .hint { font-size: 11px; color: var(--muted); margin: 0; }
-  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .chip {
-    border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 60%, var(--card));
-    color: var(--muted); border-radius: 999px; padding: 3px 9px; font-size: 11px; font-family: var(--mono);
-  }
-  .chip.ok { color: #6be2a5; border-color: rgba(107, 226, 165, 0.38); }
-  .chip.warn { color: #f6c873; border-color: rgba(246, 200, 115, 0.45); }
-  .saved-list { display: flex; flex-wrap: wrap; gap: 6px; }
-  .saved-pill {
-    display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px;
-    border-radius: 8px; border: 1px solid var(--line);
-    background: color-mix(in srgb, var(--bg) 60%, var(--card)); font-size: 11.5px;
-  }
-  .saved-pill button { border: none; background: transparent; color: var(--fg); cursor: pointer; padding: 0; font: inherit; }
-  .saved-pill .del { color: var(--muted); }
 
-  /* Preview Toolbar & Realistic Mira Workbench */
+  /* Collapsible Advanced Section */
+  details.adv {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 9px 12px;
+  }
+  details.adv summary {
+    cursor: pointer; font-size: 12px; font-weight: 600; color: var(--muted); list-style: none;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  details.adv summary::-webkit-details-marker { display: none; }
+  details.adv[open] summary { color: var(--fg); margin-bottom: 10px; }
+  .adv-body { display: flex; flex-direction: column; gap: 9px; }
+
+  /* Realistic Mira Preview */
   .pv-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .pv-wrap { display: flex; justify-content: center; width: 100%; }
   .mira-win {
-    position: relative; width: 100%; height: 448px; border-radius: 14px; overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 18px 52px rgba(0,0,0,0.42);
-    display: grid; grid-template-columns: 44px 186px 1fr 36px;
-    transition: width .22s ease, height .22s ease, border-radius .2s ease; user-select: none;
+    position: relative; width: 100%; height: 486px; border-radius: 14px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 20px 54px rgba(0,0,0,0.42);
+    display: grid; grid-template-columns: 44px 184px 1fr 34px; user-select: none;
+    transition: width .22s ease, height .22s ease;
   }
-  .main.expanded .mira-win { height: 590px; }
-  .mira-win.phone {
-    width: 312px; max-width: 100%; height: 520px; border-radius: 26px;
-    border-width: 6px; border-color: #1c222d; grid-template-columns: 1fr;
-  }
+  .main.expanded .mira-win { height: 610px; }
+  .mira-win.phone { width: 310px; max-width: 100%; height: 520px; border-radius: 26px; border: 6px solid #1c222d; grid-template-columns: 1fr; }
   .mira-win.phone .m-rail, .mira-win.phone .m-side, .mira-win.phone .m-tools, .mira-win.phone .m-win-dots { display: none !important; }
   @media (max-width: 720px) {
     .mira-win { grid-template-columns: 1fr; height: 390px; }
@@ -162,10 +165,8 @@
   }
   .m-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
   .m-bg-img { position: absolute; inset: 0; background-position: 50% 50%; background-size: cover; background-repeat: no-repeat; }
-  .m-bg-ov { position: absolute; inset: 0; }
-  .m-ptr-glow { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .2s ease; }
+  .m-ptr-glow { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .2s; }
   .mira-win.ptr-on:hover .m-ptr-glow { opacity: 1; }
-  @keyframes liquidDrift { 0%{background-position:0% 42%} 50%{background-position:100% 58%} 100%{background-position:0% 42%} }
   @keyframes beamPulse {
     0% { box-shadow: -6px -4px 16px var(--pv-glow-a), 6px 4px 16px var(--pv-glow-b), 0 0 0 1.5px var(--pv-accent); }
     50% { box-shadow: 6px -4px 18px var(--pv-glow-b), -6px 4px 18px var(--pv-glow-a), 0 0 0 1.5px var(--pv-accent); }
@@ -177,77 +178,92 @@
   }
   .m-rail, .m-side, .m-main, .m-tools { position: relative; z-index: 1; min-height: 0; }
   .m-rail { display: flex; flex-direction: column; align-items: center; padding: 10px 0; gap: 6px; border-right: 1px solid rgba(255,255,255,0.08); }
-  .m-space-ic {
-    width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
-    background: linear-gradient(135deg,#4d6bfe,#8a6ae6 62%,#d4577c); font-weight: 800; font-size: 11px; color: #f6f9ff; margin-bottom: 4px;
-  }
+  .m-space-ic { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg,#60d8ff,#8a6eff 60%,#f08ab2); font-weight: 800; font-size: 11px; color: #081826; margin-bottom: 4px; }
   .m-nav-btn { position: relative; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; border: none; background: transparent; color: inherit; opacity: 0.72; }
   .m-nav-btn.active { opacity: 1; }
   .m-nav-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .m-badge { position: absolute; top: 1px; right: 1px; min-width: 13px; height: 13px; border-radius: 999px; font-size: 9px; font-weight: 700; display: grid; place-items: center; padding: 0 3px; }
   .m-spacer { flex: 1; }
-  .m-avatar { position: relative; width: 25px; height: 25px; border-radius: 999px; background: linear-gradient(135deg,#74e0d8,#6382f7); display: grid; place-items: center; font-size: 10px; font-weight: 700; color: #081822; }
+  .m-avatar { position: relative; width: 25px; height: 25px; border-radius: 999px; background: linear-gradient(135deg,#60d8ff,#c496ff); display: grid; place-items: center; font-size: 10px; font-weight: 700; color: #081826; }
   .m-avatar::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 8px; height: 8px; border-radius: 999px; background: #3dd68c; border: 2px solid var(--pv-nav-bg,#0b0e17); }
   .m-side { display: flex; flex-direction: column; padding: 10px 8px; gap: 7px; border-right: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(8px); }
   .m-side-top { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; font-size: 12px; font-weight: 700; }
-  .m-search { padding: 5px 8px; border-radius: 7px; font-size: 11px; opacity: 0.85; }
-  .m-sec-lbl { font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em; opacity: 0.56; padding: 2px 6px 0; text-transform: uppercase; }
+  .m-search { padding: 5px 8px; border-radius: 7px; font-size: 11px; opacity: 0.86; }
   .m-sess { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: 8px; cursor: pointer; }
   .m-sess-top { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; }
-  .m-sess-meta { font-size: 10px; opacity: 0.62; padding-left: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-sess-meta { font-size: 10px; opacity: 0.65; padding-left: 13px; }
   .m-dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
   .m-main { display: flex; flex-direction: column; min-width: 0; }
-  .m-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(10px); flex-shrink: 0; }
+  .m-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(10px); flex-shrink: 0; }
   .m-hdr-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .m-win-dots { display: flex; gap: 5px; }
   .m-win-dots span { width: 9px; height: 9px; border-radius: 999px; }
   .m-hdr-title { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .m-agent-pill { font-size: 10px; padding: 1px 7px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
-  .m-body { flex: 1; padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; min-height: 0; position: relative; }
-  .m-msg { display: flex; flex-direction: column; gap: 3px; max-width: 88%; }
+  .m-body { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .m-msg { display: flex; flex-direction: column; gap: 3px; max-width: 84%; }
   .m-msg.me { align-self: flex-end; align-items: flex-end; }
-  .m-msg-role { font-size: 9.5px; opacity: 0.62; padding: 0 4px; display: flex; align-items: center; gap: 5px; }
+  .m-msg-role { font-size: 9.5px; opacity: 0.65; padding: 0 4px; display: flex; align-items: center; gap: 5px; }
   .m-bub { padding: 8px 11px; font-size: 11.5px; line-height: 1.5; border: 1px solid rgba(255,255,255,0.08); }
-  .m-code { margin-top: 6px; padding: 8px 10px; border-radius: 8px; font-family: var(--mono); font-size: 10.5px; line-height: 1.5; border: 1px solid rgba(255,255,255,0.09); overflow-x: auto; white-space: pre; }
-  .m-status-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
-  .m-st-pill { font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 600; }
-  .m-welcome-view { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 18px; text-align: center; position: relative; }
-  .m-wel-logo { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg,#4d6bfe,#8a6ae6 60%,#d4577c); display: grid; place-items: center; font-weight: 800; font-size: 17px; color: #f6f9ff; }
-  .m-wel-starters { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-  .m-starter { font-size: 10.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); }
+  .m-code { margin-top: 6px; padding: 8px 10px; border-radius: 8px; font-family: var(--mono); font-size: 10.5px; border: 1px solid rgba(255,255,255,0.09); overflow-x: auto; white-space: pre; }
+  .m-welcome-view { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 18px; text-align: center; }
+  .m-wel-logo { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg,#60d8ff,#8a6eff 60%,#f08ab2); display: grid; place-items: center; font-weight: 800; font-size: 17px; color: #081826; }
   .m-term { flex: 1; padding: 12px 14px; font-family: var(--mono); font-size: 11px; line-height: 1.65; display: flex; flex-direction: column; gap: 2px; overflow: auto; }
   .m-ansi-bar { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: auto; padding-top: 8px; }
   .m-ansi-sw { height: 14px; border-radius: 4px; }
-  .m-composer-wrap { padding: 0 12px 10px; flex-shrink: 0; }
+  .m-composer-wrap { padding: 0 12px 11px; flex-shrink: 0; }
   .m-composer { border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; border: 1.5px solid rgba(255,255,255,0.14); backdrop-filter: blur(10px); }
   .m-composer.beam { animation: beamPulse 2.8s ease-in-out infinite; }
   .m-composer.ring { animation: ringPulse 2.6s ease-in-out infinite; }
   .m-comp-bar { display: flex; align-items: center; justify-content: space-between; font-size: 10px; }
   .m-send-btn { padding: 3px 10px; border-radius: 7px; font-weight: 700; font-size: 10.5px; }
   .m-tools { display: flex; flex-direction: column; align-items: center; padding: 10px 0; gap: 6px; border-left: 1px solid rgba(255,255,255,0.08); }
-  .m-tool-ic { width: 25px; height: 25px; border-radius: 7px; display: grid; place-items: center; opacity: 0.68; }
+  .m-tool-ic { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; opacity: 0.68; }
   .m-tool-ic svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-  pre.json-out {
-    margin: 0; padding: 10px; border-radius: 10px;
-    background: color-mix(in srgb, var(--bg) 82%, #000); border: 1px solid var(--line);
-    color: var(--fg); font-family: var(--mono); font-size: 11px; max-height: 185px; overflow: auto; white-space: pre;
+  /* Bottom tip banner */
+  .tip-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 10px 14px; font-size: 12px; color: var(--muted);
   }
-  .steps { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
-  .steps code { font-family: var(--mono); color: var(--fg); background: color-mix(in srgb, var(--bg) 65%, var(--card)); padding: 1px 5px; border-radius: 4px; }
+  .tip-bar strong { color: var(--fg); }
+
+  /* Simple Apply Modal (zero window.alert!) */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(4, 8, 18, 0.72); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 80;
+  }
+  .modal-bg.show { display: flex; }
+  .modal {
+    width: min(500px, 100%); background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  }
+  .modal-hdr { display: flex; align-items: center; justify-content: space-between; }
+  .modal-title { font-size: 15px; font-weight: 700; }
+  .m-step {
+    background: color-mix(in srgb, var(--bg) 68%, var(--card));
+    border: 1px solid var(--line); border-radius: 11px; padding: 11px 12px;
+    display: flex; flex-direction: column; gap: 8px; font-size: 12px;
+  }
+  .m-step code { font-family: var(--mono); color: var(--brand); font-size: 11px; word-break: break-all; }
+  .cmd-box {
+    margin: 0; padding: 9px 10px; border-radius: 8px; background: #090d16; color: #dbeafe;
+    font-family: var(--mono); font-size: 10.5px; overflow-x: auto; white-space: pre-wrap; word-break: break-all;
+    border: 1px solid rgba(255,255,255,0.1); max-height: 110px;
+  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { font-family: var(--mono); font-size: 10.5px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); }
+  .chip.ok { color: #6be2a5; border-color: rgba(107,226,165,0.38); }
+  .chip.warn { color: #f6c873; border-color: rgba(246,200,115,0.45); }
   .toast {
-    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-    background: #102027; color: #e9fbfa; border: 1px solid rgba(79, 209, 197, 0.55);
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: #10202e; color: #eef8ff; border: 1px solid color-mix(in srgb, var(--brand) 60%, transparent);
     padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38); opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99;
   }
   .toast.show { opacity: 1; }
-  .tab-bar { display: flex; gap: 4px; }
-  .mini-tab {
-    flex: 1; border: 1px solid var(--line); background: transparent; color: var(--muted);
-    font-family: inherit; font-size: 11.5px; font-weight: 600; padding: 6px; border-radius: 8px; cursor: pointer;
-  }
-  .mini-tab.active { color: var(--brand-fg); background: var(--brand); border-color: transparent; }
 </style>
 </head>
 <body>
@@ -255,11 +271,11 @@
 <img id="def-anime-starry" src="../assets/wall-anime-starry.webp" alt="" hidden>
 <img id="def-anime-sunset" src="../assets/wall-anime-sunset.webp" alt="" hidden>
 <img id="def-anime-sakura" src="../assets/wall-anime-sakura.webp" alt="" hidden>
+<img id="def-aurora" src="../assets/wall-aurora-live.webp" alt="" hidden>
+<img id="def-ripple" src="../assets/wall-ripple-live.webp" alt="" hidden>
 <img id="def-fuji" src="../assets/wall-fuji.webp" alt="" hidden>
 <img id="def-ocean" src="../assets/wall-ocean.webp" alt="" hidden>
 <img id="def-sakura" src="../assets/wall-sakura.webp" alt="" hidden>
-<img id="def-aurora" src="../assets/wall-aurora-live.webp" alt="" hidden>
-<img id="def-ripple" src="../assets/wall-ripple-live.webp" alt="" hidden>
 
 <div class="shell">
   <header class="topbar">
@@ -267,63 +283,45 @@
       <div class="logo-dot">S</div>
       <div>
         <div class="b-title" id="t-title">晴空壁纸</div>
-        <div class="b-sub" id="t-sub">给 Mira 自定义背景图片 · 二次元 & 实拍壁纸 · 自动取色</div>
+        <div class="b-sub" id="t-sub">8 套内置壁纸已直进「外观与语言」· 拖入任意图片自定义</div>
       </div>
     </div>
     <div class="top-actions">
       <button class="btn sm" id="btn-lang">EN / 中</button>
-      <button class="btn sm" id="btn-save">保存预设</button>
-      <button class="btn sm" id="btn-copy-cmd">复制安装命令</button>
-      <button class="btn primary sm" id="btn-download">导出主题 JSON</button>
+      <button class="btn primary sm" id="btn-apply-top">应用到 Mira</button>
     </div>
   </header>
 
   <main class="main" id="main-grid">
     <aside class="controls">
-      <div class="tab-bar">
-        <button class="mini-tab active" data-ctab="design" id="ct-design">配色与壁纸</button>
-        <button class="mini-tab" data-ctab="import" id="ct-import">导入体检</button>
+      <input type="file" id="in-file" accept="image/png,image/jpeg,image/webp,image/apng" style="display:none">
+      <div class="drop" id="drop-zone">
+        <strong id="t-drop-title">＋ 拖入我的背景图片</strong>
+        <small id="t-drop-sub">自动配色 · 绝不上传 · 支持动图 WebP</small>
       </div>
 
-      <div id="cpanel-design" style="display:flex;flex-direction:column;gap:10px;">
-        <section class="section">
-          <div class="sec-title"><span id="t-base">精选配方（点即用）</span></div>
-          <div class="preset-grid" id="preset-grid"></div>
-        </section>
+      <div class="sec-lbl">
+        <span id="t-grid-lbl">内置壁纸（外观页也可直接选）</span>
+        <span id="t-count" style="font-family:var(--mono);">8</span>
+      </div>
+      <div class="wall-grid" id="wall-grid"></div>
 
-        <section class="section">
-          <div class="sec-title"><span id="t-bgmode">壁纸来源</span></div>
-          <div class="wall-pills" id="wall-pills" style="grid-template-columns:repeat(3,1fr);">
-            <button class="wall-pill active" data-wall="anime-starry" id="tw-a-starry">星夜少女</button>
-            <button class="wall-pill" data-wall="anime-sunset" id="tw-a-sunset">海霞少女</button>
-            <button class="wall-pill" data-wall="anime-sakura" id="tw-a-sakura">樱窗少女</button>
-            <button class="wall-pill" data-wall="aurora" id="tw-aurora">极光动图</button>
-            <button class="wall-pill" data-wall="ripple" id="tw-ripple">晨雾动图</button>
-            <button class="wall-pill" data-wall="fuji" id="tw-fuji">富士暮色</button>
-            <button class="wall-pill" data-wall="ocean" id="tw-ocean">晚霞海面</button>
-            <button class="wall-pill" data-wall="sakura" id="tw-sakura">晴空樱花</button>
-            <button class="wall-pill" data-wall="liquid" id="tw-liquid">GPU 液态</button>
-          </div>
-          <input type="file" id="in-file" accept="image/png,image/jpeg,image/webp,image/apng" style="display:none">
-          <div class="drop" id="drop-zone">
-            <strong id="t-drop-title">拖入自定义壁纸（自动取色！）</strong>
-            <small id="t-drop-sub">PNG / JPEG / WebP / 动态 WebP · 纯本地绝不上传</small>
-          </div>
-          <div class="two-col">
-            <button class="btn sm" id="btn-auto-pal">✨ 重新智能取色</button>
-            <button class="btn sm" id="btn-dl-wall">下载当前壁纸</button>
-          </div>
-          <button class="btn sm" id="btn-gen-png">🎲 生成 1600×900 流体 PNG 壁纸</button>
-        </section>
+      <div class="card-box">
+        <div class="row"><label id="t-lbl-surfop">面板透明</label><input type="range" id="in-surfop" min="0.15" max="0.96" step="0.02" value="0.58"><span class="val" id="val-surfop">0.58</span></div>
+        <div class="row"><label id="t-lbl-blur">背景模糊</label><input type="range" id="in-blur" min="0" max="32" step="1" value="0"><span class="val" id="val-blur">0px</span></div>
+      </div>
 
-        <section class="section">
-          <div class="sec-title"><span id="t-identity">主题信息</span></div>
+      <button class="btn primary lg" id="btn-apply">应用到 Mira</button>
+
+      <details class="adv">
+        <summary><span id="t-adv">高级设置</span><span>▸</span></summary>
+        <div class="adv-body">
           <div class="two-col">
             <div><label class="hint" id="t-lbl-id">文件名 ID</label><input type="text" id="in-id" value="starry-aurora-girl" maxlength="64"></div>
             <div><label class="hint" id="t-lbl-name">显示名称</label><input type="text" id="in-label" value="Starry Aurora" maxlength="40"></div>
           </div>
           <div class="row">
-            <label id="t-lbl-family">主题明暗</label>
+            <label id="t-lbl-family">深浅</label>
             <div class="seg" id="seg-family">
               <button data-fam="dark" class="active" id="tf-dark">深色</button>
               <button data-fam="light" id="tf-light">浅色</button>
@@ -331,71 +329,36 @@
           </div>
           <div class="row">
             <label id="t-lbl-accent">强调色</label>
-            <div style="display:flex;align-items:center;gap:6px;"><input type="color" id="in-accent"><span class="val" id="val-accent"></span></div>
+            <div style="display:flex;align-items:center;gap:6px;"><input type="color" id="in-accent" value="#60d8ff"><span class="val" id="val-accent">#60d8ff</span></div>
           </div>
-          <div class="row"><label id="t-lbl-surfop">面板不透明度</label><input type="range" id="in-surfop" min="0.1" max="1" step="0.02" value="0.62"><span class="val" id="val-surfop">0.62</span></div>
-        </section>
-
-        <section class="section" id="sec-img-opts">
-          <div class="sec-title"><span id="t-imgopts">壁纸调节</span></div>
+          <div class="row"><label id="t-lbl-bright">背景亮度</label><input type="range" id="in-bright" min="0.4" max="1.6" step="0.05" value="1"><span class="val" id="val-bright">1.00</span></div>
+          <div class="row"><label id="t-lbl-run">输入框光效</label>
+            <select id="in-run" style="width:110px;"><option value="beam">beam</option><option value="ring">ring</option><option value="none">none</option></select>
+          </div>
+          <div class="row"><label id="t-lbl-corners">圆角</label>
+            <select id="in-corners" style="width:110px;"><option value="round">round</option><option value="standard">standard</option><option value="sharp">sharp</option></select>
+          </div>
+          <div class="row"><label id="t-lbl-ptr">鼠标边缘光</label><input type="checkbox" id="in-ptr" checked></div>
+          <div class="row"><label id="t-lbl-mobile">手机端隐藏动图</label><input type="checkbox" id="in-mobile-hide" checked></div>
           <div class="two-col">
-            <div><label class="hint" id="t-lbl-area">区域</label>
-              <select id="in-area"><option value="window">window</option><option value="workbench">workbench</option><option value="conversation">conversation</option><option value="sidebar">sidebar</option><option value="welcome">welcome</option></select>
-            </div>
-            <div><label class="hint" id="t-lbl-size">填充</label>
-              <select id="in-size"><option value="cover">cover</option><option value="contain">contain</option></select>
-            </div>
+            <button class="btn sm" id="btn-fix-wcag">修复对比度</button>
+            <button class="btn sm" id="btn-dl-wall">下载当前图</button>
           </div>
-          <div><label class="hint" id="t-lbl-src">图片文件名（themes/assets/）</label><input type="text" id="in-filename" value="wall-aurora-live.webp"></div>
-          <div class="row"><label id="t-lbl-blur">模糊</label><input type="range" id="in-blur" min="0" max="40" step="1" value="0"><span class="val" id="val-blur">0px</span></div>
-          <div class="row"><label id="t-lbl-bright">亮度</label><input type="range" id="in-bright" min="0.3" max="1.8" step="0.05" value="1"><span class="val" id="val-bright">1.00</span></div>
-          <div class="row"><label id="t-lbl-imgop">不透明</label><input type="range" id="in-imgop" min="0.1" max="1" step="0.02" value="0.96"><span class="val" id="val-imgop">0.96</span></div>
-          <div class="row"><label id="t-lbl-mobile">手机端隐藏动态壁纸</label><input type="checkbox" id="in-mobile-hide" checked></div>
-        </section>
-
-        <section class="section" id="sec-liq-opts" style="display:none;">
-          <div class="sec-title"><span id="t-liqopts">GPU 液态参数</span></div>
-          <div class="row"><label id="t-lbl-scol">三色</label><div style="display:flex;gap:6px;"><input type="color" id="in-sc0"><input type="color" id="in-sc1"><input type="color" id="in-sc2"></div></div>
-          <div class="row"><label id="t-lbl-speed">流速</label><input type="range" id="in-speed" min="0" max="1" step="0.02" value="0.38"><span class="val" id="val-speed">0.38</span></div>
-        </section>
-
-        <section class="section">
-          <div class="sec-title"><span id="t-motion">风格与动效</span></div>
-          <div class="two-col">
-            <div><label class="hint" id="t-lbl-corners">圆角</label><select id="in-corners"><option value="round">round</option><option value="standard">standard</option><option value="sharp">sharp</option></select></div>
-            <div><label class="hint" id="t-lbl-run">运行光效</label><select id="in-run"><option value="beam">beam</option><option value="ring">ring</option><option value="none">none</option></select></div>
-          </div>
-          <div class="row"><label id="t-lbl-ptr">鼠标边缘光 pointer: light</label><input type="checkbox" id="in-ptr" checked></div>
-          <div class="row"><label id="t-lbl-sel">液态选中 select: liquid</label><input type="checkbox" id="in-sel" checked></div>
-          <div class="row"><label id="t-lbl-msg">消息浮起 message: rise</label><input type="checkbox" id="in-msg" checked></div>
-        </section>
-      </div>
-
-      <div id="cpanel-import" style="display:none;flex-direction:column;gap:10px;">
-        <section class="section">
-          <div class="sec-title"><span id="t-imp-title">导入现有主题 JSON 体检</span></div>
-          <p class="hint" id="t-imp-hint">粘贴任意 Mira 主题 JSON，自动在右侧拟真界面预览，并检测对比度与拼错的 motion 字段。</p>
+          <div class="chip-row" id="contrast-row"></div>
+          <label class="hint" id="t-imp-lbl">导入现有主题 JSON 预览</label>
           <textarea id="in-import-json" placeholder='{ "label": "My Theme", "family": "dark", "colors": { ... } }'></textarea>
-          <div class="two-col">
-            <button class="btn primary sm" id="btn-import-apply">载入并体检</button>
-            <button class="btn sm" id="btn-fix-wcag">一键修复对比度</button>
-          </div>
+          <button class="btn sm" id="btn-import-apply">载入 JSON</button>
           <div id="import-audit" class="hint"></div>
-        </section>
-      </div>
-
-      <section class="section" id="sec-saved" style="display:none;">
-        <div class="sec-title"><span id="t-saved">已保存预设</span></div>
-        <div class="saved-list" id="saved-list"></div>
-      </section>
+        </div>
+      </details>
     </aside>
 
     <section class="stage">
       <div class="pv-toolbar">
         <div class="seg" id="seg-view">
-          <button data-view="chat" class="active" id="tv-chat">对话界面</button>
+          <button data-view="chat" class="active" id="tv-chat">对话</button>
           <button data-view="welcome" id="tv-welcome">新对话</button>
-          <button data-view="term" id="tv-term">终端配色</button>
+          <button data-view="term" id="tv-term">终端</button>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
           <div class="seg" id="seg-dev">
@@ -408,11 +371,11 @@
 
       <div class="pv-wrap">
         <div class="mira-win ptr-on" id="mira-win">
-          <div class="m-bg"><div class="m-bg-img" id="pv-bg-img"></div><div class="m-bg-ov" id="pv-bg-ov"></div></div>
+          <div class="m-bg"><div class="m-bg-img" id="pv-bg-img"></div></div>
           <div class="m-ptr-glow" id="m-ptr-glow"></div>
 
           <div class="m-rail" id="m-rail">
-            <div class="m-space-ic">M</div>
+            <div class="m-space-ic">S</div>
             <button class="m-nav-btn active"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="m-badge" id="m-unread">2</span></button>
             <button class="m-nav-btn"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></button>
             <button class="m-nav-btn"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/></svg></button>
@@ -424,33 +387,30 @@
           <div class="m-side" id="m-side">
             <div class="m-side-top"><span id="m-side-title">会话</span><span>+</span></div>
             <div class="m-search" id="m-search">⌕ <span id="m-search-txt">搜索…</span></div>
-            <div class="m-sec-lbl" id="m-sec-act">进行中</div>
-            <div class="m-sess" data-sess="0"><div class="m-sess-top"><span class="m-dot" id="md-0"></span><span id="mt-0">主题自动取色</span></div><div class="m-sess-meta">Claude Code · 刚刚</div></div>
-            <div class="m-sess" data-sess="1"><div class="m-sess-top"><span class="m-dot" id="md-1"></span><span id="mt-1">检查 WCAG 对比度</span></div><div class="m-sess-meta">Codex · 1 分钟前</div></div>
-            <div class="m-sec-lbl" id="m-sec-rec">最近</div>
-            <div class="m-sess" data-sess="2"><div class="m-sess-top"><span class="m-dot" id="md-2"></span><span id="mt-2">导出 v6 主题</span></div><div class="m-sess-meta">Antigravity · 完成</div></div>
+            <div class="m-sess" data-sess="0"><div class="m-sess-top"><span class="m-dot" id="md-0"></span><span id="mt-0">星夜极光少女</span></div><div class="m-sess-meta">Claude Code · 刚刚</div></div>
+            <div class="m-sess" data-sess="1"><div class="m-sess-top"><span class="m-dot" id="md-1"></span><span id="mt-1">自定义壁纸预览</span></div><div class="m-sess-meta">Codex · 1 分钟前</div></div>
+            <div class="m-sess" data-sess="2"><div class="m-sess-top"><span class="m-dot" id="md-2"></span><span id="mt-2">对比度已通过</span></div><div class="m-sess-meta">Antigravity · 完成</div></div>
           </div>
 
           <div class="m-main">
             <div class="m-hdr" id="m-hdr">
               <div class="m-hdr-left">
                 <div class="m-win-dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
-                <span class="m-hdr-title" id="pv-title">Aurora Drift</span>
+                <span class="m-hdr-title" id="pv-title">Starry Aurora</span>
                 <span class="m-agent-pill" id="pv-agent">Claude Code</span>
               </div>
-              <span class="hint" id="pv-wall-tag" style="font-family:var(--mono);font-size:10px;">WebP 12fps</span>
+              <span class="hint" id="pv-wall-tag" style="font-family:var(--mono);font-size:10px;">WebP</span>
             </div>
 
             <div class="m-body" id="view-chat">
-              <div class="m-msg me"><div class="m-msg-role">You · 10:18</div><div class="m-bub" id="pv-b-me"></div></div>
-              <div class="m-msg"><div class="m-msg-role"><span class="m-dot" id="md-ai"></span><span id="m-role-ai">Assistant · beam</span></div><div class="m-bub" id="pv-b-ai"><span id="pv-ai-txt"></span><div class="m-code" id="pv-code"></div><div class="m-status-row" id="m-status-row"></div></div></div>
+              <div class="m-msg me"><div class="m-msg-role">You · 11:00</div><div class="m-bub" id="pv-b-me"></div></div>
+              <div class="m-msg"><div class="m-msg-role"><span class="m-dot" id="md-ai"></span><span id="m-role-ai">Assistant</span></div><div class="m-bub" id="pv-b-ai"><span id="pv-ai-txt"></span><div class="m-code" id="pv-code"></div></div></div>
             </div>
 
             <div class="m-welcome-view" id="view-welcome" style="display:none;">
-              <div class="m-wel-logo">M</div>
+              <div class="m-wel-logo">S</div>
               <div style="font-size:15px;font-weight:700;" id="m-wel-title">今天想一起完成什么？</div>
-              <div style="font-size:11.5px;opacity:.7;" id="m-wel-sub">选择工作区或直接输入，开始新会话</div>
-              <div class="m-wel-starters"><span class="m-starter" id="ms-p1">极光动态壁纸</span><span class="m-starter" id="ms-p2">自动提取主题色</span><span class="m-starter" id="ms-p3">一键导出 JSON</span></div>
+              <div style="font-size:11.5px;opacity:.75;" id="m-wel-sub">在设置 › 外观与语言即可直接切换这 8 套壁纸</div>
             </div>
 
             <div class="m-term" id="view-term" style="display:none;">
@@ -460,8 +420,8 @@
 
             <div class="m-composer-wrap" id="m-comp-wrap">
               <div class="m-composer beam" id="pv-input">
-                <span style="font-size:11.5px;opacity:.68;" id="pv-ph">输入消息，⌘K 搜索…</span>
-                <div class="m-comp-bar"><span style="opacity:.75;" id="m-comp-meta">Claude · SoraWall</span><span class="m-send-btn" id="pv-send">发送</span></div>
+                <span style="font-size:11.5px;opacity:.72;" id="pv-ph">输入消息，⌘K 搜索…</span>
+                <div class="m-comp-bar"><span style="opacity:.78;">Claude · SoraWall</span><span class="m-send-btn" id="pv-send">发送</span></div>
               </div>
             </div>
           </div>
@@ -470,645 +430,404 @@
             <div class="m-tool-ic"><svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg></div>
             <div class="m-tool-ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div>
             <div class="m-spacer"></div>
-            <div class="m-tool-ic"><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="20" y1="21" x2="20" y2="16"/></svg></div>
+            <div class="m-tool-ic"><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="20" y1="21" x2="20" y2="16"/></svg></div>
           </div>
         </div>
       </div>
 
-      <section class="section">
-        <div class="sec-title">
-          <span id="t-contrast">WCAG 对比度自检</span>
-          <button class="btn sm" id="btn-fix-wcag-2">一键修复对比度</button>
-        </div>
-        <div class="chip-row" id="contrast-row"></div>
-      </section>
-
-      <section class="section">
-        <div class="sec-title">
-          <span id="t-export-title">生成的 Mira v6 主题 JSON</span>
-          <div style="display:flex;gap:6px;">
-            <button class="btn sm" id="btn-copy">复制 JSON</button>
-            <button class="btn sm" id="btn-os-toggle">macOS / Win</button>
-          </div>
-        </div>
-        <pre class="json-out" id="json-out"></pre>
-        <ol class="steps" id="steps-list"></ol>
-      </section>
+      <div class="tip-bar" id="tip-bar">
+        <span id="t-tip">💡 <strong>内置 8 套壁纸已直接加进「设置 → 外观与语言」</strong>，不用导文件就能用；这里用来换你自己的图。</span>
+        <button class="btn sm" id="btn-copy-json">复制 JSON</button>
+      </div>
     </section>
   </main>
 </div>
+
+<!-- Clean 2-step Apply Modal -->
+<div class="modal-bg" id="apply-modal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title" id="mt-title">应用自定义壁纸到 Mira</div>
+      <button class="btn sm" id="btn-close-modal">✕</button>
+    </div>
+    <div id="modal-builtin-note" class="hint" style="color:var(--brand);display:none;"></div>
+    <div class="m-step">
+      <div><strong id="ms1-title">第 1 步：下载主题配置（已选自定义图时请同时保存原图）</strong></div>
+      <div class="two-col">
+        <button class="btn primary sm" id="btn-dl-json">下载 .json 配置</button>
+        <button class="btn sm" id="btn-dl-img">下载背景图片</button>
+      </div>
+    </div>
+    <div class="m-step">
+      <div class="row">
+        <strong id="ms2-title">第 2 步：粘贴到终端一键归位（自动从 Downloads 移入）</strong>
+        <button class="btn sm" id="btn-os">Win / Mac</button>
+      </div>
+      <pre class="cmd-box" id="cmd-box"></pre>
+      <button class="btn primary sm" id="btn-copy-cmd">复制这一行命令</button>
+    </div>
+    <div class="hint" id="ms3-note">执行完回 Mira「设置 → 外观与语言」即可看到你的新主题，立即生效！</div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 (function () {
-  const DEF_A_STARRY = document.getElementById("def-anime-starry").src;
-  const DEF_A_SUNSET = document.getElementById("def-anime-sunset").src;
-  const DEF_A_SAKURA = document.getElementById("def-anime-sakura").src;
-  const DEF_FUJI = document.getElementById("def-fuji").src;
-  const DEF_OCEAN = document.getElementById("def-ocean").src;
-  const DEF_SAKURA = document.getElementById("def-sakura").src;
-  const DEF_AURORA = document.getElementById("def-aurora").src;
-  const DEF_RIPPLE = document.getElementById("def-ripple").src;
+  const SRCS = {
+    "anime-starry": document.getElementById("def-anime-starry").src,
+    "anime-sunset": document.getElementById("def-anime-sunset").src,
+    "anime-sakura": document.getElementById("def-anime-sakura").src,
+    "aurora": document.getElementById("def-aurora").src,
+    "ripple": document.getElementById("def-ripple").src,
+    "fuji": document.getElementById("def-fuji").src,
+    "ocean": document.getElementById("def-ocean").src,
+    "sakura": document.getElementById("def-sakura").src
+  };
 
   const PRESETS = [
-    { key:"anime-starry", nameZh:"星夜极光少女", nameEn:"Starry Aurora", family:"dark", bg:"#0f162e", chrome:"#0a1022", fg:"#f0f6ff", accent:"#60d8ff", wall:"anime-starry", fn:"wall-anime-starry.webp", surf:0.58, run:"beam", scene:["#0a1022","#60d8ff","#8a6eff"] },
-    { key:"anime-sunset", nameZh:"海霞黄昏少女", nameEn:"Sunset Pier", family:"light", bg:"#f8eff2", chrome:"#efe2e7", fg:"#2d1b26", accent:"#c4527a", wall:"anime-sunset", fn:"wall-anime-sunset.webp", surf:0.64, run:"ring", scene:["#f8eff2","#f2a6be","#c4b6ef"] },
-    { key:"anime-sakura", nameZh:"樱窗春风少女", nameEn:"Sakura Window", family:"light", bg:"#f2f8fc", chrome:"#e4f0f7", fg:"#1c2c3c", accent:"#c9547e", wall:"anime-sakura", fn:"wall-anime-sakura.webp", surf:0.66, run:"ring", scene:["#f2f8fc","#f2a8c2","#a8d8ff"] },
-    { key:"aurora", nameZh:"极光星湖 · 动图", nameEn:"Aurora Drift · WebP", family:"dark", bg:"#121826", chrome:"#0d1320", fg:"#eef3ff", accent:"#5be0f5", wall:"aurora", fn:"wall-aurora-live.webp", surf:0.60, run:"beam", scene:["#090f1d","#38f2dc","#6f4ce0"] },
-    { key:"ripple", nameZh:"晨雾山谷 · 动图", nameEn:"Mist Ripple · WebP", family:"light", bg:"#f3f9f9", chrome:"#e6f2f2", fg:"#122427", accent:"#0c7f75", wall:"ripple", fn:"wall-ripple-live.webp", surf:0.66, run:"ring", scene:["#eaf5f5","#43cfc4","#8fdbe6"] },
-    { key:"fuji", nameZh:"富士暮色", nameEn:"Fuji Twilight", family:"dark", bg:"#15131f", chrome:"#0e0d16", fg:"#f6f3ff", accent:"#a68cff", wall:"fuji", fn:"wall-fuji.webp", surf:0.62, run:"ring", scene:["#110f1a","#a68cff","#533e8c"] },
-    { key:"ocean", nameZh:"晚霞海面", nameEn:"Pastel Ocean", family:"light", bg:"#f7f0f5", chrome:"#ede2ea", fg:"#271a2b", accent:"#b8548c", wall:"ocean", fn:"wall-ocean.webp", surf:0.68, run:"ring", scene:["#f7f0f5","#e8a4c4","#b8c6f2"] },
-    { key:"sakura", nameZh:"晴空樱花", nameEn:"Sakura Sky", family:"light", bg:"#fbf4f6", chrome:"#f2e6ea", fg:"#2c1922", accent:"#c74b7c", wall:"sakura", fn:"wall-sakura.webp", surf:0.70, run:"ring", scene:["#fbf4f6","#f29cb8","#b8dcff"] }
+    { key:"anime-starry", nameZh:"星夜少女", nameEn:"Starry Aurora", badge:"", family:"dark", bg:"#0f162e", chrome:"#0a1022", fg:"#f0f6ff", accent:"#60d8ff", sec:"#8a6eff", fn:"wall-anime-starry.webp", surf:0.58, run:"beam" },
+    { key:"anime-sunset", nameZh:"海霞少女", nameEn:"Sunset Pier", badge:"", family:"light", bg:"#f8eff2", chrome:"#efe2e7", fg:"#2d1b26", accent:"#c4527a", sec:"#8e7be0", fn:"wall-anime-sunset.webp", surf:0.64, run:"ring" },
+    { key:"anime-sakura", nameZh:"樱窗少女", nameEn:"Sakura Window", badge:"", family:"light", bg:"#f2f8fc", chrome:"#e4f0f7", fg:"#1c2c3c", accent:"#c9547e", sec:"#5aa8e8", fn:"wall-anime-sakura.webp", surf:0.66, run:"ring" },
+    { key:"aurora", nameZh:"极光星湖", nameEn:"Aurora Drift", badge:"GIF", family:"dark", bg:"#121826", chrome:"#0d1320", fg:"#eef3ff", accent:"#5be0f5", sec:"#9275f5", fn:"wall-aurora-live.webp", surf:0.60, run:"beam" },
+    { key:"ripple", nameZh:"晨雾山谷", nameEn:"Mist Ripple", badge:"GIF", family:"light", bg:"#f3f9f9", chrome:"#e6f2f2", fg:"#122427", accent:"#0c7f75", sec:"#4ea8c8", fn:"wall-ripple-live.webp", surf:0.66, run:"ring" },
+    { key:"fuji", nameZh:"富士暮色", nameEn:"Fuji Twilight", badge:"", family:"dark", bg:"#15131f", chrome:"#0e0d16", fg:"#f6f3ff", accent:"#a68cff", sec:"#e8a878", fn:"wall-fuji.webp", surf:0.62, run:"ring" },
+    { key:"ocean", nameZh:"晚霞海面", nameEn:"Pastel Ocean", badge:"", family:"light", bg:"#f7f0f5", chrome:"#ede2ea", fg:"#271a2b", accent:"#b8548c", sec:"#7d8fe0", fn:"wall-ocean.webp", surf:0.68, run:"ring" },
+    { key:"sakura", nameZh:"晴空樱花", nameEn:"Sakura Sky", badge:"", family:"light", bg:"#fbf4f6", chrome:"#f2e6ea", fg:"#2c1922", accent:"#c74b7c", sec:"#58a8e6", fn:"wall-sakura.webp", surf:0.70, run:"ring" }
   ];
 
   const I18N = {
     zh: {
-      title:"晴空壁纸", sub:"给 Mira 自定义背景图片 · 二次元 & 实拍壁纸 · 自动取色",
-      save:"保存预设", copyCmd:"复制安装命令", download:"导出主题 JSON", copy:"复制 JSON",
-      ctDesign:"配色与壁纸", ctImport:"导入体检", base:"内置壁纸主题（点即用）", bgmode:"壁纸来源",
-      twAStarry:"星夜少女", twASunset:"海霞少女", twASakura:"樱窗少女", twFuji:"富士暮色", twOcean:"晚霞海面", twSakura:"晴空樱花", twAurora:"极光动图", twRipple:"晨雾动图", twLiquid:"GPU 液态",
-      dropTitle:"拖入自定义壁纸（自动取色！）", dropSub:"PNG / JPEG / WebP / 动态 WebP · 纯本地绝不上传",
-      autoPal:"✨ 重新智能取色", dlWall:"下载当前壁纸", genPng:"🎲 生成 1600×900 流体 PNG 壁纸",
-      identity:"主题信息", id:"文件名 ID", name:"显示名称", family:"主题明暗", dark:"深色", light:"浅色",
-      accent:"强调色", surfop:"面板不透明度", imgopts:"壁纸调节", area:"区域", size:"填充", src:"图片文件名（themes/assets/）",
-      blur:"模糊", bright:"亮度", imgop:"不透明", mobile:"手机端隐藏动态壁纸",
-      liqopts:"GPU 液态参数", scol:"三色", speed:"流速", motion:"风格与动效", corners:"圆角", run:"运行光效",
-      ptr:"鼠标边缘光 pointer: light", sel:"液态选中 select: liquid", msg:"消息浮起 message: rise",
-      impTitle:"导入现有主题 JSON 体检", impHint:"粘贴任意 Mira 主题 JSON，自动在右侧拟真界面预览，并检测对比度与拼错的 motion 字段。",
-      impApply:"载入并体检", fixWcag:"一键修复对比度", saved:"已保存预设", contrast:"WCAG 对比度自检",
-      exportTitle:"生成的 Mira v6 主题 JSON", vChat:"对话界面", vWel:"新对话", vTerm:"终端配色", dDesk:"桌面", dPhone:"手机",
-      expand:"展开", collapse:"收起", sideTitle:"会话", search:"搜索…", secAct:"进行中", secRec:"最近",
-      s0:"主题自动取色", s1:"检查 WCAG 对比度", s2:"导出 v6 主题",
-      bMe:"帮我切一套克制耐看的深蓝曜石皮肤，文本对比度要高。", bAi:"已应用 DSH 灵感配方并校准对比度；你也可以随时切到内置动态壁纸或拖入自己的图。",
-      welTitle:"今天想一起完成什么？", welSub:"选择工作区或直接输入，开始新会话",
-      sp1:"DSH 灵感配色", sp2:"自动提取主题色", sp3:"内置动态壁纸", ph:"输入消息，⌘K 搜索…", send:"发送",
-      copiedJson:"已复制主题 JSON", copiedCmd:"已复制一键安装命令（", exported:"已导出 ", savedOk:"已保存预设：",
-      autoOk:"已从图片提取主色并自动调整明暗与对比度！", fixedOk:"已自动校准对比度至 WCAG AA ≥ 4.5:1",
-      stepsImg:(id,fn,os)=>[
-        `点击顶部「复制安装命令」并在 ${os==="win"?"PowerShell":"终端"} 执行，即可写入 <code>~/.mirasim/themes/${id}.json</code>。`,
-        `点击「下载当前壁纸」或把你的原图放到 <code>~/.mirasim/themes/assets/${fn}</code>。`,
-        `回到 Mira <strong>设置 › 外观与语言</strong> 选中新主题，立即热重载生效！`
-      ],
-      stepsLiq:(id,os)=>[
-        `点击顶部「复制安装命令」并在 ${os==="win"?"PowerShell":"终端"} 执行，即可写入 <code>~/.mirasim/themes/${id}.json</code>。`,
-        `GPU 液态模式无需额外图片文件，Mira 立即热重载生效！`
-      ]
+      title:"晴空壁纸", sub:"8 套内置壁纸已直进「外观与语言」· 拖入任意图片自定义",
+      apply:"应用到 Mira", dropTitle:"＋ 拖入我的背景图片", dropSub:"自动配色 · 绝不上传 · 支持动图 WebP",
+      gridLbl:"内置壁纸（外观页也可直接选）", surfop:"面板透明", blur:"背景模糊", adv:"高级设置",
+      id:"文件名 ID", name:"显示名称", family:"深浅", dark:"深色", light:"浅色", accent:"强调色",
+      bright:"背景亮度", run:"输入框光效", corners:"圆角", ptr:"鼠标边缘光", mobile:"手机端隐藏动图",
+      fix:"修复对比度", dlWall:"下载当前图", impLbl:"导入现有主题 JSON 预览", impBtn:"载入 JSON",
+      chat:"对话", welcome:"新对话", term:"终端", desk:"桌面", phone:"手机", expand:"展开", collapse:"收起",
+      sideTitle:"会话", search:"搜索…", ph:"输入消息，⌘K 搜索…", send:"发送",
+      bMe:"帮我看看这张壁纸配在 Mira 里清不清晰。", bAi:"已自动配好文字颜色与面板透明度，移动鼠标就能看边缘光。",
+      welTitle:"今天想一起完成什么？", welSub:"内置 8 套壁纸已直接在「设置 → 外观与语言」里",
+      tip:'💡 <strong>内置 8 套壁纸已直接加进「设置 → 外观与语言」</strong>，不用导文件就能用；这里用来换你自己的图。',
+      copyJson:"复制 JSON", mTitle:"应用自定义壁纸到 Mira",
+      mBuiltin:"提示：这是内置壁纸，其实不用导出——直接打开「设置 → 外观与语言」就能选！若你微调了透明度/模糊，继续下面 2 步即可保存新副本。",
+      ms1:"第 1 步：下载主题文件（自定义图需放到 assets/）", dlJson:"下载 .json 配置", dlImg:"下载背景图片",
+      ms2:"第 2 步：打开终端粘贴执行（自动从 Downloads 移入）", copyCmd:"复制这一行命令",
+      ms3:"执行完回 Mira「设置 → 外观与语言」就能看到并立即切换！",
+      copiedJson:"已复制主题 JSON", copiedCmd:"已复制安装命令！", autoOk:"已从图片自动提取配色！", fixedOk:"对比度已修复至 ≥ 4.5:1", downloaded:"已下载 "
     },
     en: {
-      title:"SoraWall", sub:"Custom anime & scenic wallpapers for Mira · Auto-Palette",
-      save:"Save", copyCmd:"Copy install cmd", download:"Export JSON", copy:"Copy JSON",
-      ctDesign:"Wallpapers", ctImport:"Import & Audit", base:"Built-in themes", bgmode:"Wallpaper source",
-      twAStarry:"Starry Girl", twASunset:"Sunset Girl", twASakura:"Sakura Girl", twFuji:"Fuji", twOcean:"Ocean", twSakura:"Sakura", twAurora:"Aurora WebP", twRipple:"Mist WebP", twLiquid:"GPU liquid",
-      dropTitle:"Drop any wallpaper (Auto-Palette!)", dropSub:"PNG / JPEG / WebP / animated WebP · Local only",
-      autoPal:"✨ Re-extract colors", dlWall:"Download wallpaper", genPng:"🎲 Generate 1600×900 PNG wallpaper",
-      identity:"Theme identity", id:"File ID", name:"Label", family:"Family", dark:"Dark", light:"Light",
-      accent:"Accent", surfop:"Surface opacity", imgopts:"Wallpaper tuning", area:"Area", size:"Size", src:"Filename (themes/assets/)",
-      blur:"Blur", bright:"Brightness", imgop:"Opacity", mobile:"Hide animated wall on mobile",
-      liqopts:"GPU liquid params", scol:"Colors", speed:"Speed", motion:"Style & motion", corners:"Corners", run:"Run glow",
-      ptr:"Pointer light", sel:"Fluid selection", msg:"Message rise",
-      impTitle:"Import & audit theme JSON", impHint:"Paste any Mira theme JSON to preview live, check WCAG contrast, and catch unknown motion keys.",
-      impApply:"Load & audit", fixWcag:"Auto-fix contrast", saved:"Saved presets", contrast:"WCAG contrast check",
-      exportTitle:"Generated Mira v6 theme JSON", vChat:"Chat", vWel:"Welcome", vTerm:"Terminal", dDesk:"Desktop", dPhone:"Phone",
-      expand:"Expand", collapse:"Controls", sideTitle:"Sessions", search:"Search…", secAct:"Active", secRec:"Recent",
-      s0:"Auto-palette theme", s1:"WCAG contrast check", s2:"Export v6 JSON",
-      bMe:"Set up a crisp cobalt slate skin inspired by DSH themes.", bAi:"Applied preset and checked WCAG contrast. Switch to built-in live WebPs or drop your own photo anytime.",
-      welTitle:"What are we building today?", welSub:"Pick a workspace or type below to start a session",
-      sp1:"DSH-inspired presets", sp2:"Auto-palette", sp3:"Built-in live WebPs", ph:"Message, ⌘K to search…", send:"Send",
-      copiedJson:"Theme JSON copied", copiedCmd:"Install command copied (", exported:"Exported ", savedOk:"Saved: ",
-      autoOk:"Extracted colors and matched light/dark family!", fixedOk:"Adjusted text colors to WCAG AA ≥ 4.5:1",
-      stepsImg:(id,fn,os)=>[
-        `Click "Copy install cmd" and run it in ${os==="win"?"PowerShell":"Terminal"} to write <code>~/.mirasim/themes/${id}.json</code>.`,
-        `Click "Download wallpaper" (or copy your own photo) into <code>~/.mirasim/themes/assets/${fn}</code>.`,
-        `Open Mira <strong>Settings › Appearance</strong> and pick your new theme — instant hot reload!`
-      ],
-      stepsLiq:(id,os)=>[
-        `Click "Copy install cmd" and run it in ${os==="win"?"PowerShell":"Terminal"} to write <code>~/.mirasim/themes/${id}.json</code>.`,
-        `GPU liquid mode needs no image file — instant hot reload!`
-      ]
+      title:"SoraWall", sub:"8 built-in themes live in Appearance · Drop any image to customize",
+      apply:"Apply to Mira", dropTitle:"＋ Drop my background image", dropSub:"Auto colors · Local only · Supports animated WebP",
+      gridLbl:"Built-in wallpapers (also in Appearance)", surfop:"Opacity", blur:"Blur", adv:"Advanced",
+      id:"File ID", name:"Label", family:"Family", dark:"Dark", light:"Light", accent:"Accent",
+      bright:"Brightness", run:"Run glow", corners:"Corners", ptr:"Pointer light", mobile:"Hide on phone",
+      fix:"Fix contrast", dlWall:"Save image", impLbl:"Import theme JSON", impBtn:"Load JSON",
+      chat:"Chat", welcome:"New chat", term:"Terminal", desk:"Desktop", phone:"Phone", expand:"Expand", collapse:"Controls",
+      sideTitle:"Sessions", search:"Search…", ph:"Message, ⌘K to search…", send:"Send",
+      bMe:"Check if text stays readable on this wallpaper.", bAi:"Matched colors and opacity automatically. Move your cursor to preview edge glow.",
+      welTitle:"What are we building today?", welSub:"All 8 built-in wallpapers are ready in Settings → Appearance",
+      tip:'💡 <strong>All 8 built-in wallpapers are already in Settings → Appearance.</strong> Use this studio for your own photos.',
+      copyJson:"Copy JSON", mTitle:"Apply custom wallpaper to Mira",
+      mBuiltin:"Tip: this is a built-in wallpaper — pick it directly in Settings → Appearance! Follow the 2 steps below only if you tweaked it.",
+      ms1:"Step 1: Download theme JSON (and image if custom)", dlJson:"Download .json", dlImg:"Download image",
+      ms2:"Step 2: Paste in terminal (moves from Downloads automatically)", copyCmd:"Copy command",
+      ms3:"Open Mira Settings → Appearance to select your new theme immediately!",
+      copiedJson:"JSON copied", copiedCmd:"Install command copied!", autoOk:"Palette extracted from image!", fixedOk:"Contrast fixed to ≥ 4.5:1", downloaded:"Downloaded "
     }
   };
 
   let lang = (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en";
   let osMode = (navigator.platform || "").toLowerCase().includes("win") ? "win" : "unix";
-  let pvView = "chat", pvDev = "desktop", pvSess = 0, expanded = false;
-  let customDataUrl = "";
-  let savedPresets = [];
-
+  let pvView = "chat", pvDev = "desktop", expanded = false, customDataUrl = "";
   const st = {
-    presetKey:"anime-starry", id:"starry-aurora-girl", label:"Starry Aurora", family:"dark",
-    bg:"#0f162e", chrome:"#0a1022", fg:"#f0f6ff", accent:"#60d8ff",
+    key:"anime-starry", isCustom:false, id:"starry-aurora-girl", label:"Starry Aurora",
+    family:"dark", bg:"#0f162e", chrome:"#0a1022", fg:"#f0f6ff", accent:"#60d8ff", sec:"#8a6eff",
     fg4:"#c2d4f0", fg5:"#9db2d4", accentText:"#88e4ff", termBg:"#0b1124",
-    wall:"anime-starry", area:"window", size:"cover", filename:"wall-anime-starry.webp",
-    blur:0, bright:1, imgOp:0.96, mobileHide:true,
-    scene:["#0a1022","#60d8ff","#8a6eff"], speed:0.34,
-    surfOp:0.58, corners:"round", run:"beam", pointer:true, select:true, message:true
+    fn:"wall-anime-starry.webp", surf:0.58, blur:0, bright:1, run:"beam", corners:"round", ptr:true, mobileHide:true
   };
 
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-  const toast = (msg) => {
-    try { if (window.space && space.ui && space.ui.toast) space.ui.toast(msg); } catch (_) {}
-    const el = $("toast"); el.textContent = msg; el.classList.add("show");
-    clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2300);
-  };
-  const sGet = (k) => { try { if (window.space && space.storage) return space.storage.get(k); } catch (_) {} try { return Promise.resolve(JSON.parse(localStorage.getItem("ga:" + k) || "null")); } catch (_) { return Promise.resolve(null); } };
-  const sSet = (k, v) => { try { if (window.space && space.storage) return space.storage.set(k, v); } catch (_) {} try { localStorage.setItem("ga:" + k, JSON.stringify(v)); } catch (_) {} return Promise.resolve(); };
-  const safeId = (r) => { let s = (r || "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "custom-glass"; return (/^[a-z0-9]/.test(s) ? s : "t-" + s).slice(0, 64); };
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const toast = (m) => { try { if (window.space && space.ui && space.ui.toast) space.ui.toast(m); } catch (_) {} const e = $("toast"); e.textContent = m; e.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => e.classList.remove("show"), 2200); };
+  const safeId = (r) => { let s = (r || "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "my-wallpaper"; return (/^[a-z0-9]/.test(s) ? s : "t-" + s).slice(0, 64); };
   const safeFn = (r) => (r || "wallpaper.webp").replace(/[\\/]+/g, "").replace(/\.\./g, "").trim() || "wallpaper.webp";
   const hexRgba = (h, a) => { const x = h.replace("#","").padEnd(6,"0"); return `rgba(${parseInt(x.slice(0,2),16)||0},${parseInt(x.slice(2,4),16)||0},${parseInt(x.slice(4,6),16)||0},${a})`; };
   const rgbHex = (r, g, b) => "#" + [r,g,b].map(v => Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");
   const relLum = (hex) => { const h = hex.replace("#","").padEnd(6,"0"); const c = [0,2,4].map(i => { const v = (parseInt(h.slice(i,i+2),16)||0)/255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }); return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]; };
   const ratio = (a, b) => { const l1 = relLum(a), l2 = relLum(b); return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); };
-  const bestFg = (bg) => ratio("#ffffff", bg) >= ratio("#0c1418", bg) ? "#f6fbff" : "#0b1a20";
-  const mixHex = (a, b, t) => {
-    const ha = a.replace("#",""), hb = b.replace("#","");
-    return rgbHex(
-      parseInt(ha.slice(0,2),16)*(1-t) + parseInt(hb.slice(0,2),16)*t,
-      parseInt(ha.slice(2,4),16)*(1-t) + parseInt(hb.slice(2,4),16)*t,
-      parseInt(ha.slice(4,6),16)*(1-t) + parseInt(hb.slice(4,6),16)*t
-    );
-  };
+  const bestFg = (bg) => ratio("#ffffff", bg) >= ratio("#0c1418", bg) ? "#f6fbff" : "#0b1620";
+  const mix = (a, b, t) => { const ha=a.replace("#",""), hb=b.replace("#",""); return rgbHex(parseInt(ha.slice(0,2),16)*(1-t)+parseInt(hb.slice(0,2),16)*t, parseInt(ha.slice(2,4),16)*(1-t)+parseInt(hb.slice(2,4),16)*t, parseInt(ha.slice(4,6),16)*(1-t)+parseInt(hb.slice(4,6),16)*t); };
+  const ensure = (fg, bg, min, tow) => { let c = fg; for (let i=0;i<16;i++){ if(ratio(c,bg)>=min) return c; c=mix(c,tow,0.14);} return tow; };
 
-  function currentWallSrc() {
-    if (st.wall === "custom" && customDataUrl) return customDataUrl;
-    if (st.wall === "anime-starry") return DEF_A_STARRY;
-    if (st.wall === "anime-sunset") return DEF_A_SUNSET;
-    if (st.wall === "anime-sakura") return DEF_A_SAKURA;
-    if (st.wall === "fuji") return DEF_FUJI;
-    if (st.wall === "ocean") return DEF_OCEAN;
-    if (st.wall === "sakura") return DEF_SAKURA;
-    if (st.wall === "aurora") return DEF_AURORA;
-    if (st.wall === "ripple") return DEF_RIPPLE;
-    return "";
-  }
+  function wallSrc() { return st.isCustom && customDataUrl ? customDataUrl : (SRCS[st.key] || SRCS["anime-starry"]); }
 
-  function derivePalette(fam, bg, accent) {
-    const isDark = fam === "dark";
+  function derive(fam, bg, acc) {
+    const dk = fam === "dark", tow = dk ? "#f6fbff" : "#0e1620";
     st.family = fam; st.bg = bg;
-    st.chrome = isDark ? mixHex(bg, "#000000", 0.28) : mixHex(bg, "#d4e0e4", 0.35);
-    st.fg = isDark ? "#eef3ff" : "#142228";
-    st.fg4 = isDark ? mixHex(st.fg, bg, 0.28) : mixHex(st.fg, bg, 0.30);
-    st.fg5 = isDark ? mixHex(st.fg, bg, 0.38) : mixHex(st.fg, bg, 0.40);
-    st.termBg = isDark ? mixHex(bg, "#000000", 0.30) : mixHex(bg, "#dce8eb", 0.28);
-    st.accent = accent;
-    st.accentText = ensureContrast(accent, bg, 4.5, isDark ? "#ffffff" : "#081418");
-  }
-
-  function ensureContrast(fg, bg, target, towards) {
-    let cur = fg;
-    for (let i = 0; i < 16; i++) {
-      if (ratio(cur, bg) >= target) return cur;
-      cur = mixHex(cur, towards, 0.14);
-    }
-    return towards;
-  }
-
-  function autoFixContrast() {
-    const isDark = st.family === "dark";
-    const toward = isDark ? "#f6fbff" : "#0d1a20";
-    st.fg = ensureContrast(st.fg, st.bg, 7.0, toward);
-    st.fg4 = ensureContrast(st.fg4, st.bg, 4.6, toward);
-    st.fg5 = ensureContrast(st.fg5, st.bg, 3.2, toward);
-    st.accentText = ensureContrast(st.accent, st.bg, 4.6, toward);
-    renderAll();
-    toast(I18N[lang].fixedOk);
+    st.chrome = dk ? mix(bg, "#000000", 0.28) : mix(bg, "#d4dee4", 0.34);
+    st.fg = dk ? "#f2f6ff" : "#15222c";
+    st.fg4 = ensure(mix(st.fg, bg, 0.28), bg, 4.6, tow);
+    st.fg5 = ensure(mix(st.fg, bg, 0.38), bg, 4.5, tow);
+    st.termBg = dk ? mix(bg, "#000000", 0.28) : mix(bg, "#dae3e8", 0.26);
+    st.accent = acc;
+    st.accentText = ensure(acc, bg, 4.6, tow);
   }
 
   function extractFromSrc(src) {
-    if (!src) return;
     const img = new Image();
     img.onload = () => {
-      const c = document.createElement("canvas");
-      c.width = 48; c.height = 48;
-      const ctx = c.getContext("2d");
-      ctx.drawImage(img, 0, 0, 48, 48);
-      const data = ctx.getImageData(0, 0, 48, 48).data;
-      let rSum = 0, gSum = 0, bSum = 0, cnt = 0, bestSat = -1, acc = [91, 224, 245];
-      let lumSum = 0;
-      for (let i = 0; i < data.length; i += 4) {
-        const r = data[i], g = data[i+1], b = data[i+2];
-        const mx = Math.max(r,g,b), mn = Math.min(r,g,b);
-        const sat = mx === 0 ? 0 : (mx - mn) / mx;
-        const lum = (0.2126*r + 0.7152*g + 0.0722*b) / 255;
-        rSum += r; gSum += g; bSum += b; lumSum += lum; cnt++;
-        // Pick vivid balanced pixel for accent
-        const score = sat * (1 - Math.abs(lum - 0.56) * 1.4);
-        if (score > bestSat && lum > 0.16 && lum < 0.88) { bestSat = score; acc = [r,g,b]; }
+      const c = document.createElement("canvas"); c.width = 48; c.height = 48;
+      const ctx = c.getContext("2d"); ctx.drawImage(img, 0, 0, 48, 48);
+      const d = ctx.getImageData(0, 0, 48, 48).data;
+      let rs=0, gs=0, bs=0, ls=0, cnt=0, best=-1, acc=[96,216,255];
+      for (let i=0;i<d.length;i+=4){
+        const r=d[i], g=d[i+1], b=d[i+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b);
+        const sat = mx===0?0:(mx-mn)/mx, lum=(0.2126*r+0.7152*g+0.0722*b)/255;
+        rs+=r; gs+=g; bs+=b; ls+=lum; cnt++;
+        const sc = sat * (1 - Math.abs(lum-0.55)*1.4);
+        if (sc>best && lum>0.16 && lum<0.88){ best=sc; acc=[r,g,b]; }
       }
-      const avgLum = lumSum / Math.max(1, cnt);
-      const isDark = avgLum < 0.52;
-      const avgHex = rgbHex(rSum / cnt, gSum / cnt, bSum / cnt);
-      const bg = isDark ? mixHex(avgHex, "#0b101b", 0.72) : mixHex(avgHex, "#f5fbfb", 0.78);
-      const accHex = rgbHex(acc[0], acc[1], acc[2]);
-      derivePalette(isDark ? "dark" : "light", bg, accHex);
-      st.scene = [bg, accHex, mixHex(bg, accHex, 0.42)];
-      st.run = isDark ? "beam" : "ring";
-      st.surfOp = isDark ? 0.60 : 0.68;
-      syncInputs(); renderAll();
-      toast(I18N[lang].autoOk);
+      const dk = (ls/Math.max(1,cnt)) < 0.52;
+      const avg = rgbHex(rs/cnt, gs/cnt, bs/cnt);
+      derive(dk?"dark":"light", dk?mix(avg,"#0b1020",0.70):mix(avg,"#f6fbfb",0.76), rgbHex(acc[0],acc[1],acc[2]));
+      st.run = dk ? "beam" : "ring"; st.surf = dk ? 0.58 : 0.66;
+      syncInputs(); renderAll(); toast(I18N[lang].autoOk);
     };
     img.src = src;
   }
 
   function buildJson() {
-    const isDark = st.family === "dark";
-    const accFg = bestFg(st.accent);
-    const navBg = isDark ? mixHex(st.chrome, "#000000", 0.25) : mixHex(st.chrome, "#c8dadd", 0.28);
-    const bubble = isDark ? mixHex(st.bg, "#ffffff", 0.06) : mixHex(st.bg, "#ffffff", 0.45);
-    const bubbleOwn = mixHex(st.bg, st.accent, isDark ? 0.22 : 0.18);
-    const tokens = {
-      "--surface-0": st.bg, "--surface-1": st.chrome, "--th-window": "transparent",
-      "--th-sidebar": hexRgba(st.chrome, isDark ? 0.58 : 0.66),
-      "--th-header": hexRgba(st.bg, isDark ? 0.66 : 0.70),
-      "--th-fg": st.fg, "--th-fg-4": st.fg4, "--th-fg-5": st.fg5, "--th-fg-faint": st.fg5,
-      "--accent": st.accent, "--accent-text": st.accentText, "--accent-fg": accFg,
-      "--brand-glow-a": hexRgba(st.accent, isDark ? 0.86 : 0.70),
-      "--brand-glow-b": hexRgba(st.scene[2] || st.accent, isDark ? 0.65 : 0.50),
-      "--th-primary": st.accent, "--th-primary-fg": accFg,
-      "--th-bubble": bubble, "--th-bubble-own": bubbleOwn,
-      "--th-nav-bg": navBg, "--th-nav-on": mixHex(navBg, st.accent, 0.28),
-      "--th-nav-on-fg": st.accentText,
-      "--th-row-on": mixHex(st.bg, st.accent, 0.24), "--th-row-on-fg": st.accentText,
-      "--term-bg": st.termBg, "--term-fg": st.fg
+    const dk = st.family === "dark", tow = dk ? "#f6fbff" : "#0e1620", afg = bestFg(st.accent);
+    const navBg = mix(st.chrome, dk?"#000000":"#cdd8de", 0.22);
+    const navOn = mix(navBg, st.accent, 0.28), rowOn = mix(st.bg, st.accent, 0.24);
+    const imgObj = { area:"window", source:"assets/"+safeFn(st.fn), size:"cover", position:[50,50], opacity:0.96, brightness:Number(st.bright.toFixed(2)) };
+    if (st.blur > 0) imgObj.blur = st.blur;
+    if (st.mobileHide) imgObj.mobile = { hidden:true };
+    return {
+      version:1, label:(st.label||"My Wallpaper").slice(0,40), family:st.family,
+      colors:{ bg:st.bg, chrome:st.chrome, fg:st.fg, accent:st.accent },
+      style:{ corners:st.corners, depth:"standard", bubble:"round" },
+      tokens:{
+        "--th-surface":st.bg, "--surface-0":st.bg, "--surface-1":st.chrome, "--th-window":"transparent",
+        "--th-sidebar":hexRgba(st.chrome, dk?0.56:0.64), "--th-header":hexRgba(st.bg, dk?0.64:0.68),
+        "--th-fg":st.fg, "--th-fg-4":st.fg4, "--th-fg-5":st.fg5, "--th-fg-faint":st.fg5, "--th-on-ink":st.bg,
+        "--accent":st.accent, "--accent-text":st.accentText, "--accent-fg":afg,
+        "--brand-glow-a":hexRgba(st.accent, dk?0.86:0.72), "--brand-glow-b":hexRgba(st.sec||st.accent, dk?0.68:0.54),
+        "--th-primary":st.accent, "--th-primary-fg":afg,
+        "--th-bubble":mix(st.bg,"#ffffff",dk?0.06:0.42), "--th-bubble-own":mix(st.bg,st.accent,dk?0.20:0.14),
+        "--th-nav-bg":navBg, "--th-nav-on":navOn, "--th-nav-on-fg":ensure(st.accentText,navOn,4.6,tow),
+        "--th-row-on":rowOn, "--th-row-on-fg":ensure(st.accentText,rowOn,4.6,tow),
+        "--term-bg":st.termBg, "--term-fg":ensure(st.fg,st.termBg,4.8,tow)
+      },
+      motion:{ run:st.run, ...(st.ptr?{pointer:"light"}:{}), select:"liquid", message:"rise", switch:"reveal" },
+      surfaceOpacity:Number(st.surf.toFixed(2)),
+      images:[imgObj]
     };
-    const motion = { run: st.run };
-    if (st.wall === "liquid") motion.scene = { preset: "liquid", colors: [...st.scene], speed: Number(st.speed.toFixed(2)) };
-    if (st.pointer) motion.pointer = "light";
-    if (st.select) motion.select = "liquid";
-    if (st.message) motion.message = "rise";
-    motion.switch = "reveal";
-    const out = {
-      label: (st.label || "SoraWall Theme").slice(0, 40),
-      family: st.family,
-      colors: { bg: st.bg, chrome: st.chrome, fg: st.fg, accent: st.accent },
-      style: { corners: st.corners, depth: "standard", bubble: "round" },
-      tokens, motion, surfaceOpacity: Number(st.surfOp.toFixed(2))
-    };
-    if (st.wall !== "liquid") {
-      const img = { area: st.area, source: "assets/" + safeFn(st.filename), size: st.size, position: [50, 50], opacity: Number(st.imgOp.toFixed(2)), brightness: Number(st.bright.toFixed(2)) };
-      if (st.blur > 0) img.blur = st.blur;
-      if (st.mobileHide) img.mobile = { hidden: true };
-      out.images = [img];
-    }
-    return out;
   }
 
-  function renderPresets() {
-    const g = $("preset-grid"); g.innerHTML = "";
-    PRESETS.forEach((p) => {
+  function installCmd() {
+    const id = safeId(st.id), fn = safeFn(st.fn);
+    if (osMode === "win") {
+      return `$t="$HOME\\.mirasim\\themes"; New-Item -ItemType Directory -Force "$t\\assets" | Out-Null; Move-Item -Force "$HOME\\Downloads\\${id}.json" "$t\\${id}.json"; Move-Item -Force "$HOME\\Downloads\\${fn}" "$t\\assets\\${fn}"`;
+    }
+    return `mkdir -p ~/.mirasim/themes/assets && mv ~/Downloads/${id}.json ~/.mirasim/themes/ && mv ~/Downloads/${fn} ~/.mirasim/themes/assets/`;
+  }
+
+  function renderGrid() {
+    const g = $("wall-grid"); g.innerHTML = "";
+    PRESETS.forEach(p => {
       const b = document.createElement("button");
-      b.className = "preset-btn" + (st.presetKey === p.key ? " active" : "");
-      b.innerHTML = `<span class="swatch" style="background:linear-gradient(135deg,${p.bg},${p.accent})"></span><span>${esc(lang === "zh" ? p.nameZh : p.nameEn)}</span>`;
+      b.className = "w-card" + (!st.isCustom && st.key === p.key ? " active" : "");
+      b.innerHTML = `<img src="${SRCS[p.key]}" alt=""><div class="w-card-cap"><span>${esc(lang==="zh"?p.nameZh:p.nameEn)}</span>${p.badge?`<span class="w-tag">${p.badge}</span>`:""}</div>`;
       b.onclick = () => {
-        st.presetKey = p.key; st.label = p.nameEn; st.id = p.key + "-custom";
-        derivePalette(p.family, p.bg, p.accent);
-        st.wall = p.wall; st.filename = p.fn; st.surfOp = p.surf; st.run = p.run; st.scene = [...p.scene];
-        customDataUrl = "";
-        syncInputs(); renderPresets(); renderAll();
+        st.isCustom = false; st.key = p.key; st.id = p.key; st.label = p.nameEn; st.fn = p.fn;
+        st.surf = p.surf; st.run = p.run; st.sec = p.sec; st.blur = 0; st.bright = 1;
+        derive(p.family, p.bg, p.accent);
+        syncInputs(); renderGrid(); renderAll();
       };
       g.appendChild(b);
-    });
-  }
-
-  function renderSaved() {
-    const sec = $("sec-saved"), box = $("saved-list");
-    if (!savedPresets.length) { sec.style.display = "none"; return; }
-    sec.style.display = "flex"; box.innerHTML = "";
-    savedPresets.forEach((sp, i) => {
-      const pill = document.createElement("span"); pill.className = "saved-pill";
-      const ld = document.createElement("button"); ld.textContent = sp.label || sp.id;
-      ld.onclick = () => { Object.assign(st, sp); syncInputs(); renderPresets(); renderAll(); };
-      const dl = document.createElement("button"); dl.className = "del"; dl.textContent = "×";
-      dl.onclick = () => { savedPresets.splice(i, 1); sSet("presets", savedPresets); renderSaved(); };
-      pill.append(ld, dl); box.appendChild(pill);
     });
   }
 
   function applyLang() {
     const t = I18N[lang];
     $("t-title").textContent = t.title; $("t-sub").textContent = t.sub;
-    $("btn-save").textContent = t.save; $("btn-copy-cmd").textContent = t.copyCmd; $("btn-download").textContent = t.download;
-    $("btn-copy").textContent = t.copy; $("ct-design").textContent = t.ctDesign; $("ct-import").textContent = t.ctImport;
-    $("t-base").textContent = t.base; $("t-bgmode").textContent = t.bgmode;
-    $("tw-a-starry").textContent = t.twAStarry; $("tw-a-sunset").textContent = t.twASunset; $("tw-a-sakura").textContent = t.twASakura;
-    $("tw-fuji").textContent = t.twFuji; $("tw-ocean").textContent = t.twOcean; $("tw-sakura").textContent = t.twSakura;
-    $("tw-aurora").textContent = t.twAurora; $("tw-ripple").textContent = t.twRipple; $("tw-liquid").textContent = t.twLiquid;
+    $("btn-apply").textContent = t.apply; $("btn-apply-top").textContent = t.apply;
     $("t-drop-title").textContent = t.dropTitle; $("t-drop-sub").textContent = t.dropSub;
-    $("btn-auto-pal").textContent = t.autoPal; $("btn-dl-wall").textContent = t.dlWall; $("btn-gen-png").textContent = t.genPng;
-    $("t-identity").textContent = t.identity; $("t-lbl-id").textContent = t.id; $("t-lbl-name").textContent = t.name;
+    $("t-grid-lbl").textContent = t.gridLbl; $("t-lbl-surfop").textContent = t.surfop; $("t-lbl-blur").textContent = t.blur;
+    $("t-adv").textContent = t.adv; $("t-lbl-id").textContent = t.id; $("t-lbl-name").textContent = t.name;
     $("t-lbl-family").textContent = t.family; $("tf-dark").textContent = t.dark; $("tf-light").textContent = t.light;
-    $("t-lbl-accent").textContent = t.accent; $("t-lbl-surfop").textContent = t.surfop;
-    $("t-imgopts").textContent = t.imgopts; $("t-lbl-area").textContent = t.area; $("t-lbl-size").textContent = t.size;
-    $("t-lbl-src").textContent = t.src; $("t-lbl-blur").textContent = t.blur; $("t-lbl-bright").textContent = t.bright;
-    $("t-lbl-imgop").textContent = t.imgop; $("t-lbl-mobile").textContent = t.mobile;
-    $("t-liqopts").textContent = t.liqopts; $("t-lbl-scol").textContent = t.scol; $("t-lbl-speed").textContent = t.speed;
-    $("t-motion").textContent = t.motion; $("t-lbl-corners").textContent = t.corners; $("t-lbl-run").textContent = t.run;
-    $("t-lbl-ptr").textContent = t.ptr; $("t-lbl-sel").textContent = t.sel; $("t-lbl-msg").textContent = t.msg;
-    $("t-imp-title").textContent = t.impTitle; $("t-imp-hint").textContent = t.impHint;
-    $("btn-import-apply").textContent = t.impApply; $("btn-fix-wcag").textContent = t.fixWcag; $("btn-fix-wcag-2").textContent = t.fixWcag;
-    $("t-saved").textContent = t.saved; $("t-contrast").textContent = t.contrast; $("t-export-title").textContent = t.exportTitle;
-    $("tv-chat").textContent = t.vChat; $("tv-welcome").textContent = t.vWel; $("tv-term").textContent = t.vTerm;
-    $("td-desk").textContent = t.dDesk; $("td-phone").textContent = t.dPhone;
+    $("t-lbl-accent").textContent = t.accent; $("t-lbl-bright").textContent = t.bright; $("t-lbl-run").textContent = t.run;
+    $("t-lbl-corners").textContent = t.corners; $("t-lbl-ptr").textContent = t.ptr; $("t-lbl-mobile").textContent = t.mobile;
+    $("btn-fix-wcag").textContent = t.fix; $("btn-dl-wall").textContent = t.dlWall;
+    $("t-imp-lbl").textContent = t.impLbl; $("btn-import-apply").textContent = t.impBtn;
+    $("tv-chat").textContent = t.chat; $("tv-welcome").textContent = t.welcome; $("tv-term").textContent = t.term;
+    $("td-desk").textContent = t.desk; $("td-phone").textContent = t.phone;
     $("btn-expand").textContent = expanded ? t.collapse : t.expand;
     $("m-side-title").textContent = t.sideTitle; $("m-search-txt").textContent = t.search;
-    $("m-sec-act").textContent = t.secAct; $("m-sec-rec").textContent = t.secRec;
-    $("mt-0").textContent = t.s0; $("mt-1").textContent = t.s1; $("mt-2").textContent = t.s2;
+    $("pv-ph").textContent = t.ph; $("pv-send").textContent = t.send;
     $("pv-b-me").textContent = t.bMe; $("pv-ai-txt").textContent = t.bAi;
     $("m-wel-title").textContent = t.welTitle; $("m-wel-sub").textContent = t.welSub;
-    $("ms-p1").textContent = t.sp1; $("ms-p2").textContent = t.sp2; $("ms-p3").textContent = t.sp3;
-    $("pv-ph").textContent = t.ph; $("pv-send").textContent = t.send;
-    renderPresets(); renderAll();
+    $("t-tip").innerHTML = t.tip; $("btn-copy-json").textContent = t.copyJson;
+    $("mt-title").textContent = t.mTitle; $("ms1-title").textContent = t.ms1;
+    $("btn-dl-json").textContent = t.dlJson; $("btn-dl-img").textContent = t.dlImg;
+    $("ms2-title").textContent = t.ms2; $("btn-copy-cmd").textContent = t.copyCmd; $("ms3-note").textContent = t.ms3;
+    renderGrid(); renderAll();
   }
 
   function syncInputs() {
     $("in-id").value = st.id; $("in-label").value = st.label;
     $("in-accent").value = st.accent; $("val-accent").textContent = st.accent;
-    $("in-surfop").value = st.surfOp; $("val-surfop").textContent = st.surfOp.toFixed(2);
-    $("in-area").value = st.area; $("in-size").value = st.size; $("in-filename").value = st.filename;
+    $("in-surfop").value = st.surf; $("val-surfop").textContent = st.surf.toFixed(2);
     $("in-blur").value = st.blur; $("val-blur").textContent = st.blur + "px";
     $("in-bright").value = st.bright; $("val-bright").textContent = st.bright.toFixed(2);
-    $("in-imgop").value = st.imgOp; $("val-imgop").textContent = st.imgOp.toFixed(2);
-    $("in-mobile-hide").checked = st.mobileHide;
-    $("in-sc0").value = st.scene[0]; $("in-sc1").value = st.scene[1]; $("in-sc2").value = st.scene[2];
-    $("in-speed").value = st.speed; $("val-speed").textContent = st.speed.toFixed(2);
-    $("in-corners").value = st.corners; $("in-run").value = st.run;
-    $("in-ptr").checked = st.pointer; $("in-sel").checked = st.select; $("in-msg").checked = st.message;
+    $("in-run").value = st.run; $("in-corners").value = st.corners;
+    $("in-ptr").checked = st.ptr; $("in-mobile-hide").checked = st.mobileHide;
     document.querySelectorAll("#seg-family button").forEach(b => b.classList.toggle("active", b.dataset.fam === st.family));
-    document.querySelectorAll("#wall-pills button").forEach(b => b.classList.toggle("active", b.dataset.wall === st.wall));
-    $("sec-img-opts").style.display = st.wall === "liquid" ? "none" : "flex";
-    $("sec-liq-opts").style.display = st.wall === "liquid" ? "flex" : "none";
   }
 
   function renderAll() {
-    const t = I18N[lang];
-    const obj = buildJson();
-    const id = safeId(st.id), fn = safeFn(st.filename);
-    const isDark = st.family === "dark";
-    const win = $("mira-win");
+    const obj = buildJson(), dk = st.family === "dark", win = $("mira-win");
     win.classList.toggle("phone", pvDev === "phone");
-    win.classList.toggle("ptr-on", st.pointer);
+    win.classList.toggle("ptr-on", st.ptr);
     win.style.setProperty("--pv-accent", st.accent);
     win.style.setProperty("--pv-glow-a", hexRgba(st.accent, 0.72));
     win.style.setProperty("--pv-glow-b", obj.tokens["--brand-glow-b"]);
     win.style.setProperty("--pv-nav-bg", obj.tokens["--th-nav-bg"]);
     win.style.color = st.fg;
-    if (pvDev !== "phone") win.style.borderRadius = (st.corners === "round" ? 14 : st.corners === "sharp" ? 2 : 9) + "px";
+    if (pvDev !== "phone") win.style.borderRadius = (st.corners==="round"?14:st.corners==="sharp"?2:9)+"px";
 
-    const bgImg = $("pv-bg-img"), bgOv = $("pv-bg-ov");
-    const hideMobile = pvDev === "phone" && st.wall !== "liquid" && st.mobileHide;
-    if (hideMobile) {
-      bgImg.style.animation = "none"; bgImg.style.backgroundImage = "none"; bgImg.style.backgroundColor = st.bg; bgOv.style.background = "transparent";
+    const bgImg = $("pv-bg-img");
+    if (pvDev === "phone" && st.mobileHide) {
+      bgImg.style.backgroundImage = "none"; bgImg.style.backgroundColor = st.bg;
       $("pv-wall-tag").textContent = "mobile: hidden";
-    } else if (st.wall === "liquid") {
-      const dur = Math.max(4, 16 - st.speed * 11).toFixed(1);
-      bgImg.style.backgroundImage = `radial-gradient(circle at 22% 28%, ${st.scene[1]} 0%, transparent 55%), radial-gradient(circle at 80% 72%, ${st.scene[2]} 0%, transparent 55%), linear-gradient(125deg, ${st.scene[0]}, ${st.scene[2]}, ${st.scene[0]})`;
-      bgImg.style.backgroundSize = "180% 180%";
-      bgImg.style.animation = st.speed > 0.01 ? `liquidDrift ${dur}s ease-in-out infinite` : "none";
-      bgImg.style.opacity = "1"; bgImg.style.filter = "none"; bgOv.style.background = "transparent";
-      $("pv-wall-tag").textContent = "GPU liquid";
     } else {
-      bgImg.style.animation = "none";
-      bgImg.style.backgroundColor = st.bg;
-      bgImg.style.backgroundImage = `url("${currentWallSrc()}")`;
-      bgImg.style.backgroundSize = st.size;
-      bgImg.style.backgroundPosition = "50% 50%";
-      bgImg.style.opacity = String(st.imgOp);
+      bgImg.style.backgroundImage = `url("${wallSrc()}")`;
       bgImg.style.filter = `blur(${st.blur}px) brightness(${st.bright})`;
-      bgOv.style.background = "transparent";
-      $("pv-wall-tag").textContent = st.wall === "custom" ? "Custom image" : (st.wall === "aurora" || st.wall === "ripple") ? "WebP 12fps" : "WebP 1280×720";
+      $("pv-wall-tag").textContent = st.isCustom ? "Custom" : (st.key==="aurora"||st.key==="ripple") ? "WebP 12fps" : "WebP HD";
     }
 
     $("m-rail").style.background = obj.tokens["--th-nav-bg"];
-    $("m-tools").style.background = hexRgba(st.chrome, Math.max(0.45, st.surfOp));
+    $("m-tools").style.background = hexRgba(st.chrome, Math.max(0.45, st.surf));
     const an = $("m-rail").querySelector(".m-nav-btn.active");
-    an.style.background = obj.tokens["--th-nav-on"]; an.style.color = st.accentText;
+    an.style.background = obj.tokens["--th-nav-on"]; an.style.color = obj.tokens["--th-nav-on-fg"];
     $("m-unread").style.background = st.accent; $("m-unread").style.color = bestFg(st.accent);
-    $("m-side").style.background = hexRgba(st.chrome, Math.max(0.18, st.surfOp * 0.85));
-    $("m-search").style.background = hexRgba(st.bg, Math.max(0.28, st.surfOp * 0.7));
+    $("m-side").style.background = hexRgba(st.chrome, Math.max(0.18, st.surf*0.85));
+    $("m-search").style.background = hexRgba(st.bg, Math.max(0.28, st.surf*0.72));
     $("md-0").style.background = st.accent; $("md-1").style.background = "#e6b450"; $("md-2").style.background = "#56c98a"; $("md-ai").style.background = st.accent;
-    document.querySelectorAll(".m-sess").forEach(el => {
-      const on = Number(el.dataset.sess) === pvSess;
-      el.style.background = on ? hexRgba(obj.tokens["--th-row-on"], Math.max(0.5, st.surfOp)) : "transparent";
-      el.style.color = on ? st.accentText : st.fg;
+    document.querySelectorAll(".m-sess").forEach((el, idx) => {
+      el.style.background = idx===0 ? hexRgba(obj.tokens["--th-row-on"], Math.max(0.5, st.surf)) : "transparent";
+      el.style.color = idx===0 ? obj.tokens["--th-row-on-fg"] : st.fg;
     });
-    $("m-hdr").style.background = hexRgba(st.bg, Math.max(0.2, st.surfOp * 0.82));
-    $("pv-title").textContent = pvSess === 0 ? st.label : [t.s0, t.s1, t.s2][pvSess];
+    $("m-hdr").style.background = hexRgba(st.bg, Math.max(0.2, st.surf*0.82));
+    $("pv-title").textContent = st.label;
     $("pv-agent").style.background = hexRgba(st.accent, 0.22); $("pv-agent").style.color = st.accentText;
-    $("view-chat").style.display = pvView === "chat" ? "flex" : "none";
-    $("view-welcome").style.display = pvView === "welcome" ? "flex" : "none";
-    $("view-term").style.display = pvView === "term" ? "flex" : "none";
-    $("m-comp-wrap").style.display = pvView === "term" ? "none" : "block";
-    $("view-chat").style.background = hexRgba(st.bg, st.surfOp * 0.36);
-    $("view-welcome").style.background = hexRgba(st.bg, st.surfOp * 0.30);
+    $("view-chat").style.display = pvView==="chat" ? "flex" : "none";
+    $("view-welcome").style.display = pvView==="welcome" ? "flex" : "none";
+    $("view-term").style.display = pvView==="term" ? "flex" : "none";
+    $("m-comp-wrap").style.display = pvView==="term" ? "none" : "block";
+    $("view-chat").style.background = hexRgba(st.bg, st.surf*0.32);
+    $("view-welcome").style.background = hexRgba(st.bg, st.surf*0.26);
 
-    const br = st.corners === "sharp" ? 4 : 13;
-    $("pv-b-me").style.background = hexRgba(obj.tokens["--th-bubble-own"], Math.max(0.32, st.surfOp));
-    $("pv-b-me").style.borderRadius = br + "px";
-    $("pv-b-ai").style.background = hexRgba(obj.tokens["--th-bubble"], Math.max(0.32, st.surfOp));
-    $("pv-b-ai").style.borderRadius = br + "px";
-    $("m-role-ai").textContent = `Assistant · ${st.run}`;
-    $("pv-code").style.background = hexRgba(st.termBg, Math.max(0.55, st.surfOp));
-    $("pv-code").innerHTML = `<span style="color:${st.accentText}">"surfaceOpacity"</span>: ${st.surfOp.toFixed(2)}, <span style="color:${st.accentText}">"family"</span>: "${st.family}"`;
-    $("m-status-row").innerHTML = [
-      ["#56c98a","✓ WCAG"], [st.accentText,"v6"], ["#e6b450",st.wall]
-    ].map(([c,l]) => `<span class="m-st-pill" style="background:${hexRgba(c,0.16)};color:${c};">● ${l}</span>`).join("");
+    const br = st.corners==="sharp"?4:13;
+    $("pv-b-me").style.background = hexRgba(obj.tokens["--th-bubble-own"], Math.max(0.34, st.surf));
+    $("pv-b-me").style.borderRadius = br+"px";
+    $("pv-b-ai").style.background = hexRgba(obj.tokens["--th-bubble"], Math.max(0.34, st.surf));
+    $("pv-b-ai").style.borderRadius = br+"px";
+    $("pv-code").style.background = hexRgba(st.termBg, Math.max(0.55, st.surf));
+    $("pv-code").innerHTML = `<span style="color:${st.accentText}">"surfaceOpacity"</span>: ${st.surf.toFixed(2)}, <span style="color:${st.accentText}">"blur"</span>: ${st.blur}`;
 
-    $("view-term").style.background = hexRgba(st.termBg, Math.max(0.68, st.surfOp));
-    $("m-term-lines").innerHTML =
-      `<div><span style="color:#56c98a">➜</span> <span style="color:${st.accentText}">~/.mirasim/themes</span> ls</div>` +
-      `<div style="opacity:.82">${esc(id)}.json   assets/${esc(fn)}</div>` +
-      `<div style="margin-top:4px;"><span style="color:#56c98a">➜</span> <span style="background:${st.accent};color:${bestFg(st.accent)};padding:0 4px;border-radius:2px;"> </span></div>`;
-    const ansi = isDark
-      ? ["#0b0e17","#f5899b","#80dba5","#f0c878","#80bfff","#c4a3ff","#6ad2f5","#dce3f7","#818fb5","#ffb2bf","#a6ecc0","#ffdd96","#a9d4ff","#dcc6ff","#9ae3fc","#f5f7ff"]
-      : ["#122427","#b5363f","#1f754d","#91620e","#1b6399","#7c3f99","#0e747a","#d9e7e7","#526c72","#d44b55","#289160","#b07b16","#257ab8","#9850b8","#129199","#f5fbfb"];
-    $("m-ansi-bar").innerHTML = ansi.map(c => `<div class="m-ansi-sw" style="background:${c}"></div>`).join("");
+    $("view-term").style.background = hexRgba(st.termBg, Math.max(0.68, st.surf));
+    $("m-term-lines").innerHTML = `<div><span style="color:#56c98a">➜</span> <span style="color:${st.accentText}">~/.mirasim/themes</span> ls</div><div style="opacity:.82">${esc(safeId(st.id))}.json  assets/${esc(safeFn(st.fn))}</div>`;
+    const ansi = dk ? ["#0b0e17","#f5899b","#80dba5","#f0c878","#80bfff","#c4a3ff","#6ad2f5","#dce3f7","#818fb5","#ffb2bf","#a6ecc0","#ffdd96","#a9d4ff","#dcc6ff","#9ae3fc","#f5f7ff"]
+                    : ["#122427","#b5363f","#1f754d","#91620e","#1b6399","#7c3f99","#0e747a","#d9e7e7","#526c72","#d44b55","#289160","#b07b16","#257ab8","#9850b8","#129199","#f5fbfb"];
+    $("m-ansi-bar").innerHTML = ansi.map(c=>`<div class="m-ansi-sw" style="background:${c}"></div>`).join("");
 
     const inp = $("pv-input");
-    inp.className = "m-composer" + (st.run === "beam" ? " beam" : st.run === "ring" ? " ring" : "");
-    inp.style.background = hexRgba(st.chrome, Math.max(0.45, st.surfOp));
-    inp.style.borderColor = st.run === "none" ? "rgba(255,255,255,0.14)" : st.accent;
+    inp.className = "m-composer" + (st.run==="beam"?" beam":st.run==="ring"?" ring":"");
+    inp.style.background = hexRgba(st.chrome, Math.max(0.42, st.surf));
+    inp.style.borderColor = st.run==="none" ? "rgba(255,255,255,0.14)" : st.accent;
     $("pv-send").style.background = st.accent; $("pv-send").style.color = bestFg(st.accent);
 
-    const pairs = [
-      ["fg/bg", st.fg, st.bg, 4.5], ["fg4/bg", st.fg4, st.bg, 4.5], ["fg5/bg", st.fg5, st.bg, 3.0],
-      ["accent/bg", st.accentText, st.bg, 4.5], ["btn", bestFg(st.accent), st.accent, 4.5], ["term", st.fg, st.termBg, 4.5]
-    ];
-    $("contrast-row").innerHTML = pairs.map(([l,f,b,m]) => {
-      const v = ratio(f, b), ok = v >= m;
-      return `<span class="chip ${ok?"ok":"warn"}">${l} ${v.toFixed(2)}:1 ${ok?"✓":"!"}</span>`;
-    }).join("");
-
-    $("json-out").textContent = JSON.stringify(obj, null, 2);
-    const steps = st.wall === "liquid" ? t.stepsLiq(id, osMode) : t.stepsImg(id, fn, osMode);
-    $("steps-list").innerHTML = steps.map(s => `<li>${s}</li>`).join("");
+    const pairs = [["fg/bg",st.fg,st.bg,4.5],["fg4/bg",st.fg4,st.bg,4.5],["accent/bg",st.accentText,st.bg,4.5],["btn",bestFg(st.accent),st.accent,4.5]];
+    $("contrast-row").innerHTML = pairs.map(([l,f,b,m])=>{ const v=ratio(f,b); return `<span class="chip ${v>=m?"ok":"warn"}">${l} ${v.toFixed(1)}:1</span>`; }).join("");
+    $("cmd-box").textContent = installCmd();
   }
 
-  function downloadDataUrl(url, filename) {
-    const a = document.createElement("a"); a.href = url; a.download = filename;
-    document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 250);
-  }
-  function generateFluidPng() {
-    const c = document.createElement("canvas"); c.width = 1600; c.height = 900;
-    const ctx = c.getContext("2d");
-    const g = ctx.createLinearGradient(0, 0, 1600, 900);
-    g.addColorStop(0, st.scene[0]); g.addColorStop(0.55, st.scene[2]); g.addColorStop(1, st.bg);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 1600, 900);
-    for (let i = 0; i < 4; i++) {
-      const rx = 200 + Math.random() * 1200, ry = 120 + Math.random() * 660, rad = 320 + Math.random() * 280;
-      const rg = ctx.createRadialGradient(rx, ry, 20, rx, ry, rad);
-      rg.addColorStop(0, hexRgba(i % 2 === 0 ? st.accent : st.scene[1], 0.42));
-      rg.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = rg; ctx.fillRect(0, 0, 1600, 900);
-    }
-    const url = c.toDataURL("image/png");
-    customDataUrl = url; st.wall = "custom"; st.filename = safeId(st.id) + ".png";
-    syncInputs(); renderAll(); downloadDataUrl(url, st.filename);
-    toast(I18N[lang].exported + st.filename);
-  }
+  const dl = (url, name) => { const a = document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),250); };
+  const dlJson = () => { const n = safeId(st.id)+".json"; const u = URL.createObjectURL(new Blob([JSON.stringify(buildJson(),null,2)+"\n"],{type:"application/json"})); dl(u,n); setTimeout(()=>URL.revokeObjectURL(u),400); toast(I18N[lang].downloaded+n); };
+  const copy = (txt, msg) => navigator.clipboard.writeText(txt).catch(()=>{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }).finally(()=>toast(msg));
 
-  function copyText(txt, okMsg) {
-    navigator.clipboard.writeText(txt).catch(() => {
-      const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
-    }).finally(() => toast(okMsg));
-  }
+  const openModal = () => {
+    const note = $("modal-builtin-note");
+    note.style.display = st.isCustom ? "none" : "block";
+    note.textContent = I18N[lang].mBuiltin;
+    $("cmd-box").textContent = installCmd();
+    $("apply-modal").classList.add("show");
+  };
 
   function handleFile(file) {
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      customDataUrl = String(reader.result || "");
-      st.wall = "custom"; st.filename = safeFn(file.name);
-      syncInputs(); extractFromSrc(customDataUrl);
+    const r = new FileReader();
+    r.onload = () => {
+      customDataUrl = String(r.result || "");
+      st.isCustom = true; st.fn = safeFn(file.name);
+      st.id = safeId(file.name.replace(/\.[^.]+$/,""));
+      st.label = file.name.replace(/\.[^.]+$/,"").slice(0,28) || "My Wallpaper";
+      syncInputs(); renderGrid(); extractFromSrc(customDataUrl);
     };
-    reader.readAsDataURL(file);
+    r.readAsDataURL(file);
   }
 
-  // Events
-  $("mira-win").addEventListener("mousemove", (e) => {
-    if (!st.pointer) return;
+  // Bindings
+  $("mira-win").addEventListener("mousemove", e => {
+    if (!st.ptr) return;
     const r = e.currentTarget.getBoundingClientRect();
-    $("m-ptr-glow").style.background = `radial-gradient(240px circle at ${e.clientX - r.left}px ${e.clientY - r.top}px, ${hexRgba(st.accent, 0.24)}, transparent 70%)`;
+    $("m-ptr-glow").style.background = `radial-gradient(240px circle at ${e.clientX-r.left}px ${e.clientY-r.top}px, ${hexRgba(st.accent,0.24)}, transparent 70%)`;
   });
-  document.querySelectorAll(".mini-tab").forEach(b => {
-    b.onclick = () => {
-      document.querySelectorAll(".mini-tab").forEach(x => x.classList.toggle("active", x === b));
-      $("cpanel-design").style.display = b.dataset.ctab === "design" ? "flex" : "none";
-      $("cpanel-import").style.display = b.dataset.ctab === "import" ? "flex" : "none";
-    };
-  });
-  document.querySelectorAll("#wall-pills button").forEach(b => {
-    b.onclick = () => {
-      st.wall = b.dataset.wall;
-      const fnMap = { "anime-starry":"wall-anime-starry.webp", "anime-sunset":"wall-anime-sunset.webp", "anime-sakura":"wall-anime-sakura.webp", fuji:"wall-fuji.webp", ocean:"wall-ocean.webp", sakura:"wall-sakura.webp", aurora:"wall-aurora-live.webp", ripple:"wall-ripple-live.webp" };
-      if (fnMap[st.wall]) st.filename = fnMap[st.wall];
-      syncInputs(); renderAll();
-    };
-  });
-  document.querySelectorAll("#seg-family button").forEach(b => {
-    b.onclick = () => {
-      const f = b.dataset.fam;
-      derivePalette(f, f === "dark" ? "#121826" : "#f3f9f9", st.accent);
-      syncInputs(); renderAll();
-    };
-  });
-  document.querySelectorAll("#seg-view button").forEach(b => {
-    b.onclick = () => { pvView = b.dataset.view; document.querySelectorAll("#seg-view button").forEach(x => x.classList.toggle("active", x === b)); renderAll(); };
-  });
-  document.querySelectorAll("#seg-dev button").forEach(b => {
-    b.onclick = () => { pvDev = b.dataset.dev; document.querySelectorAll("#seg-dev button").forEach(x => x.classList.toggle("active", x === b)); renderAll(); };
-  });
-  document.querySelectorAll(".m-sess").forEach(el => { el.onclick = () => { pvSess = Number(el.dataset.sess); renderAll(); }; });
-  $("btn-expand").onclick = () => { expanded = !expanded; $("main-grid").classList.toggle("expanded", expanded); $("btn-expand").textContent = expanded ? I18N[lang].collapse : I18N[lang].expand; };
-
-  const bind = (id, fn) => $(id).addEventListener("input", (e) => { fn(e.target); renderAll(); });
-  bind("in-id", el => st.id = el.value); bind("in-label", el => st.label = el.value);
-  bind("in-accent", el => { st.accent = el.value; $("val-accent").textContent = el.value; st.accentText = ensureContrast(el.value, st.bg, 4.5, st.family === "dark" ? "#ffffff" : "#081418"); });
-  bind("in-surfop", el => { st.surfOp = Number(el.value); $("val-surfop").textContent = st.surfOp.toFixed(2); });
-  bind("in-area", el => st.area = el.value); bind("in-size", el => st.size = el.value); bind("in-filename", el => st.filename = el.value);
-  bind("in-blur", el => { st.blur = Number(el.value); $("val-blur").textContent = st.blur + "px"; });
-  bind("in-bright", el => { st.bright = Number(el.value); $("val-bright").textContent = st.bright.toFixed(2); });
-  bind("in-imgop", el => { st.imgOp = Number(el.value); $("val-imgop").textContent = st.imgOp.toFixed(2); });
-  bind("in-mobile-hide", el => st.mobileHide = el.checked);
-  bind("in-sc0", el => st.scene[0] = el.value); bind("in-sc1", el => st.scene[1] = el.value); bind("in-sc2", el => st.scene[2] = el.value);
-  bind("in-speed", el => { st.speed = Number(el.value); $("val-speed").textContent = st.speed.toFixed(2); });
-  bind("in-corners", el => st.corners = el.value); bind("in-run", el => st.run = el.value);
-  bind("in-ptr", el => st.pointer = el.checked); bind("in-sel", el => st.select = el.checked); bind("in-msg", el => st.message = el.checked);
-
   const drop = $("drop-zone"), fi = $("in-file");
-  drop.onclick = () => fi.click(); fi.onchange = (e) => handleFile(e.target.files && e.target.files[0]);
-  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("drag"); };
+  drop.onclick = () => fi.click(); fi.onchange = e => handleFile(e.target.files && e.target.files[0]);
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add("drag"); };
   drop.ondragleave = () => drop.classList.remove("drag");
-  drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("drag"); handleFile(e.dataTransfer.files && e.dataTransfer.files[0]); };
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove("drag"); handleFile(e.dataTransfer.files && e.dataTransfer.files[0]); };
 
-  $("btn-auto-pal").onclick = () => { const s = currentWallSrc(); if (s) extractFromSrc(s); else toast(lang === "zh" ? "当前是 GPU 液态模式，请先选图片" : "Pick an image first"); };
-  $("btn-dl-wall").onclick = () => { const s = currentWallSrc(); if (s) { downloadDataUrl(s, safeFn(st.filename)); toast(I18N[lang].exported + safeFn(st.filename)); } else toast(lang === "zh" ? "GPU 液态模式无需下载图片" : "GPU liquid mode has no image"); };
-  $("btn-gen-png").onclick = generateFluidPng;
-  $("btn-fix-wcag").onclick = autoFixContrast;
-  $("btn-fix-wcag-2").onclick = autoFixContrast;
+  const bind = (id, fn) => $(id).addEventListener("input", e => { fn(e.target); renderAll(); });
+  bind("in-surfop", el => { st.surf = Number(el.value); $("val-surfop").textContent = st.surf.toFixed(2); });
+  bind("in-blur", el => { st.blur = Number(el.value); $("val-blur").textContent = st.blur+"px"; });
+  bind("in-bright", el => { st.bright = Number(el.value); $("val-bright").textContent = st.bright.toFixed(2); });
+  bind("in-id", el => st.id = el.value); bind("in-label", el => st.label = el.value);
+  bind("in-accent", el => { st.accent = el.value; $("val-accent").textContent = el.value; st.accentText = ensure(el.value, st.bg, 4.6, st.family==="dark"?"#f6fbff":"#0e1620"); });
+  bind("in-run", el => st.run = el.value); bind("in-corners", el => st.corners = el.value);
+  bind("in-ptr", el => st.ptr = el.checked); bind("in-mobile-hide", el => st.mobileHide = el.checked);
 
+  document.querySelectorAll("#seg-family button").forEach(b => b.onclick = () => { derive(b.dataset.fam, b.dataset.fam==="dark"?"#0f162e":"#f3f9f9", st.accent); syncInputs(); renderAll(); });
+  document.querySelectorAll("#seg-view button").forEach(b => b.onclick = () => { pvView = b.dataset.view; document.querySelectorAll("#seg-view button").forEach(x=>x.classList.toggle("active",x===b)); renderAll(); });
+  document.querySelectorAll("#seg-dev button").forEach(b => b.onclick = () => { pvDev = b.dataset.dev; document.querySelectorAll("#seg-dev button").forEach(x=>x.classList.toggle("active",x===b)); renderAll(); });
+  $("btn-expand").onclick = () => { expanded=!expanded; $("main-grid").classList.toggle("expanded",expanded); $("btn-expand").textContent = expanded?I18N[lang].collapse:I18N[lang].expand; };
+  $("btn-lang").onclick = () => { lang = lang==="zh"?"en":"zh"; applyLang(); };
+  $("btn-apply").onclick = openModal; $("btn-apply-top").onclick = openModal;
+  $("btn-close-modal").onclick = () => $("apply-modal").classList.remove("show");
+  $("apply-modal").onclick = e => { if (e.target === $("apply-modal")) $("apply-modal").classList.remove("show"); };
+  $("btn-dl-json").onclick = dlJson;
+  $("btn-dl-img").onclick = () => { dl(wallSrc(), safeFn(st.fn)); toast(I18N[lang].downloaded+safeFn(st.fn)); };
+  $("btn-dl-wall").onclick = () => { dl(wallSrc(), safeFn(st.fn)); toast(I18N[lang].downloaded+safeFn(st.fn)); };
+  $("btn-os").onclick = () => { osMode = osMode==="win"?"unix":"win"; $("cmd-box").textContent = installCmd(); toast(osMode==="win"?"Windows PowerShell":"macOS / Linux"); };
+  $("btn-copy-cmd").onclick = () => copy(installCmd(), I18N[lang].copiedCmd);
+  $("btn-copy-json").onclick = () => copy(JSON.stringify(buildJson(), null, 2), I18N[lang].copiedJson);
+  $("btn-fix-wcag").onclick = () => { const tow = st.family==="dark"?"#f6fbff":"#0e1620"; st.fg=ensure(st.fg,st.bg,7,tow); st.fg4=ensure(st.fg4,st.bg,4.6,tow); st.accentText=ensure(st.accent,st.bg,4.6,tow); renderAll(); toast(I18N[lang].fixedOk); };
   $("btn-import-apply").onclick = () => {
     try {
-      const obj = JSON.parse($("in-import-json").value.trim());
-      if (obj.label) st.label = String(obj.label).slice(0, 40);
-      if (obj.family === "light" || obj.family === "dark") st.family = obj.family;
-      if (obj.colors) {
-        if (/^#[0-9a-f]{6}$/i.test(obj.colors.bg || "")) st.bg = obj.colors.bg;
-        if (/^#[0-9a-f]{6}$/i.test(obj.colors.chrome || "")) st.chrome = obj.colors.chrome;
-        if (/^#[0-9a-f]{6}$/i.test(obj.colors.fg || "")) st.fg = obj.colors.fg;
-        if (/^#[0-9a-f]{6}$/i.test(obj.colors.accent || "")) st.accent = obj.colors.accent;
-      }
-      if (obj.tokens) {
-        if (/^#[0-9a-f]{6}$/i.test(obj.tokens["--th-fg-4"] || "")) st.fg4 = obj.tokens["--th-fg-4"];
-        if (/^#[0-9a-f]{6}$/i.test(obj.tokens["--th-fg-5"] || "")) st.fg5 = obj.tokens["--th-fg-5"];
-        if (/^#[0-9a-f]{6}$/i.test(obj.tokens["--accent-text"] || "")) st.accentText = obj.tokens["--accent-text"];
-        if (/^#[0-9a-f]{6}$/i.test(obj.tokens["--term-bg"] || "")) st.termBg = obj.tokens["--term-bg"];
-      }
-      if (typeof obj.surfaceOpacity === "number") st.surfOp = Math.max(0.1, Math.min(1, obj.surfaceOpacity));
-      const known = new Set(["scene","run","pointer","select","message","switch"]);
-      const badKeys = Object.keys(obj.motion || {}).filter(k => !known.has(k));
-      if (obj.motion?.scene?.preset === "liquid") {
-        st.wall = "liquid";
-        if (Array.isArray(obj.motion.scene.colors) && obj.motion.scene.colors.length === 3) st.scene = obj.motion.scene.colors;
-        if (typeof obj.motion.scene.speed === "number") st.speed = obj.motion.scene.speed;
-      }
-      if (obj.motion?.run) st.run = obj.motion.run;
-      syncInputs(); renderAll();
-      $("import-audit").textContent = badKeys.length
-        ? (lang === "zh" ? "⚠️ 发现未知 motion 字段：" : "⚠️ Unknown motion keys: ") + badKeys.join(", ")
-        : (lang === "zh" ? "✓ JSON 解析成功，未发现未知 motion 字段" : "✓ Valid JSON, no unknown motion keys");
-    } catch (e) {
-      $("import-audit").textContent = "✗ " + e.message;
-    }
-  };
-
-  $("btn-lang").onclick = () => { lang = lang === "zh" ? "en" : "zh"; applyLang(); };
-  $("btn-os-toggle").onclick = () => { osMode = osMode === "win" ? "unix" : "win"; renderAll(); toast(osMode === "win" ? "Windows PowerShell" : "macOS / Linux"); };
-  $("btn-save").onclick = () => {
-    const snap = JSON.parse(JSON.stringify(st));
-    const idx = savedPresets.findIndex(x => x.id === snap.id);
-    if (idx >= 0) savedPresets[idx] = snap; else savedPresets.unshift(snap);
-    savedPresets = savedPresets.slice(0, 12);
-    sSet("presets", savedPresets); renderSaved();
-    toast(I18N[lang].savedOk + (snap.label || snap.id));
-  };
-  $("btn-copy").onclick = () => copyText($("json-out").textContent, I18N[lang].copiedJson);
-  $("btn-copy-cmd").onclick = () => {
-    const id = safeId(st.id), json = JSON.stringify(buildJson(), null, 2);
-    const cmd = osMode === "win"
-      ? `New-Item -ItemType Directory -Force "$HOME\\.mirasim\\themes\\assets" | Out-Null\n@'\n${json}\n'@ | Set-Content -Encoding UTF8 "$HOME\\.mirasim\\themes\\${id}.json"`
-      : `mkdir -p ~/.mirasim/themes/assets && cat <<'EOF' > ~/.mirasim/themes/${id}.json\n${json}\nEOF`;
-    copyText(cmd, I18N[lang].copiedCmd + (osMode === "win" ? "PowerShell)" : "bash)"));
-  };
-  $("btn-download").onclick = () => {
-    const name = safeId(st.id) + ".json";
-    const blob = new Blob([$("json-out").textContent + "\n"], { type: "application/json" });
-    const url = URL.createObjectURL(blob); downloadDataUrl(url, name);
-    setTimeout(() => URL.revokeObjectURL(url), 400);
-    toast(I18N[lang].exported + name);
+      const o = JSON.parse($("in-import-json").value.trim());
+      if (o.label) st.label = String(o.label).slice(0,40);
+      if (o.family==="light"||o.family==="dark") st.family = o.family;
+      if (o.colors) { if(o.colors.bg) st.bg=o.colors.bg; if(o.colors.chrome) st.chrome=o.colors.chrome; if(o.colors.fg) st.fg=o.colors.fg; if(o.colors.accent) st.accent=o.colors.accent; }
+      if (typeof o.surfaceOpacity==="number") st.surf = o.surfaceOpacity;
+      syncInputs(); renderAll(); $("import-audit").textContent = "✓ OK";
+    } catch (e) { $("import-audit").textContent = "✗ " + e.message; }
   };
 
   syncInputs(); applyLang();
-  sGet("presets").then(v => { if (Array.isArray(v)) { savedPresets = v; renderSaved(); } }).catch(() => {});
 })();
 </script>
 </body>

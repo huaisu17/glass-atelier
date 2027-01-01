@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "label": "SoraWall · 晚霞海面",
+  "family": "light",
+  "colors": {
+    "bg": "#f7f0f5",
+    "chrome": "#ede2ea",
+    "fg": "#271a2b",
+    "accent": "#a13c77"
+  },
+  "style": {
+    "corners": "round",
+    "depth": "standard",
+    "bubble": "round"
+  },
+  "tokens": {
+    "--th-surface": "#f7f0f5",
+    "--surface-0": "#f7f0f5",
+    "--surface-1": "#ede2ea",
+    "--surface-2": "#faf5f8",
+    "--surface-3": "#e8e2e6",
+    "--surface-elev": "#fbf8fa",
+    "--th-window": "transparent",
+    "--th-rail": "#e6dfe7",
+    "--th-sidebar": "rgba(237, 226, 234, 0.64)",
+    "--th-header": "rgba(247, 240, 245, 0.68)",
+    "--th-modal-bg": "#fbf8fa",
+    "--th-fg": "#271a2b",
+    "--th-fg-2": "#3c2f3f",
+    "--th-fg-3": "#4c414f",
+    "--th-fg-4": "#615664",
+    "--th-fg-5": "#726774",
+    "--th-fg-faint": "#6e6773",
+    "--th-fg-6": "#a89fa8",
+    "--th-on-ink": "#f7f0f5",
+    "--accent": "#a13c77",
+    "--accent-text": "#a13c77",
+    "--accent-fg": "#f8fbff",
+    "--accent-dim": "rgba(161, 60, 119, 0.48)",
+    "--brand-glow-a": "rgba(161, 60, 119, 0.72)",
+    "--brand-glow-b": "rgba(125, 143, 224, 0.54)",
+    "--brand-glow-idle": "rgba(161, 60, 119, 0)",
+    "--th-primary": "#a13c77",
+    "--th-primary-fg": "#f8fbff",
+    "--th-primary-h": "#91366b",
+    "--th-control-bg": "#f6f0f4",
+    "--th-control-bg-h": "#dfd4dc",
+    "--th-bubble": "#faf6f9",
+    "--th-bubble-own": "#ebd7e3",
+    "--th-count": "#a13c77",
+    "--th-count-fg": "#f8fbff",
+    "--th-focus": "#a13c77",
+    "--th-action": "#a13c77",
+    "--th-action-fg": "#f8fbff",
+    "--th-menu-on": "#e2c5d7",
+    "--th-selected-bg": "#ebd7e3",
+    "--th-nav-bg": "#e6e0e7",
+    "--th-nav-hover": "#d8d3d9",
+    "--th-nav-on": "#d3b2c8",
+    "--th-nav-on-fg": "#6b2e57",
+    "--th-row-hover": "#ebe4e9",
+    "--th-row-on": "#e2c5d7",
+    "--th-row-on-fg": "#7a3260",
+    "--term-bg": "#f0edf2",
+    "--term-fg": "#271a2b",
+    "--term-cursor": "#a13c77",
+    "--term-cursor-accent": "#f8fbff",
+    "--term-selection": "rgba(161, 60, 119, 0.3)"
+  },
+  "motion": {
+    "run": "ring",
+    "pointer": "light",
+    "select": "liquid",
+    "message": "rise",
+    "switch": "reveal"
+  },
+  "surfaceOpacity": 0.68,
+  "images": [
+    {
+      "area": "window",
+      "source": "assets/wall-ocean.webp",
+      "size": "cover",
+      "position": [
+        50,
+        50
+      ],
+      "opacity": 0.96
+    }
+  ]
+}

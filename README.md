@@ -2,15 +2,14 @@
 
 English | [Chinese](README.zh-CN.md)
 
-**Custom background images for Mira** — pick from 8 built-in anime & scenic wallpapers (including 2 animated WebPs), or drop your own photo, auto-match readable colors, preview inside a real Mira layout, and export. Zero permissions.
+**8 wallpaper themes ready directly in Mira Settings → Appearance**, plus a **minimal custom background studio** — drop any photo, auto-match colors, and apply in 2 steps. Zero permissions.
 
 ![SoraWall preview](pro.mira/cover.png)
 
-## 3 steps
+## Use
 
-1. Open **SoraWall** in Mira and **drop your own image** (PNG / JPEG / WebP / animated WebP) — or pick one of the 8 built-in wallpaper themes.
-2. Adjust opacity, blur, brightness, or click **Auto-fix contrast**.
-3. Click **Copy install cmd** (or **Export JSON**) and save it to `~/.mirasim/themes/`, putting the image in `~/.mirasim/themes/assets/`. Mira reloads immediately.
+- **Built-in 8 themes**: install **SoraWall**, then open **Settings → Appearance** and pick any theme directly.
+- **Your own background**: open **SoraWall**, drop any PNG / JPEG / WebP (or animated WebP), adjust opacity/blur, click **Apply to Mira**, and paste the generated command to move files from `Downloads` into `~/.mirasim/themes/`.
 
 ## Built-in wallpapers
 
@@ -27,8 +26,8 @@ English | [Chinese](README.zh-CN.md)
 
 ## Privacy & credits
 
-- **Zero permissions** (`permissions: []`): images stay local in the sandbox and are never uploaded.
-- The 3 anime wallpapers (`wall-anime-*.webp`) and icon are original artwork generated for this plugin with MiniMax-H3-Image.
+- **Zero permissions** (`permissions: []`): custom images stay local and are never uploaded.
+- The 3 anime wallpapers (`wall-anime-*.webp`) and icon are original artwork generated with MiniMax-H3-Image.
 - The 5 scenic base photos are from Unsplash ([Unsplash License](https://unsplash.com/license)): Bailey Zindel (`photo-1506744038136-46273834b3fb`), `photo-1513786704796-b35842f0dca6`, `photo-1763944319725-b8cb19265781`, `photo-1756894348949-0d1aa11aa34e`, `photo-1774078454849-d87ca4c29773`.
 
 [MIT License](LICENSE)

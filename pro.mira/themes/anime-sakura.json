@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "label": "SoraWall · 樱窗春风少女",
+  "family": "light",
+  "colors": {
+    "bg": "#f2f8fc",
+    "chrome": "#e4f0f7",
+    "fg": "#1c2c3c",
+    "accent": "#b03d69"
+  },
+  "style": {
+    "corners": "round",
+    "depth": "standard",
+    "bubble": "round"
+  },
+  "tokens": {
+    "--th-surface": "#f2f8fc",
+    "--surface-0": "#f2f8fc",
+    "--surface-1": "#e4f0f7",
+    "--surface-2": "#f7fafd",
+    "--surface-3": "#e3e9ed",
+    "--surface-elev": "#f9fcfe",
+    "--th-window": "transparent",
+    "--th-rail": "#dfebf2",
+    "--th-sidebar": "rgba(228, 240, 247, 0.64)",
+    "--th-header": "rgba(242, 248, 252, 0.68)",
+    "--th-modal-bg": "#f9fcfe",
+    "--th-fg": "#1c2c3c",
+    "--th-fg-2": "#31404f",
+    "--th-fg-3": "#43515f",
+    "--th-fg-4": "#586572",
+    "--th-fg-5": "#5c6873",
+    "--th-fg-faint": "#67737e",
+    "--th-fg-6": "#a1aab3",
+    "--th-on-ink": "#f2f8fc",
+    "--accent": "#b03d69",
+    "--accent-text": "#b03d69",
+    "--accent-fg": "#f8fbff",
+    "--accent-dim": "rgba(176, 61, 105, 0.48)",
+    "--brand-glow-a": "rgba(176, 61, 105, 0.72)",
+    "--brand-glow-b": "rgba(90, 168, 232, 0.54)",
+    "--brand-glow-idle": "rgba(176, 61, 105, 0)",
+    "--th-primary": "#b03d69",
+    "--th-primary-fg": "#f8fbff",
+    "--th-primary-h": "#9e375e",
+    "--th-control-bg": "#f2f8fb",
+    "--th-control-bg-h": "#d6e2e8",
+    "--th-bubble": "#f7fbfd",
+    "--th-bubble-own": "#e9dee7",
+    "--th-count": "#b03d69",
+    "--th-count-fg": "#f8fbff",
+    "--th-focus": "#b03d69",
+    "--th-action": "#b03d69",
+    "--th-action-fg": "#f8fbff",
+    "--th-menu-on": "#e2cbd9",
+    "--th-selected-bg": "#e9dee7",
+    "--th-nav-bg": "#dfebf2",
+    "--th-nav-hover": "#d2dde3",
+    "--th-nav-on": "#d2bacc",
+    "--th-nav-on-fg": "#752f4e",
+    "--th-row-hover": "#e6ecef",
+    "--th-row-on": "#e2cbd9",
+    "--th-row-on-fg": "#863356",
+    "--term-bg": "#ecf3f7",
+    "--term-fg": "#1c2c3c",
+    "--term-cursor": "#b03d69",
+    "--term-cursor-accent": "#f8fbff",
+    "--term-selection": "rgba(176, 61, 105, 0.3)"
+  },
+  "motion": {
+    "run": "ring",
+    "pointer": "light",
+    "select": "liquid",
+    "message": "rise",
+    "switch": "reveal"
+  },
+  "surfaceOpacity": 0.66,
+  "images": [
+    {
+      "area": "window",
+      "source": "assets/wall-anime-sakura.webp",
+      "size": "cover",
+      "position": [
+        50,
+        50
+      ],
+      "opacity": 0.96
+    }
+  ]
+}

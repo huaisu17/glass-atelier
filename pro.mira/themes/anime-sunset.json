@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "label": "SoraWall · 海霞黄昏少女",
+  "family": "light",
+  "colors": {
+    "bg": "#f8eff2",
+    "chrome": "#efe2e7",
+    "fg": "#2d1b26",
+    "accent": "#ad3d66"
+  },
+  "style": {
+    "corners": "round",
+    "depth": "standard",
+    "bubble": "round"
+  },
+  "tokens": {
+    "--th-surface": "#f8eff2",
+    "--surface-0": "#f8eff2",
+    "--surface-1": "#efe2e7",
+    "--surface-2": "#faf5f7",
+    "--surface-3": "#e9e1e3",
+    "--surface-elev": "#fcf8f9",
+    "--th-window": "transparent",
+    "--th-rail": "#e8dfe5",
+    "--th-sidebar": "rgba(239, 226, 231, 0.64)",
+    "--th-header": "rgba(248, 239, 242, 0.68)",
+    "--th-modal-bg": "#fcf8f9",
+    "--th-fg": "#2d1b26",
+    "--th-fg-2": "#41303a",
+    "--th-fg-3": "#52414b",
+    "--th-fg-4": "#66565f",
+    "--th-fg-5": "#76676f",
+    "--th-fg-faint": "#72676f",
+    "--th-fg-6": "#ab9ea4",
+    "--th-on-ink": "#f8eff2",
+    "--accent": "#ad3d66",
+    "--accent-text": "#ad3d66",
+    "--accent-fg": "#f8fbff",
+    "--accent-dim": "rgba(173, 61, 102, 0.48)",
+    "--brand-glow-a": "rgba(173, 61, 102, 0.72)",
+    "--brand-glow-b": "rgba(142, 123, 224, 0.54)",
+    "--brand-glow-idle": "rgba(173, 61, 102, 0)",
+    "--th-primary": "#ad3d66",
+    "--th-primary-fg": "#f8fbff",
+    "--th-primary-h": "#9c375c",
+    "--th-control-bg": "#f7f0f3",
+    "--th-control-bg-h": "#e1d4d9",
+    "--th-bubble": "#fbf6f7",
+    "--th-bubble-own": "#eed6de",
+    "--th-count": "#ad3d66",
+    "--th-count-fg": "#f8fbff",
+    "--th-focus": "#ad3d66",
+    "--th-action": "#ad3d66",
+    "--th-action-fg": "#f8fbff",
+    "--th-menu-on": "#e6c4d0",
+    "--th-selected-bg": "#eed6de",
+    "--th-nav-bg": "#e8e0e5",
+    "--th-nav-hover": "#dad3d7",
+    "--th-nav-on": "#d7b2c1",
+    "--th-nav-on-fg": "#732f4d",
+    "--th-row-hover": "#ece3e6",
+    "--th-row-on": "#e6c4d0",
+    "--th-row-on-fg": "#843354",
+    "--term-bg": "#f1ecef",
+    "--term-fg": "#2d1b26",
+    "--term-cursor": "#ad3d66",
+    "--term-cursor-accent": "#f8fbff",
+    "--term-selection": "rgba(173, 61, 102, 0.3)"
+  },
+  "motion": {
+    "run": "ring",
+    "pointer": "light",
+    "select": "liquid",
+    "message": "rise",
+    "switch": "reveal"
+  },
+  "surfaceOpacity": 0.64,
+  "images": [
+    {
+      "area": "window",
+      "source": "assets/wall-anime-sunset.webp",
+      "size": "cover",
+      "position": [
+        50,
+        50
+      ],
+      "opacity": 0.96
+    }
+  ]
+}

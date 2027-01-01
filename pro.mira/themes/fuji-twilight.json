@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "label": "SoraWall · 富士暮色",
+  "family": "dark",
+  "colors": {
+    "bg": "#15131f",
+    "chrome": "#0e0d16",
+    "fg": "#f6f3ff",
+    "accent": "#a68cff"
+  },
+  "style": {
+    "corners": "round",
+    "depth": "standard",
+    "bubble": "round"
+  },
+  "tokens": {
+    "--th-surface": "#15131f",
+    "--surface-0": "#15131f",
+    "--surface-1": "#0e0d16",
+    "--surface-2": "#211f2a",
+    "--surface-3": "#2c2b35",
+    "--surface-elev": "#282631",
+    "--th-window": "transparent",
+    "--th-rail": "#0b0b12",
+    "--th-sidebar": "rgba(14, 13, 22, 0.56)",
+    "--th-header": "rgba(21, 19, 31, 0.64)",
+    "--th-modal-bg": "#282631",
+    "--th-fg": "#f6f3ff",
+    "--th-fg-2": "#e0dde9",
+    "--th-fg-3": "#cecbd7",
+    "--th-fg-4": "#b7b4c0",
+    "--th-fg-5": "#a5a2ae",
+    "--th-fg-faint": "#9895a1",
+    "--th-fg-6": "#6a6874",
+    "--th-on-ink": "#15131f",
+    "--accent": "#a68cff",
+    "--accent-text": "#a68cff",
+    "--accent-fg": "#0b141a",
+    "--accent-dim": "rgba(166, 140, 255, 0.48)",
+    "--brand-glow-a": "rgba(166, 140, 255, 0.86)",
+    "--brand-glow-b": "rgba(232, 168, 120, 0.68)",
+    "--brand-glow-idle": "rgba(166, 140, 255, 0)",
+    "--th-primary": "#a68cff",
+    "--th-primary-fg": "#0b141a",
+    "--th-primary-h": "#af98ff",
+    "--th-control-bg": "#1c1c24",
+    "--th-control-bg-h": "#2b2a32",
+    "--th-bubble": "#23212c",
+    "--th-bubble-own": "#322b4c",
+    "--th-count": "#a68cff",
+    "--th-count-fg": "#0b141a",
+    "--th-focus": "#a68cff",
+    "--th-action": "#a68cff",
+    "--th-action-fg": "#0b141a",
+    "--th-menu-on": "#383055",
+    "--th-selected-bg": "#322b4c",
+    "--th-nav-bg": "#0b0a11",
+    "--th-nav-hover": "#232229",
+    "--th-nav-on": "#362e54",
+    "--th-nav-on-fg": "#a68cff",
+    "--th-row-hover": "#282631",
+    "--th-row-on": "#383055",
+    "--th-row-on-fg": "#b19bff",
+    "--term-bg": "#100e17",
+    "--term-fg": "#f6f3ff",
+    "--term-cursor": "#a68cff",
+    "--term-cursor-accent": "#0b141a",
+    "--term-selection": "rgba(166, 140, 255, 0.3)"
+  },
+  "motion": {
+    "run": "ring",
+    "pointer": "light",
+    "select": "liquid",
+    "message": "rise",
+    "switch": "reveal"
+  },
+  "surfaceOpacity": 0.62,
+  "images": [
+    {
+      "area": "window",
+      "source": "assets/wall-fuji.webp",
+      "size": "cover",
+      "position": [
+        50,
+        50
+      ],
+      "opacity": 0.96
+    }
+  ]
+}

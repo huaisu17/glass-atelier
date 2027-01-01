@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "label": "SoraWall · 极光星湖（动态）",
+  "family": "dark",
+  "colors": {
+    "bg": "#121826",
+    "chrome": "#0d1320",
+    "fg": "#eef3ff",
+    "accent": "#5be0f5"
+  },
+  "style": {
+    "corners": "round",
+    "depth": "standard",
+    "bubble": "round"
+  },
+  "tokens": {
+    "--th-surface": "#121826",
+    "--surface-0": "#121826",
+    "--surface-1": "#0d1320",
+    "--surface-2": "#1e2431",
+    "--surface-3": "#2a2f3c",
+    "--surface-elev": "#252a37",
+    "--th-window": "transparent",
+    "--th-rail": "#0b101a",
+    "--th-sidebar": "rgba(13, 19, 32, 0.56)",
+    "--th-header": "rgba(18, 24, 38, 0.64)",
+    "--th-modal-bg": "#252a37",
+    "--th-fg": "#eef3ff",
+    "--th-fg-2": "#d8dde9",
+    "--th-fg-3": "#c6ccd8",
+    "--th-fg-4": "#b0b6c2",
+    "--th-fg-5": "#9fa4b1",
+    "--th-fg-faint": "#9297a4",
+    "--th-fg-6": "#666b78",
+    "--th-on-ink": "#121826",
+    "--accent": "#5be0f5",
+    "--accent-text": "#5be0f5",
+    "--accent-fg": "#0b141a",
+    "--accent-dim": "rgba(91, 224, 245, 0.48)",
+    "--brand-glow-a": "rgba(91, 224, 245, 0.86)",
+    "--brand-glow-b": "rgba(146, 117, 245, 0.68)",
+    "--brand-glow-idle": "rgba(91, 224, 245, 0)",
+    "--th-primary": "#5be0f5",
+    "--th-primary-fg": "#0b141a",
+    "--th-primary-h": "#6be3f6",
+    "--th-control-bg": "#1c212d",
+    "--th-control-bg-h": "#2a2f3b",
+    "--th-bubble": "#202633",
+    "--th-bubble-own": "#21404f",
+    "--th-count": "#5be0f5",
+    "--th-count-fg": "#0b141a",
+    "--th-focus": "#5be0f5",
+    "--th-action": "#5be0f5",
+    "--th-action-fg": "#0b141a",
+    "--th-menu-on": "#244858",
+    "--th-selected-bg": "#21404f",
+    "--th-nav-bg": "#0a0f19",
+    "--th-nav-hover": "#222730",
+    "--th-nav-on": "#214a57",
+    "--th-nav-on-fg": "#5be0f5",
+    "--th-row-hover": "#252a37",
+    "--th-row-on": "#244858",
+    "--th-row-on-fg": "#5be0f5",
+    "--term-bg": "#0d121c",
+    "--term-fg": "#eef3ff",
+    "--term-cursor": "#5be0f5",
+    "--term-cursor-accent": "#0b141a",
+    "--term-selection": "rgba(91, 224, 245, 0.3)"
+  },
+  "motion": {
+    "run": "beam",
+    "pointer": "light",
+    "select": "liquid",
+    "message": "rise",
+    "switch": "reveal"
+  },
+  "surfaceOpacity": 0.6,
+  "images": [
+    {
+      "area": "window",
+      "source": "assets/wall-aurora-live.webp",
+      "size": "cover",
+      "position": [
+        50,
+        50
+      ],
+      "opacity": 0.96,
+      "still": "assets/still-aurora-live.webp",
+      "mobile": {
+        "source": "assets/still-aurora-live.webp"
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "label": "SoraWall · 星夜极光少女",
+  "family": "dark",
+  "colors": {
+    "bg": "#0f162e",
+    "chrome": "#0a1022",
+    "fg": "#f0f6ff",
+    "accent": "#60d8ff"
+  },
+  "style": {
+    "corners": "round",
+    "depth": "standard",
+    "bubble": "round"
+  },
+  "tokens": {
+    "--th-surface": "#0f162e",
+    "--surface-0": "#0f162e",
+    "--surface-1": "#0a1022",
+    "--surface-2": "#1b2238",
+    "--surface-3": "#272d43",
+    "--surface-elev": "#22293f",
+    "--th-window": "transparent",
+    "--th-rail": "#080d1c",
+    "--th-sidebar": "rgba(10, 16, 34, 0.56)",
+    "--th-header": "rgba(15, 22, 46, 0.64)",
+    "--th-modal-bg": "#22293f",
+    "--th-fg": "#f0f6ff",
+    "--th-fg-2": "#dae0ea",
+    "--th-fg-3": "#c8ced9",
+    "--th-fg-4": "#b1b7c4",
+    "--th-fg-5": "#9fa5b4",
+    "--th-fg-faint": "#9298a7",
+    "--th-fg-6": "#646b7d",
+    "--th-on-ink": "#0f162e",
+    "--accent": "#60d8ff",
+    "--accent-text": "#60d8ff",
+    "--accent-fg": "#0b141a",
+    "--accent-dim": "rgba(96, 216, 255, 0.48)",
+    "--brand-glow-a": "rgba(96, 216, 255, 0.86)",
+    "--brand-glow-b": "rgba(138, 110, 255, 0.68)",
+    "--brand-glow-idle": "rgba(96, 216, 255, 0)",
+    "--th-primary": "#60d8ff",
+    "--th-primary-fg": "#0b141a",
+    "--th-primary-h": "#70dcff",
+    "--th-control-bg": "#191e2f",
+    "--th-control-bg-h": "#272d3d",
+    "--th-bubble": "#1d243b",
+    "--th-bubble-own": "#1f3d58",
+    "--th-count": "#60d8ff",
+    "--th-count-fg": "#0b141a",
+    "--th-focus": "#60d8ff",
+    "--th-action": "#60d8ff",
+    "--th-action-fg": "#0b141a",
+    "--th-menu-on": "#224560",
+    "--th-selected-bg": "#1f3d58",
+    "--th-nav-bg": "#080c1b",
+    "--th-nav-hover": "#212432",
+    "--th-nav-on": "#21455b",
+    "--th-nav-on-fg": "#60d8ff",
+    "--th-row-hover": "#22293f",
+    "--th-row-on": "#224560",
+    "--th-row-on-fg": "#60d8ff",
+    "--term-bg": "#0b1022",
+    "--term-fg": "#f0f6ff",
+    "--term-cursor": "#60d8ff",
+    "--term-cursor-accent": "#0b141a",
+    "--term-selection": "rgba(96, 216, 255, 0.3)"
+  },
+  "motion": {
+    "run": "beam",
+    "pointer": "light",
+    "select": "liquid",
+    "message": "rise",
+    "switch": "reveal"
+  },
+  "surfaceOpacity": 0.58,
+  "images": [
+    {
+      "area": "window",
+      "source": "assets/wall-anime-starry.webp",
+      "size": "cover",
+      "position": [
+        50,
+        50
+      ],
+      "opacity": 0.96
+    }
+  ]
+}

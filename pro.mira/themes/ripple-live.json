@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "label": "SoraWall · 晨雾山谷（动态）",
+  "family": "light",
+  "colors": {
+    "bg": "#f3f9f9",
+    "chrome": "#e6f2f2",
+    "fg": "#122427",
+    "accent": "#0c7f75"
+  },
+  "style": {
+    "corners": "round",
+    "depth": "standard",
+    "bubble": "round"
+  },
+  "tokens": {
+    "--th-surface": "#f3f9f9",
+    "--surface-0": "#f3f9f9",
+    "--surface-1": "#e6f2f2",
+    "--surface-2": "#f7fbfb",
+    "--surface-3": "#e4eaea",
+    "--surface-elev": "#fafcfc",
+    "--th-window": "transparent",
+    "--th-rail": "#e1edee",
+    "--th-sidebar": "rgba(230, 242, 242, 0.64)",
+    "--th-header": "rgba(243, 249, 249, 0.68)",
+    "--th-modal-bg": "#fafcfc",
+    "--th-fg": "#122427",
+    "--th-fg-2": "#28393c",
+    "--th-fg-3": "#3a4a4d",
+    "--th-fg-4": "#516062",
+    "--th-fg-5": "#637173",
+    "--th-fg-faint": "#626f72",
+    "--th-fg-6": "#9ea8a9",
+    "--th-on-ink": "#f3f9f9",
+    "--accent": "#0c7f75",
+    "--accent-text": "#0c7069",
+    "--accent-fg": "#f8fbff",
+    "--accent-dim": "rgba(12, 127, 117, 0.48)",
+    "--brand-glow-a": "rgba(12, 127, 117, 0.72)",
+    "--brand-glow-b": "rgba(78, 168, 200, 0.54)",
+    "--brand-glow-idle": "rgba(12, 127, 117, 0)",
+    "--th-primary": "#0c7f75",
+    "--th-primary-fg": "#f8fbff",
+    "--th-primary-h": "#0b7269",
+    "--th-control-bg": "#f2f8f8",
+    "--th-control-bg-h": "#d8e3e3",
+    "--th-bubble": "#f8fcfc",
+    "--th-bubble-own": "#d3e8e7",
+    "--th-count": "#0c7f75",
+    "--th-count-fg": "#f8fbff",
+    "--th-focus": "#0c7f75",
+    "--th-action": "#0c7069",
+    "--th-action-fg": "#f8fbff",
+    "--th-menu-on": "#bcdcd9",
+    "--th-selected-bg": "#d3e8e7",
+    "--th-nav-bg": "#e0ecee",
+    "--th-nav-hover": "#d3dee0",
+    "--th-nav-on": "#a5cdcc",
+    "--th-nav-on-fg": "#0c5856",
+    "--th-row-hover": "#e7eded",
+    "--th-row-on": "#bcdcd9",
+    "--th-row-on-fg": "#0c635f",
+    "--term-bg": "#edf4f5",
+    "--term-fg": "#122427",
+    "--term-cursor": "#0c7f75",
+    "--term-cursor-accent": "#f8fbff",
+    "--term-selection": "rgba(12, 127, 117, 0.3)"
+  },
+  "motion": {
+    "run": "ring",
+    "pointer": "light",
+    "select": "liquid",
+    "message": "rise",
+    "switch": "reveal"
+  },
+  "surfaceOpacity": 0.66,
+  "images": [
+    {
+      "area": "window",
+      "source": "assets/wall-ripple-live.webp",
+      "size": "cover",
+      "position": [
+        50,
+        50
+      ],
+      "opacity": 0.96,
+      "still": "assets/still-ripple-live.webp",
+      "mobile": {
+        "source": "assets/still-ripple-live.webp"
+      }
+    }
+  ]
+}
