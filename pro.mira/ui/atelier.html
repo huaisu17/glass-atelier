@@ -440,7 +440,7 @@
       </div>
 
       <div class="tip-bar" id="tip-bar">
-        <span id="t-tip">💡 <strong>内置 8 套壁纸已直接加进「设置 → 外观与语言」</strong>，不用导文件就能用；这里用来换你自己的图。</span>
+        <span id="t-tip">💡 <strong>支持一键自定义背景图片</strong>，不用导文件就能用；这里用来换你自己的图。</span>
         <button class="btn sm" id="btn-copy-json">复制 JSON</button>
       </div>
     </section>
@@ -456,21 +456,29 @@
     </div>
     <div id="modal-builtin-note" class="hint" style="color:var(--brand);display:none;"></div>
     <div class="m-step">
-      <div><strong id="ms1-title">第 1 步：下载主题配置（已选自定义图时请同时保存原图）</strong></div>
+      <div><strong id="ms0-title">方式一（最简单）：让对话里的 Mira 自动帮你配置</strong></div>
+      <div class="hint" id="ms0-desc">点一下复制口令，粘贴进任意 Mira 对话发送（顺便把自定义图片也拖进去）即可！</div>
+      <button class="btn primary sm" id="btn-copy-prompt">复制给 Mira 的配置口令</button>
+    </div>
+    <div class="m-step">
+      <div><strong id="ms1-title">下载文件（供 Mira 或终端使用）</strong></div>
       <div class="two-col">
-        <button class="btn primary sm" id="btn-dl-json">下载 .json 配置</button>
+        <button class="btn sm" id="btn-dl-json">下载 .json 配置</button>
         <button class="btn sm" id="btn-dl-img">下载背景图片</button>
       </div>
     </div>
-    <div class="m-step">
-      <div class="row">
-        <strong id="ms2-title">第 2 步：粘贴到终端一键归位（自动从 Downloads 移入）</strong>
-        <button class="btn sm" id="btn-os">Win / Mac</button>
+    <details class="adv" style="padding:8px 11px;">
+      <summary><span id="ms2-title">方式二：终端一行命令（可选）</span><span>▸</span></summary>
+      <div class="adv-body">
+        <div class="row">
+          <span class="hint" id="ms2-hint">自动从 Downloads 移入 ~/.mirasim/themes/</span>
+          <button class="btn sm" id="btn-os">Win / Mac</button>
+        </div>
+        <pre class="cmd-box" id="cmd-box"></pre>
+        <button class="btn sm" id="btn-copy-cmd">复制这一行命令</button>
       </div>
-      <pre class="cmd-box" id="cmd-box"></pre>
-      <button class="btn primary sm" id="btn-copy-cmd">复制这一行命令</button>
-    </div>
-    <div class="hint" id="ms3-note">执行完回 Mira「设置 → 外观与语言」即可看到你的新主题，立即生效！</div>
+    </details>
+    <div class="hint" id="ms3-note">配置完成后回到 Mira「设置 → 外观与语言」即可看到并立即切换！</div>
   </div>
 </div>
 
@@ -523,9 +531,9 @@
       tip:'💡 <strong>支持一键自定义背景图片</strong>：拖入你的图自动配色并生成 1 行安装命令，或直接点左侧 12 张壁纸卡片。',
       copyJson:"复制 JSON", mTitle:"应用自定义壁纸到 Mira",
       mBuiltin:"提示：这是内置壁纸，其实不用导出——直接打开「设置 → 外观与语言」就能选！若你微调了透明度/模糊，继续下面 2 步即可保存新副本。",
-      ms1:"第 1 步：下载主题文件（自定义图需放到 assets/）", dlJson:"下载 .json 配置", dlImg:"下载背景图片",
-      ms2:"第 2 步：打开终端粘贴执行（自动从 Downloads 移入）", copyCmd:"复制这一行命令",
-      ms3:"执行完回 Mira「设置 → 外观与语言」就能看到并立即切换！",
+      ms0:"方式一（最简单）：让对话里的 Mira 自动帮你配置", ms0Desc:"点一下复制口令，粘贴进任意 Mira 对话发送（顺便把自定义图片也拖进去）即可！", copyPrompt:"复制给 Mira 的配置口令", copiedPrompt:"已复制！粘贴进任意 Mira 对话发送即可自动配置", ms1:"下载文件（供 Mira 或终端使用）", dlJson:"下载 .json 配置", dlImg:"下载背景图片",
+      ms2:"方式二：终端一行命令（可选）", copyCmd:"复制这一行命令",
+      ms3:"配置完成后回到 Mira「设置 → 外观与语言」即可看到并立即切换！",
       copiedJson:"已复制主题 JSON", copiedCmd:"已复制安装命令！", autoOk:"已从图片自动提取配色！", fixedOk:"对比度已修复至 ≥ 4.5:1", downloaded:"已下载 "
     },
     en: {
@@ -542,8 +550,8 @@
       tip:'💡 <strong>One-click custom backgrounds</strong>: drop any photo for auto colors and a 1-line install command, or pick from 12 built-in cards.',
       copyJson:"Copy JSON", mTitle:"Apply custom wallpaper to Mira",
       mBuiltin:"Tip: this is a built-in wallpaper — pick it directly in Settings → Appearance! Follow the 2 steps below only if you tweaked it.",
-      ms1:"Step 1: Download theme JSON (and image if custom)", dlJson:"Download .json", dlImg:"Download image",
-      ms2:"Step 2: Paste in terminal (moves from Downloads automatically)", copyCmd:"Copy command",
+      ms0:"Option 1 (easiest): Let Mira set it up in chat", ms0Desc:"Copy this prompt, paste it into any Mira chat (attach your custom image if used), and send!", copyPrompt:"Copy prompt for Mira", copiedPrompt:"Copied! Paste into any Mira chat to apply automatically", ms1:"Download files (optional)", dlJson:"Download .json", dlImg:"Download image",
+      ms2:"Option 2: One-line terminal command", copyCmd:"Copy command",
       ms3:"Open Mira Settings → Appearance to select your new theme immediately!",
       copiedJson:"JSON copied", copiedCmd:"Install command copied!", autoOk:"Palette extracted from image!", fixedOk:"Contrast fixed to ≥ 4.5:1", downloaded:"Downloaded "
     }
@@ -638,6 +646,15 @@
     };
   }
 
+  function chatPrompt() {
+    const id = safeId(st.id), fn = safeFn(st.fn);
+    const json = JSON.stringify(buildJson(), null, 2);
+    if (lang === "zh") {
+      return `请帮我在 Mira 中安装下面这套自定义壁纸主题：\n1. 把 JSON 写入 ~/.mirasim/themes/${id}.json\n2. 如果我发了图片（或 ~/Downloads/${fn} 存在），请把它放进 ~/.mirasim/themes/assets/${fn}\n3. 完成后检查 ~/.mirasim/themes/_status.json 确认无报错并告诉我结果。\n\n\`\`\`json\n${json}\n\`\`\``;
+    }
+    return `Please install this custom Mira wallpaper theme for me:\n1. Save the JSON below to ~/.mirasim/themes/${id}.json\n2. If I attached an image (or ~/Downloads/${fn} exists), put it at ~/.mirasim/themes/assets/${fn}\n3. Check ~/.mirasim/themes/_status.json for errors and confirm when ready.\n\n\`\`\`json\n${json}\n\`\`\``;
+  }
+
   function installCmd() {
     const id = safeId(st.id), fn = safeFn(st.fn);
     if (osMode === "win") {
@@ -682,7 +699,7 @@
     $("pv-b-me").textContent = t.bMe; $("pv-ai-txt").textContent = t.bAi;
     $("m-wel-title").textContent = t.welTitle; $("m-wel-sub").textContent = t.welSub;
     $("t-tip").innerHTML = t.tip; $("btn-copy-json").textContent = t.copyJson;
-    $("mt-title").textContent = t.mTitle; $("ms1-title").textContent = t.ms1;
+    $("mt-title").textContent = t.mTitle; $("ms0-title").textContent = t.ms0; $("ms0-desc").textContent = t.ms0Desc; $("btn-copy-prompt").textContent = t.copyPrompt; $("ms1-title").textContent = t.ms1;
     $("btn-dl-json").textContent = t.dlJson; $("btn-dl-img").textContent = t.dlImg;
     $("ms2-title").textContent = t.ms2; $("btn-copy-cmd").textContent = t.copyCmd; $("ms3-note").textContent = t.ms3;
     renderGrid(); renderAll();
@@ -825,6 +842,7 @@
   $("btn-dl-img").onclick = () => { dl(wallSrc(), safeFn(st.fn)); toast(I18N[lang].downloaded+safeFn(st.fn)); };
   $("btn-dl-wall").onclick = () => { dl(wallSrc(), safeFn(st.fn)); toast(I18N[lang].downloaded+safeFn(st.fn)); };
   $("btn-os").onclick = () => { osMode = osMode==="win"?"unix":"win"; $("cmd-box").textContent = installCmd(); toast(osMode==="win"?"Windows PowerShell":"macOS / Linux"); };
+  $("btn-copy-prompt").onclick = () => copy(chatPrompt(), I18N[lang].copiedPrompt);
   $("btn-copy-cmd").onclick = () => copy(installCmd(), I18N[lang].copiedCmd);
   $("btn-copy-json").onclick = () => copy(JSON.stringify(buildJson(), null, 2), I18N[lang].copiedJson);
   $("btn-fix-wcag").onclick = () => { const tow = st.family==="dark"?"#f6fbff":"#0e1620"; st.fg=ensure(st.fg,st.bg,7,tow); st.fg4=ensure(st.fg4,st.bg,4.6,tow); st.accentText=ensure(st.accent,st.bg,4.6,tow); renderAll(); toast(I18N[lang].fixedOk); };
