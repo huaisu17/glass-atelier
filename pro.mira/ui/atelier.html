@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Palette Atelier</title>
+<title>SoraWall</title>
 <style>
   :root {
     --bg: var(--background, #13161d);
@@ -252,6 +252,9 @@
 </head>
 <body>
 <!-- Bundled wallpapers (inlined by Mira's srcdoc packer) -->
+<img id="def-anime-starry" src="../assets/wall-anime-starry.webp" alt="" hidden>
+<img id="def-anime-sunset" src="../assets/wall-anime-sunset.webp" alt="" hidden>
+<img id="def-anime-sakura" src="../assets/wall-anime-sakura.webp" alt="" hidden>
 <img id="def-fuji" src="../assets/wall-fuji.webp" alt="" hidden>
 <img id="def-ocean" src="../assets/wall-ocean.webp" alt="" hidden>
 <img id="def-sakura" src="../assets/wall-sakura.webp" alt="" hidden>
@@ -261,10 +264,10 @@
 <div class="shell">
   <header class="topbar">
     <div class="brand">
-      <div class="logo-dot">P</div>
+      <div class="logo-dot">S</div>
       <div>
-        <div class="b-title" id="t-title">调色工坊</div>
-        <div class="b-sub" id="t-sub">DSH 灵感配方 · 智能取色 · 对比度修复 · 内置动态壁纸</div>
+        <div class="b-title" id="t-title">晴空壁纸</div>
+        <div class="b-sub" id="t-sub">给 Mira 自定义背景图片 · 二次元 & 实拍壁纸 · 自动取色</div>
       </div>
     </div>
     <div class="top-actions">
@@ -291,11 +294,14 @@
         <section class="section">
           <div class="sec-title"><span id="t-bgmode">壁纸来源</span></div>
           <div class="wall-pills" id="wall-pills" style="grid-template-columns:repeat(3,1fr);">
-            <button class="wall-pill active" data-wall="fuji" id="tw-fuji">富士暮色</button>
-            <button class="wall-pill" data-wall="ocean" id="tw-ocean">晚霞海面</button>
-            <button class="wall-pill" data-wall="sakura" id="tw-sakura">晴空樱花</button>
+            <button class="wall-pill active" data-wall="anime-starry" id="tw-a-starry">星夜少女</button>
+            <button class="wall-pill" data-wall="anime-sunset" id="tw-a-sunset">海霞少女</button>
+            <button class="wall-pill" data-wall="anime-sakura" id="tw-a-sakura">樱窗少女</button>
             <button class="wall-pill" data-wall="aurora" id="tw-aurora">极光动图</button>
             <button class="wall-pill" data-wall="ripple" id="tw-ripple">晨雾动图</button>
+            <button class="wall-pill" data-wall="fuji" id="tw-fuji">富士暮色</button>
+            <button class="wall-pill" data-wall="ocean" id="tw-ocean">晚霞海面</button>
+            <button class="wall-pill" data-wall="sakura" id="tw-sakura">晴空樱花</button>
             <button class="wall-pill" data-wall="liquid" id="tw-liquid">GPU 液态</button>
           </div>
           <input type="file" id="in-file" accept="image/png,image/jpeg,image/webp,image/apng" style="display:none">
@@ -313,8 +319,8 @@
         <section class="section">
           <div class="sec-title"><span id="t-identity">主题信息</span></div>
           <div class="two-col">
-            <div><label class="hint" id="t-lbl-id">文件名 ID</label><input type="text" id="in-id" value="fuji-twilight" maxlength="64"></div>
-            <div><label class="hint" id="t-lbl-name">显示名称</label><input type="text" id="in-label" value="Fuji Twilight" maxlength="40"></div>
+            <div><label class="hint" id="t-lbl-id">文件名 ID</label><input type="text" id="in-id" value="starry-aurora-girl" maxlength="64"></div>
+            <div><label class="hint" id="t-lbl-name">显示名称</label><input type="text" id="in-label" value="Starry Aurora" maxlength="40"></div>
           </div>
           <div class="row">
             <label id="t-lbl-family">主题明暗</label>
@@ -455,7 +461,7 @@
             <div class="m-composer-wrap" id="m-comp-wrap">
               <div class="m-composer beam" id="pv-input">
                 <span style="font-size:11.5px;opacity:.68;" id="pv-ph">输入消息，⌘K 搜索…</span>
-                <div class="m-comp-bar"><span style="opacity:.75;" id="m-comp-meta">Claude · Palette Atelier</span><span class="m-send-btn" id="pv-send">发送</span></div>
+                <div class="m-comp-bar"><span style="opacity:.75;" id="m-comp-meta">Claude · SoraWall</span><span class="m-send-btn" id="pv-send">发送</span></div>
               </div>
             </div>
           </div>
@@ -495,6 +501,9 @@
 
 <script>
 (function () {
+  const DEF_A_STARRY = document.getElementById("def-anime-starry").src;
+  const DEF_A_SUNSET = document.getElementById("def-anime-sunset").src;
+  const DEF_A_SAKURA = document.getElementById("def-anime-sakura").src;
   const DEF_FUJI = document.getElementById("def-fuji").src;
   const DEF_OCEAN = document.getElementById("def-ocean").src;
   const DEF_SAKURA = document.getElementById("def-sakura").src;
@@ -502,22 +511,22 @@
   const DEF_RIPPLE = document.getElementById("def-ripple").src;
 
   const PRESETS = [
+    { key:"anime-starry", nameZh:"星夜极光少女", nameEn:"Starry Aurora", family:"dark", bg:"#0f162e", chrome:"#0a1022", fg:"#f0f6ff", accent:"#60d8ff", wall:"anime-starry", fn:"wall-anime-starry.webp", surf:0.58, run:"beam", scene:["#0a1022","#60d8ff","#8a6eff"] },
+    { key:"anime-sunset", nameZh:"海霞黄昏少女", nameEn:"Sunset Pier", family:"light", bg:"#f8eff2", chrome:"#efe2e7", fg:"#2d1b26", accent:"#c4527a", wall:"anime-sunset", fn:"wall-anime-sunset.webp", surf:0.64, run:"ring", scene:["#f8eff2","#f2a6be","#c4b6ef"] },
+    { key:"anime-sakura", nameZh:"樱窗春风少女", nameEn:"Sakura Window", family:"light", bg:"#f2f8fc", chrome:"#e4f0f7", fg:"#1c2c3c", accent:"#c9547e", wall:"anime-sakura", fn:"wall-anime-sakura.webp", surf:0.66, run:"ring", scene:["#f2f8fc","#f2a8c2","#a8d8ff"] },
+    { key:"aurora", nameZh:"极光星湖 · 动图", nameEn:"Aurora Drift · WebP", family:"dark", bg:"#121826", chrome:"#0d1320", fg:"#eef3ff", accent:"#5be0f5", wall:"aurora", fn:"wall-aurora-live.webp", surf:0.60, run:"beam", scene:["#090f1d","#38f2dc","#6f4ce0"] },
+    { key:"ripple", nameZh:"晨雾山谷 · 动图", nameEn:"Mist Ripple · WebP", family:"light", bg:"#f3f9f9", chrome:"#e6f2f2", fg:"#122427", accent:"#0c7f75", wall:"ripple", fn:"wall-ripple-live.webp", surf:0.66, run:"ring", scene:["#eaf5f5","#43cfc4","#8fdbe6"] },
     { key:"fuji", nameZh:"富士暮色", nameEn:"Fuji Twilight", family:"dark", bg:"#15131f", chrome:"#0e0d16", fg:"#f6f3ff", accent:"#a68cff", wall:"fuji", fn:"wall-fuji.webp", surf:0.62, run:"ring", scene:["#110f1a","#a68cff","#533e8c"] },
     { key:"ocean", nameZh:"晚霞海面", nameEn:"Pastel Ocean", family:"light", bg:"#f7f0f5", chrome:"#ede2ea", fg:"#271a2b", accent:"#b8548c", wall:"ocean", fn:"wall-ocean.webp", surf:0.68, run:"ring", scene:["#f7f0f5","#e8a4c4","#b8c6f2"] },
-    { key:"sakura", nameZh:"晴空樱花", nameEn:"Sakura Sky", family:"light", bg:"#fbf4f6", chrome:"#f2e6ea", fg:"#2c1922", accent:"#c74b7c", wall:"sakura", fn:"wall-sakura.webp", surf:0.70, run:"ring", scene:["#fbf4f6","#f29cb8","#b8dcff"] },
-    { key:"cobalt", nameZh:"深蓝曜石", nameEn:"Cobalt Night", family:"dark", bg:"#13161d", chrome:"#0e1117", fg:"#f4f9ff", accent:"#4d6bfe", wall:"liquid", fn:"cobalt-night.png", surf:0.78, run:"beam", scene:["#0e111a","#4d6bfe","#263675"] },
-    { key:"parchment", nameZh:"暖纸羊皮", nameEn:"Parchment", family:"light", bg:"#f7f1e3", chrome:"#ebe4d3", fg:"#181209", accent:"#b5673a", wall:"liquid", fn:"parchment.png", surf:0.82, run:"ring", scene:["#f7f1e3","#dfa278","#e8d6bc"] },
-    { key:"forest", nameZh:"松雾森系", nameEn:"Forest Night", family:"dark", bg:"#151a17", chrome:"#101412", fg:"#f7fffa", accent:"#3f8f6f", wall:"liquid", fn:"forest-night.png", surf:0.78, run:"ring", scene:["#111713","#4db088","#224638"] },
-    { key:"aurora", nameZh:"极光星湖 · 动图", nameEn:"Aurora Drift · WebP", family:"dark", bg:"#121826", chrome:"#0d1320", fg:"#eef3ff", accent:"#5be0f5", wall:"aurora", fn:"wall-aurora-live.webp", surf:0.60, run:"beam", scene:["#090f1d","#38f2dc","#6f4ce0"] },
-    { key:"ripple", nameZh:"晨雾山谷 · 动图", nameEn:"Mist Ripple · WebP", family:"light", bg:"#f3f9f9", chrome:"#e6f2f2", fg:"#122427", accent:"#0c7f75", wall:"ripple", fn:"wall-ripple-live.webp", surf:0.68, run:"ring", scene:["#eaf5f5","#43cfc4","#8fdbe6"] }
+    { key:"sakura", nameZh:"晴空樱花", nameEn:"Sakura Sky", family:"light", bg:"#fbf4f6", chrome:"#f2e6ea", fg:"#2c1922", accent:"#c74b7c", wall:"sakura", fn:"wall-sakura.webp", surf:0.70, run:"ring", scene:["#fbf4f6","#f29cb8","#b8dcff"] }
   ];
 
   const I18N = {
     zh: {
-      title:"调色工坊", sub:"给 Mira 自定义背景图片 · 自动取色 · 一键导出",
+      title:"晴空壁纸", sub:"给 Mira 自定义背景图片 · 二次元 & 实拍壁纸 · 自动取色",
       save:"保存预设", copyCmd:"复制安装命令", download:"导出主题 JSON", copy:"复制 JSON",
-      ctDesign:"配色与壁纸", ctImport:"导入体检", base:"精选配方（点即用）", bgmode:"壁纸来源",
-      twFuji:"富士暮色", twOcean:"晚霞海面", twSakura:"晴空樱花", twAurora:"极光动图", twRipple:"晨雾动图", twLiquid:"GPU 液态",
+      ctDesign:"配色与壁纸", ctImport:"导入体检", base:"内置壁纸主题（点即用）", bgmode:"壁纸来源",
+      twAStarry:"星夜少女", twASunset:"海霞少女", twASakura:"樱窗少女", twFuji:"富士暮色", twOcean:"晚霞海面", twSakura:"晴空樱花", twAurora:"极光动图", twRipple:"晨雾动图", twLiquid:"GPU 液态",
       dropTitle:"拖入自定义壁纸（自动取色！）", dropSub:"PNG / JPEG / WebP / 动态 WebP · 纯本地绝不上传",
       autoPal:"✨ 重新智能取色", dlWall:"下载当前壁纸", genPng:"🎲 生成 1600×900 流体 PNG 壁纸",
       identity:"主题信息", id:"文件名 ID", name:"显示名称", family:"主题明暗", dark:"深色", light:"浅色",
@@ -546,10 +555,10 @@
       ]
     },
     en: {
-      title:"Palette Atelier", sub:"Custom background images for Mira · Auto-Palette · Export",
+      title:"SoraWall", sub:"Custom anime & scenic wallpapers for Mira · Auto-Palette",
       save:"Save", copyCmd:"Copy install cmd", download:"Export JSON", copy:"Copy JSON",
-      ctDesign:"Design", ctImport:"Import & Audit", base:"Curated presets", bgmode:"Wallpaper source",
-      twFuji:"Fuji", twOcean:"Ocean", twSakura:"Sakura", twAurora:"Aurora WebP", twRipple:"Mist WebP", twLiquid:"GPU liquid",
+      ctDesign:"Wallpapers", ctImport:"Import & Audit", base:"Built-in themes", bgmode:"Wallpaper source",
+      twAStarry:"Starry Girl", twASunset:"Sunset Girl", twASakura:"Sakura Girl", twFuji:"Fuji", twOcean:"Ocean", twSakura:"Sakura", twAurora:"Aurora WebP", twRipple:"Mist WebP", twLiquid:"GPU liquid",
       dropTitle:"Drop any wallpaper (Auto-Palette!)", dropSub:"PNG / JPEG / WebP / animated WebP · Local only",
       autoPal:"✨ Re-extract colors", dlWall:"Download wallpaper", genPng:"🎲 Generate 1600×900 PNG wallpaper",
       identity:"Theme identity", id:"File ID", name:"Label", family:"Family", dark:"Dark", light:"Light",
@@ -586,13 +595,13 @@
   let savedPresets = [];
 
   const st = {
-    presetKey:"fuji", id:"fuji-twilight", label:"Fuji Twilight", family:"dark",
-    bg:"#15131f", chrome:"#0e0d16", fg:"#f6f3ff", accent:"#a68cff",
-    fg4:"#c8c0de", fg5:"#aaa0c4", accentText:"#c3b2ff", termBg:"#0e0d16",
-    wall:"fuji", area:"window", size:"cover", filename:"wall-fuji.webp",
+    presetKey:"anime-starry", id:"starry-aurora-girl", label:"Starry Aurora", family:"dark",
+    bg:"#0f162e", chrome:"#0a1022", fg:"#f0f6ff", accent:"#60d8ff",
+    fg4:"#c2d4f0", fg5:"#9db2d4", accentText:"#88e4ff", termBg:"#0b1124",
+    wall:"anime-starry", area:"window", size:"cover", filename:"wall-anime-starry.webp",
     blur:0, bright:1, imgOp:0.96, mobileHide:true,
-    scene:["#110f1a","#a68cff","#533e8c"], speed:0.34,
-    surfOp:0.62, corners:"round", run:"ring", pointer:true, select:true, message:true
+    scene:["#0a1022","#60d8ff","#8a6eff"], speed:0.34,
+    surfOp:0.58, corners:"round", run:"beam", pointer:true, select:true, message:true
   };
 
   const $ = (id) => document.getElementById(id);
@@ -622,6 +631,9 @@
 
   function currentWallSrc() {
     if (st.wall === "custom" && customDataUrl) return customDataUrl;
+    if (st.wall === "anime-starry") return DEF_A_STARRY;
+    if (st.wall === "anime-sunset") return DEF_A_SUNSET;
+    if (st.wall === "anime-sakura") return DEF_A_SAKURA;
     if (st.wall === "fuji") return DEF_FUJI;
     if (st.wall === "ocean") return DEF_OCEAN;
     if (st.wall === "sakura") return DEF_SAKURA;
@@ -726,7 +738,7 @@
     if (st.message) motion.message = "rise";
     motion.switch = "reveal";
     const out = {
-      label: (st.label || "Palette Atelier Theme").slice(0, 40),
+      label: (st.label || "SoraWall Theme").slice(0, 40),
       family: st.family,
       colors: { bg: st.bg, chrome: st.chrome, fg: st.fg, accent: st.accent },
       style: { corners: st.corners, depth: "standard", bubble: "round" },
@@ -778,6 +790,7 @@
     $("btn-save").textContent = t.save; $("btn-copy-cmd").textContent = t.copyCmd; $("btn-download").textContent = t.download;
     $("btn-copy").textContent = t.copy; $("ct-design").textContent = t.ctDesign; $("ct-import").textContent = t.ctImport;
     $("t-base").textContent = t.base; $("t-bgmode").textContent = t.bgmode;
+    $("tw-a-starry").textContent = t.twAStarry; $("tw-a-sunset").textContent = t.twASunset; $("tw-a-sakura").textContent = t.twASakura;
     $("tw-fuji").textContent = t.twFuji; $("tw-ocean").textContent = t.twOcean; $("tw-sakura").textContent = t.twSakura;
     $("tw-aurora").textContent = t.twAurora; $("tw-ripple").textContent = t.twRipple; $("tw-liquid").textContent = t.twLiquid;
     $("t-drop-title").textContent = t.dropTitle; $("t-drop-sub").textContent = t.dropSub;
@@ -986,7 +999,7 @@
   document.querySelectorAll("#wall-pills button").forEach(b => {
     b.onclick = () => {
       st.wall = b.dataset.wall;
-      const fnMap = { fuji:"wall-fuji.webp", ocean:"wall-ocean.webp", sakura:"wall-sakura.webp", aurora:"wall-aurora-live.webp", ripple:"wall-ripple-live.webp" };
+      const fnMap = { "anime-starry":"wall-anime-starry.webp", "anime-sunset":"wall-anime-sunset.webp", "anime-sakura":"wall-anime-sakura.webp", fuji:"wall-fuji.webp", ocean:"wall-ocean.webp", sakura:"wall-sakura.webp", aurora:"wall-aurora-live.webp", ripple:"wall-ripple-live.webp" };
       if (fnMap[st.wall]) st.filename = fnMap[st.wall];
       syncInputs(); renderAll();
     };
